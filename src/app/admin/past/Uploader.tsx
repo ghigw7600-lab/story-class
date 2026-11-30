@@ -11,13 +11,23 @@ export default function Uploader() {
     const out: string[] = [];
     for (const f of Array.from(files)) {
       if (f.size > 4_300_000) { out.push(`✗ ${f.name}: 4MB가 넘어요`); setLog([...out]); continue; }
-      const fd = new FormData();
-      fd.set("file", f);
-      try {
-        const r = await (await fetch("/admin/past/upload", { method: "POST", body: fd })).json();
-        out.push(r.ok ? r.msg : `✗ ${r.msg}`);
-      } catch (e) { out.push(`✗ ${f.name}: ${String(e)}`); }
+      // 텔레그램은 한 채널에 1분에 20개 정도까지만 받음 → 파일 사이 3초 쉬고, "retry after N"이면 기다렸다 다시 (최대 3번)
+      let msg = "";
+      for (let tryNo = 0; tryNo < 4; tryNo++) {
+        const fd = new FormData();
+        fd.set("file", f);
+        try {
+          const r = await (await fetch("/admin/past/upload", { method: "POST", body: fd })).json();
+          msg = r.ok ? r.msg : `✗ ${r.msg}`;
+          const wait = Number(String(r.msg).match(/retry after (\d+)/)?.[1] ?? 0);
+          if (r.ok || !wait) break;
+          setLog([...out, `⏳ ${f.name}: 텔레그램이 잠깐 쉬래요 — ${wait + 2}초 뒤 다시 올려요`]);
+          await new Promise((res) => setTimeout(res, (wait + 2) * 1000));
+        } catch (e) { msg = `✗ ${f.name}: ${String(e)}`; break; }
+      }
+      out.push(msg);
       setLog([...out]);
+      await new Promise((res) => setTimeout(res, 3000));
     }
     setBusy(false);
     location.reload();
