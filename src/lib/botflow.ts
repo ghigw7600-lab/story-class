@@ -2,6 +2,7 @@ import "server-only";
 import { db, logEvent } from "./db";
 import { tgCall } from "./tg";
 import { notifyOwners } from "./notify";
+import { setSetting } from "./settings";
 import { isOwnerId } from "./env";
 import { CHANNEL } from "./channel";
 import { CONSULT_BOT } from "./news";
@@ -87,6 +88,7 @@ type FileRef = { file_id: string; file_name?: string; title?: string };
 export type Msg = {
   chat: { id: number; type: string }; from?: From; text?: string; caption?: string;
   document?: FileRef; audio?: FileRef; video?: FileRef; photo?: FileRef[];
+  forward_origin?: { type: string; chat?: { id: number; title?: string; username?: string } };
 };
 export type Cb = { id: string; from: From; data?: string; message?: { chat: { id: number } } };
 
@@ -237,6 +239,13 @@ export async function onMessage(m: Msg, origin: string) {
   if (m.chat.type !== "private" || !m.from) return;
   const from = m.from;
   const owner = isOwnerId(from.id);
+  // 대표가 비공개 보관 채널의 글을 봇에게 전달하면 → 보관 채널로 기억
+  if (owner && m.forward_origin?.type === "channel" && m.forward_origin.chat && `@${m.forward_origin.chat.username ?? ""}`.toLowerCase() !== CHANNEL.toLowerCase()) {
+    const ch = m.forward_origin.chat;
+    await setSetting("archive_channel", String(ch.id));
+    await tgCall("sendMessage", { chat_id: m.chat.id, text: `🗄 보관 채널로 연결했어요: ${ch.title ?? ch.id}\n봇이 이 채널의 관리자(메시지 게시 권한)여야 해요. 이제 관리 화면 [📝 기출]에서 파일을 올리면 여기에 보관돼요.` });
+    return;
+  }
   if (owner && (await ownerUpload(m))) return;
   const text = (m.text ?? "").trim();
 

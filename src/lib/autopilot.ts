@@ -8,6 +8,7 @@ import { CARD_COLS2, CARD_COLS3, NAVY, RED, BLUE, SKY, div, font, nextCard, send
 import { getSetting, setSetting, autoApprove } from "./settings";
 import { runExamCampaign } from "./exams";
 import { tgCall } from "./tg";
+import { postNextPast, postPastAnswers } from "./past";
 
 // 자동 운영 — 경쟁 채널(ONLINE TOPIK, 하루 8~9개)의 리듬을 자동으로.
 // 타슈켄트 시간 기준 하루 일정:
@@ -255,12 +256,13 @@ async function postNextOf(kind: "writing" | "tip" | "question"): Promise<string>
   return r;
 }
 
-// 14시: 월·수·금 = 쓰기 연습(+지난 쓰기 정답) / 화·목·토 = 팁 / 일 = 재미(K-pop·드라마·실제 한국어·속담)  + 시험 당일 실시간 글
+// 14시: 월·수·금 = 쓰기 연습(+지난 쓰기 정답) / 화·목 = 기출 1문제(없으면 팁) / 토 = 팁 / 일 = 재미(K-pop·드라마·실제 한국어·속담)  + 시험 당일 실시간 글
 export async function runAfternoon(): Promise<string[]> {
   const d = tashkentDow();
   const out: string[] = [];
   if (d === 1 || d === 3 || d === 5) { out.push(...await postWritingAnswers()); out.push(await postNextOf("writing")); }
-  else if (d === 2 || d === 4 || d === 6) out.push(await postNextOf("tip"));
+  else if (d === 2 || d === 4) out.push((await postNextPast()) ?? await postNextOf("tip")); // 화·목 = 기출 1문제 (준비된 게 없으면 팁)
+  else if (d === 6) out.push(await postNextOf("tip"));
   else out.push(await postNextFun(FUN_DAY)); // 일요일
   out.push(...await runExamCampaign("afternoon"));
   return out;
@@ -270,7 +272,7 @@ export async function runAfternoon(): Promise<string[]> {
 export async function runEvening(): Promise<string[]> {
   const now = tashkentNow();
   const d = now.getUTCDay();
-  const out: string[] = [];
+  const out: string[] = [...await postPastAnswers()]; // 오늘 기출의 정답·해설
   if (d === 6 && now.getUTCDate() <= 7) out.push(await postConsult());
   else if (d === 1 || d === 3 || d === 5 || d === 6) out.push(await postNextOf("question"));
   else if (d === 2) out.push(await postLibraryDrop());
@@ -283,8 +285,8 @@ export async function runEvening(): Promise<string[]> {
 
 // ───────── 창고 점검: 남은 날 수 ─────────
 // 한 주에 쓰는 양: 표현 7 · 투표 2 · 쓰기 3 · 팁 3 · 질문 4 · 재미 2 · 퀴즈 6
-export const PER_WEEK: Record<string, number> = { expression: 7, poll: 2, writing: 3, tip: 3, question: 4, fun: 2, quiz: 6 };
-export const KIND_KO: Record<string, string> = { expression: "표현 카드", poll: "투표", writing: "쓰기 연습", tip: "팁", question: "참여 질문", fun: "재미 콘텐츠", quiz: "퀴즈" };
+export const PER_WEEK: Record<string, number> = { expression: 7, poll: 2, writing: 3, tip: 3, question: 4, fun: 2, past: 2, quiz: 6 };
+export const KIND_KO: Record<string, string> = { expression: "표현 카드", poll: "투표", writing: "쓰기 연습", tip: "팁", question: "참여 질문", fun: "재미 콘텐츠", past: "기출 해설", quiz: "퀴즈" };
 
 export async function stock(): Promise<{ kind: string; left: number; days: number }[]> {
   const sb = db();

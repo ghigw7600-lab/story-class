@@ -9,7 +9,7 @@ import { tgCall } from "./tg";
 import { autoApprove } from "./settings";
 
 export type Card = {
-  id: number; kind: "expression" | "poll" | "writing" | "tip" | "question" | "fun";
+  id: number; kind: "expression" | "poll" | "writing" | "tip" | "question" | "fun" | "past";
   expr_ko: string | null; meaning_uz: string | null; meaning_ko: string | null; note_uz: string | null;
   examples: { ko: string; uz: string }[]; level: string | null;
   question: string | null; options: string[] | null;
@@ -17,10 +17,12 @@ export type Card = {
   // 0008: writing · tip · question
   tag?: string | null; body_ko?: string | null; body_uz?: string | null; answer?: string | null; answer_posted_at?: string | null; message_id?: number | null;
   url?: string | null; // 0009: fun
+  asset_key?: string | null; photo_file_id?: string | null; audio_file_id?: string | null; // 0010: past
 };
 export const CARD_COLS = "id,kind,expr_ko,meaning_uz,meaning_ko,note_uz,examples,level,question,options,status,sort,posted_at,created_at";
 export const CARD_COLS2 = CARD_COLS + ",tag,body_ko,body_uz,answer,answer_posted_at,message_id";
 export const CARD_COLS3 = CARD_COLS2 + ",url"; // 0009 뒤에만
+export const CARD_COLS4 = CARD_COLS3 + ",asset_key,photo_file_id,audio_file_id"; // 0010 뒤에만
 
 // ───────── 이미지 카드 (1080×1080, STORY 남색 + 태극 빨강·파랑) ─────────
 export const NAVY = "#222260", RED = "#e0313f", BLUE = "#2f6fe0", SKY = "#8fb4ff";

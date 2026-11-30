@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const TABS: { href: string; icon: string; label: string; plain?: boolean }[] = [
   { href: "/admin", icon: "🏠", label: "홈" },
   { href: "/admin/auto", icon: "⚙️", label: "자동" },
+  { href: "/admin/past", icon: "📝", label: "기출" },
   { href: "/admin/channel", icon: "📢", label: "퀴즈" },
   { href: "/admin/cards", icon: "🌅", label: "카드" },
   { href: "/admin/news", icon: "📰", label: "소식" },
