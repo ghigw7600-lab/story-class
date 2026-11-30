@@ -9,9 +9,9 @@ import { tgCall } from "./tg";
 // 📣 공지 (2026-11-30, 대표): 대표가 관리 화면에서 그림 카드 + 글 + 버튼 + 고정을 한 번에.
 // 첫 공지 = 12월 무료 온라인 TOPIK반 "TEZ ORADA" (신청일 미정 → 대기 명단 ?start=wait)
 
-export type AnnBtn = "wait" | "classes" | "consult" | "none";
+export type AnnBtn = "wait" | "classes" | "consult" | "reg" | "none";
 export const BTN_TEXT: Record<AnnBtn, string> = {
-  wait: "🔔 Navbatga yozilish (bepul)", classes: "🎓 Onlayn darslar", consult: "🎓 Bepul konsultatsiya", none: "",
+  wait: "🔔 Navbatga yozilish (bepul)", classes: "🎓 Onlayn darslar", consult: "🎓 Bepul konsultatsiya", reg: "📝 Ro‘yxatdan o‘tish yordami", none: "",
 };
 
 export const DRAFT = {

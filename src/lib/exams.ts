@@ -43,7 +43,7 @@ export function plan(e: ExamEvent): Msg[] {
   for (const d of [30, 14, 7, 3]) out.push({ trigger: `d${d}`, label: `D-${d}`, date: addDays(e.exam_date, -d), btn: "class",
     text: `⏳ ${n} imtihoniga ${d} kun qoldi!\n\n${TIPS[d]}\n\nSiz tayyormisiz? Izohlarda yozing 👇` });
   out.push({ trigger: "d1", label: "D-1", date: addDays(e.exam_date, -1), btn: "class",
-    text: `🔥 Ertaga — ${n}!\n\n✅ Pasport / ID karta\n✅ Imtihon joyi va vaqti\n✅ Erta uxlang, ertalab nonushta qiling\n\nHammaga omad! 시험 잘 보세요! 🍀` });
+    text: `🔥 Ertaga — ${n}!\n\n🎒 Olib boring:\n✅ Pasport — ASL nusxa (telefondagi ID qabul qilinmaydi)\n✅ Imtihon varaqasi (수험표)\n✅ O‘zingizning 수정테이프 (tuzatish lentasi) — imtihonda berilmaydi\n\n🚫 Kirish mumkin emas: telefon, aqlli soat, ODDIY qo‘l soati ham, AI ko‘zoynak, quloqchin, elektron lug‘at, powerbank. Telefonni o‘chirib nazoratchiga topshiring — yonida topilsa, natija bekor qilinadi!\n\n⏰ Kech qolsangiz kiritilmaysiz — erta boring. Erta uxlang, nonushta qiling.\n\nHammaga omad! 시험 잘 보세요! 🍀` });
   out.push({ trigger: "d0", label: "시험 당일", date: e.exam_date, btn: "class",
     text: `🍀 Bugun ${n} kuni!\n\n여러분, 모두 시험 잘 보세요! 💪\nShoshilmang, qiyin savolda ko‘p to‘xtamang — keyin qayting.` });
   // 시험 당일 실시간 (경쟁 채널 조회수 1위 시간대) — PBT는 TOPIK I·II 따로, IBT는 한 번

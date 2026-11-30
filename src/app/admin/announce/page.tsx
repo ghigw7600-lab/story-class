@@ -46,6 +46,7 @@ export default async function AnnounceAdmin({ searchParams }: { searchParams: Pr
               <option value="wait">{BTN_TEXT.wait} — 누르면 대기 명단 + 대표에게 알림</option>
               <option value="classes">{BTN_TEXT.classes} — 수업 화면(반 신청)</option>
               <option value="consult">{BTN_TEXT.consult} — 유학 상담 봇</option>
+              <option value="reg">{BTN_TEXT.reg} — 봇의 TOPIK 접수 도우미</option>
               <option value="none">버튼 없음 (댓글 칸이 보임)</option>
             </select>
           </label>
