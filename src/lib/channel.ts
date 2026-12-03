@@ -6,6 +6,16 @@ import { BOT_USERNAME } from "./env";
 // 봇이 글을 올리는 채널 — 환경변수 CHANNEL_ID가 없으면 @storytopik
 export const CHANNEL = (process.env.CHANNEL_ID ?? "").trim() || "@storytopik";
 // 모든 채널 글 끝에 붙는 서명 — 다른 채널로 퍼져도 우리 채널이 보이게
+// 채널 검색용 해시태그 (2026-12-03, ONLINE TOPIK #유형별처럼) — 누르면 같은 종류 글이 모여 보임
+export const HASHTAGS: Record<string, string> = {
+  expression: "#오늘의표현", grammar: "#문법", word: "#어휘", tip: "#TOPIK팁",
+  writing: "#쓰기", listening: "#듣기", reading: "#읽기", past: "#기출",
+  kpop: "#KPOP", drama: "#드라마", real: "#실제한국어", proverb: "#속담", pdf: "#PDF",
+};
+export const tagLine = (...keys: (string | null | undefined)[]) => {
+  const t = [...new Set(keys.map((k) => (k ? HASHTAGS[k] ?? (k.startsWith("#") ? k : "") : "")).filter(Boolean))];
+  return t.length ? `\n\n${t.join(" ")}` : "";
+};
 export const SIGN = `\n\n🇰🇷 ${CHANNEL.startsWith("@") ? CHANNEL : "@storytopik"} — TOPIK · Koreys tili`;
 
 export type ChannelPost = {

@@ -2,7 +2,7 @@ import "server-only";
 import { ImageResponse } from "next/og";
 import { db, logEvent } from "./db";
 import { BOT_USERNAME, OWNER_IDS } from "./env";
-import { CHANNEL, SIGN } from "./channel";
+import { CHANNEL, SIGN, tagLine, HASHTAGS } from "./channel";
 import { CONSULT_BOT } from "./news";
 import { CARD_COLS2, CARD_COLS3, NAVY, RED, BLUE, SKY, div, font, nextCard, sendPhoto, type Card } from "./cards";
 import { getSetting, setSetting, autoApprove } from "./settings";
@@ -81,7 +81,7 @@ async function postWritingAnswers(): Promise<string[]> {
 
 export async function postWriting(c: Card): Promise<string> {
   try {
-    const caption = `✍️ #${c.tag ?? "51"}쓰기 · Yozib ko‘ring!\n\n${c.body_uz || "㉠ va ㉡ o‘rniga mos javobni izohlarda yozing 👇"}\n\n✅ Namuna javob keyingi yozish kunida kanalda chiqadi.${SIGN}`;
+    const caption = `✍️ #${c.tag ?? "51"}쓰기 · Yozib ko‘ring!\n\n${c.body_uz || "㉠ va ㉡ o‘rniga mos javobni izohlarda yozing 👇"}\n\n✅ Namuna javob keyingi yozish kunida kanalda chiqadi.${tagLine("writing")}${SIGN}`;
     const r = await sendPhoto(await renderWriting(c), caption.slice(0, 1024), null); // 댓글로 답 받기 → 버튼 없음
     if (!r.ok) return `쓰기 연습 실패: ${r.description}`;
     await markPosted(c.id, r.result?.message_id);
@@ -93,7 +93,7 @@ export async function postWriting(c: Card): Promise<string> {
 const TIP_LABEL: Record<string, string> = { grammar: "📗 Grammatika", word: "📘 So‘z boyligi", tip: "🎯 TOPIK maslahat" };
 export async function postTip(c: Card): Promise<string> {
   const head = `${TIP_LABEL[c.tag ?? "tip"] ?? "💡"}${c.body_ko ? ` · ${c.body_ko}` : ""}`;
-  const r = await post(`${head}\n\n${c.body_uz ?? ""}${SIGN}`, botBtn("lib", "📚 Bepul materiallar · botda"));
+  const r = await post(`${head}\n\n${c.body_uz ?? ""}${tagLine(c.tag ?? "tip")}${SIGN}`, botBtn("lib", "📚 Bepul materiallar · botda"));
   if (!r.ok) return `팁 실패: ${r.description}`;
   await markPosted(c.id, r.result?.message_id);
   return `팁 올림(#${c.id})`;
@@ -145,6 +145,8 @@ export async function postLibraryDrop(force = false): Promise<string> {
       "",
     ] : []),
     `Jami ${total ?? week.length} ta material. O‘tkazib yuborgan darslaringizni botda mavzu bo‘yicha toping 👇`,
+    "",
+    `🔎 Kanalda mavzu bo‘yicha qidirish — hashtegni bosing:\n${["expression", "grammar", "word", "tip", "writing", "past", "pdf"].map((k) => HASHTAGS[k]).join(" ")} #51쓰기 #52쓰기`,
   ];
   const kb = { inline_keyboard: [
     ...(newFile ? [[{ text: `📥 ${newFile.title}`.slice(0, 60), url: `https://t.me/${BOT_USERNAME}?start=lib_${newFile.id}` }]] : []),
@@ -248,7 +250,7 @@ export async function postFun(c: Card): Promise<string> {
     const ex = (c.examples ?? []).map((x) => `📝 ${x.ko}\n— ${x.uz}`).join("\n");
     const head = `${FUN_HEAD[tag] ?? "✨"}\n\n🇰🇷 ${c.expr_ko ?? ""}${c.meaning_uz ? ` — ${c.meaning_uz}` : ""}`;
     const kb = c.url ? { inline_keyboard: [[{ text: tag === "kpop" ? "▶️ Rasmiy MV (YouTube)" : "🔗 Ko‘rish", url: c.url }]] } : botBtn("lib", "📚 Bepul materiallar · botda");
-    r = await post(`${head}\n\n${c.body_uz ?? ""}${ex ? `\n\n${ex}` : ""}${SIGN}`, kb);
+    r = await post(`${head}\n\n${c.body_uz ?? ""}${ex ? `\n\n${ex}` : ""}${tagLine(tag)}${SIGN}`, kb);
   }
   if (!r.ok) return `재미 콘텐츠 실패: ${r.description}`;
   await markPosted(c.id, r.result?.message_id);

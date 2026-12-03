@@ -1,7 +1,7 @@
 import "server-only";
 import { db, logEvent } from "./db";
 import { BOT_TOKEN } from "./env";
-import { CHANNEL, SIGN } from "./channel";
+import { CHANNEL, SIGN, tagLine } from "./channel";
 import { CARD_COLS4, type Card } from "./cards";
 import { getSetting, autoApprove } from "./settings";
 import { tgCall } from "./tg";
@@ -45,7 +45,7 @@ export async function uploadAsset(file: File): Promise<string> {
 export async function postPast(c: Card): Promise<string> {
   if (!c.photo_file_id) return `#${c.id} 그림이 아직 안 올라왔어요`;
   if (c.tag === "listening" && !c.audio_file_id) return `#${c.id} 듣기 음원이 아직 안 올라왔어요`;
-  const caption = `📝 #기출 · ${c.question ?? ""}\n${KIND_UZ[c.tag ?? ""] ?? ""}\n\n${c.body_uz ?? ""}\n\n✍️ Javobingizni izohlarda yozing! To‘g‘ri javob va tahlil — bugun kechqurun.\n\n📎 ${SRC}${SIGN}`;
+  const caption = `📝 #기출 · ${c.question ?? ""}\n${KIND_UZ[c.tag ?? ""] ?? ""}\n\n${c.body_uz ?? ""}\n\n✍️ Javobingizni izohlarda yozing! To‘g‘ri javob va tahlil — bugun kechqurun.\n\n📎 ${SRC}${tagLine(c.tag)}${SIGN}`;
   const r = (await tgCall("sendPhoto", { chat_id: CHANNEL, photo: c.photo_file_id, caption: caption.slice(0, 1024) })) as TgRes;
   if (!r.ok) return `기출 실패: ${r.description}`;
   if (c.audio_file_id) await tgCall("sendAudio", { chat_id: CHANNEL, audio: c.audio_file_id, caption: `🎧 ${c.question ?? ""}`, reply_parameters: { message_id: r.result?.message_id, allow_sending_without_reply: true } });

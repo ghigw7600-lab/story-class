@@ -121,6 +121,11 @@
 - [📌 일정표 올리고 고정] 뒤에 답장으로 투표 "Qaysi imtihonga topshirmoqchisiz?"(남은 시험 + Hali bilmayman).
 - 자료실 PDF: 공식 기출 모음 PDF는 저작권 때문에 X → **자체 PDF**. 1호 = 쓰기 51·52 연습 26개 + 풀이법 + 모범답안 (`tools/pdf/`, HTML → Chromium PDF). 다음 후보: 표현 카드 모음, 문법·어휘 팁 모음, 유형별 풀이 요령(+topik.go.kr 링크).
 
+## 해시태그 · 한글 파일 이름 (2026-12-03, 대표 — ONLINE TOPIK #유형별 참고)
+- 채널 학습 글 끝에 검색용 해시태그(`HASHTAGS`·`tagLine`, `src/lib/channel.ts`): #오늘의표현 · #문법 · #어휘 · #TOPIK팁 · #51쓰기/#52쓰기 + #쓰기 · #기출 + #듣기/#읽기 · #KPOP · #드라마 · #실제한국어 · #속담. 화요일 자료실 모음 글 끝에 해시태그 목록.
+- 봇 자료 올리기: 분류 해시태그를 한국어로도 받음(#기출·#쓰기·#어휘·#문법·#유형별 …), 나머지 해시태그는 자료 설명에 남음. 파일 이름은 한글로(예: TOPIK_II_쓰기_51-52번_연습26개_STORY.pdf).
+- 참고: 구독 강제 도서관 봇은 ONLINE TOPIK이 아니라 @KOREAN_TOPIK_CHANNEL의 **@KOREAN_TOPIK_CHANNEL_BOT**. ONLINE TOPIK은 봇 대신 분리 채널(KUTUBXONA @onlinetopik_kutubxona, 도서 @Onlinetopikbook, 사전 @onlinetopiklugat, 말하기 @onlinetopikmaragi, 고급 @Onlinetopik2, 결과 @onlinetopiknatijalar) + 개인 DM @magisterkorea.
+
 ## 1단계 (2026-11-17 완료, 2026-11-18 배포)
 - 학생: 처음 여권 영문 이름·전화(선택) → 반 신청 → 입금 사진 → 입금 확인되면 [Darsga kirish] (출석 기록 + Zoom). UZ/RU 바꾸기.
 - 대표(/admin): 오늘 숫자(입금 확인 대기·수강 중·오늘 수업), 입금 사진 보고 [✔ 입금 확인](학생에게 봇 알림), 반 목록·만들기. 반 화면: 최근 4주 출석표(✔ △ ✕ ○·출석률), 명단·그만둠, 반 정보·Zoom 링크·강사.

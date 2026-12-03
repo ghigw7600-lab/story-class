@@ -282,13 +282,22 @@ async function ownerUpload(m: Msg): Promise<boolean> {
   const f = m.document ? { ...m.document, type: "document" } : m.audio ? { ...m.audio, type: "audio" } : m.video ? { ...m.video, type: "video" } : m.photo?.length ? { ...m.photo[m.photo.length - 1], type: "photo" } : null;
   if (!f) return false;
   const cap = (m.caption ?? "").trim();
-  const tag = (cap.match(/#(tests|writing|words|guide)\b/i)?.[1] ?? "").toLowerCase();
+  // 분류: 영어(#tests) 또는 한국어(#기출·#쓰기·#어휘·#유형별 …) — 2026-12-03
+  const CAT_ALIAS: Record<string, string> = {
+    tests: "tests", 기출: "tests", 시험: "tests", 모의고사: "tests", 듣기: "tests", 읽기: "tests",
+    writing: "writing", 쓰기: "writing",
+    words: "words", 어휘: "words", 단어: "words", 문법: "words", 표현: "words", 오늘의표현: "words",
+    guide: "guide", 유형별: "guide", 가이드: "guide", 팁: "guide", 안내: "guide",
+  };
+  const hashes = [...cap.matchAll(/#([^\s#]+)/gu)].map((x) => x[1]);
+  const tag = hashes.map((h) => CAT_ALIAS[h.toLowerCase()]).find(Boolean) ?? "";
   if (!tag) {
-    await tgCall("sendMessage", { chat_id: m.chat.id, text: "📥 자료실에 넣으려면 캡션에 분류를 붙여 다시 보내 주세요.\n#tests (TOPIK 기출·모의) · #writing (쓰기) · #words (단어·문법) · #guide (안내서)\n예) #tests 자체 모의고사 1회" });
+    await tgCall("sendMessage", { chat_id: m.chat.id, text: "📥 자료실에 넣으려면 캡션에 분류를 붙여 다시 보내 주세요.\n#tests·#기출 (TOPIK 문제·모의) · #writing·#쓰기 · #words·#어휘·#문법 · #guide·#유형별 (안내서)\n다른 해시태그도 같이 붙이면 자료 설명에 남아요.\n예) #쓰기 #51쓰기 TOPIK II 51–52 yozish mashqlari" });
     return true;
   }
-  const title = (cap.replace(/#\w+/g, "").trim() || f.file_name || f.title || "Material").slice(0, 120);
-  const { data, error } = await db().from("library_items").insert({ category: tag, title, file_id: f.file_id, file_type: f.type }).select("id").single();
+  const title = (cap.replace(/#[^\s#]+/gu, "").replace(/\s+/g, " ").trim() || f.file_name || f.title || "Material").slice(0, 120);
+  const tags = hashes.map((h) => `#${h}`).join(" ");
+  const { data, error } = await db().from("library_items").insert({ category: tag, title, description: tags || null, file_id: f.file_id, file_type: f.type }).select("id").single();
   await tgCall("sendMessage", { chat_id: m.chat.id, text: error ? "저장 실패 — Supabase에 0007 SQL을 실행했는지 확인해 주세요." : `✅ 자료실에 저장했어요 (#${data.id} · ${CAT_KO[tag]}: ${title}).\n학생에게 보이는 이름은 우즈벡어로 바꿔 주세요 — 관리 화면 [📦 자료].` });
   return true;
 }

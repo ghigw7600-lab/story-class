@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 import { createElement as h, type ReactNode } from "react";
 import { db, logEvent } from "./db";
 import { BOT_TOKEN, BOT_USERNAME } from "./env";
-import { CHANNEL, SIGN } from "./channel";
+import { CHANNEL, SIGN, tagLine } from "./channel";
 import { claudeJSON, hasClaude } from "./claude";
 import { tgCall } from "./tg";
 import { autoApprove } from "./settings";
@@ -77,7 +77,8 @@ export function expressionCaption(c: Card) {
     `\n🇰🇷 ${c.expr_ko}\n🇺🇿 ${c.meaning_uz}`,
     c.note_uz ? `\n💡 ${c.note_uz}` : "",
     ex ? `\n📝 Misollar:\n${ex}` : "",
-    SIGN,
+    `\n${tagLine("expression").trimStart()}`,
+    `\n${SIGN.trimStart()}`,
   ].join("\n").slice(0, 1024);
 }
 
