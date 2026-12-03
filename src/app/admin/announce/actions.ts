@@ -32,3 +32,14 @@ export async function followCancel() {
   await cancelFollow();
   redirect(`/admin/announce?m=${encodeURIComponent("후속 글 예약을 취소했어요")}`);
 }
+
+// 이미 올린 공지에 후속 글만 예약 (채널 글 링크를 넣으면 그 글에 답장)
+export async function followOnly(f: FormData) {
+  const me = await requireOwner();
+  const s = (k: string) => String(f.get(k) ?? "");
+  const reply = Number(s("link").trim().match(/\/(\d+)\/?$/)?.[1]) || undefined;
+  const due = await scheduleFollow(s("follow_text").replace(/\r/g, ""), (s("btn") || "wait") as AnnBtn, Math.max(0, Number(s("follow_days")) || 0), reply);
+  const r = `후속 글을 ${due.slice(5).replace("-", "/")} 20시로 예약했어요${reply ? " (공지에 답장)" : ""}`;
+  await logEvent(me.tg_id, "announce", "follow_only", r);
+  redirect(`/admin/announce?m=${encodeURIComponent(r)}`);
+}

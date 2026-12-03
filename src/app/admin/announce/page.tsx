@@ -2,7 +2,7 @@ import { requireOwner } from "@/lib/session";
 import { db } from "@/lib/db";
 import { DRAFT, BTN_TEXT, FOLLOW_DRAFT, pendingFollow } from "@/lib/announce";
 import AdminTop from "../AdminTop";
-import { sendAnnounce, followNow, followCancel } from "./actions";
+import { sendAnnounce, followNow, followCancel, followOnly } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -77,6 +77,20 @@ export default async function AnnounceAdmin({ searchParams }: { searchParams: Pr
           </details>
           <div className="row"><span className="grow" /><button className="btn primary">📣 채널에 올리기</button></div>
         </form>
+        {!follow?.text && (
+          <details className="fold card">
+            <summary>이미 올린 공지에 후속 글만 예약하기</summary>
+            <form action={followOnly}>
+              <label>공지 글 링크 (채널 글 길게 눌러 [링크 복사] — 예: https://t.me/storytopik/123, 비우면 답장 없이)<input className="input" name="link" placeholder="https://t.me/storytopik/123" /></label>
+              <div className="row">
+                <label>언제<select className="input" name="follow_days" defaultValue="0" style={{ maxWidth: 140 }}>{[0, 1, 2, 3, 4, 5].map((d) => <option key={d} value={d}>{d ? `${d}일 뒤` : "오늘"} 20시</option>)}</select></label>
+                <label>버튼<select className="input" name="btn" defaultValue="wait"><option value="wait">{BTN_TEXT.wait}</option><option value="classes">{BTN_TEXT.classes}</option><option value="none">없음</option></select></label>
+              </div>
+              <label>후속 글<textarea className="input" name="follow_text" rows={12} defaultValue={FOLLOW_DRAFT} /></label>
+              <button className="btn primary">⏰ 예약</button>
+            </form>
+          </details>
+        )}
         <p className="muted">글을 1024자보다 길게 쓰면 그림이 먼저, 글(버튼 포함)이 바로 다음에 올라가요.</p>
       </div>
     </>
