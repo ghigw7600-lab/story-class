@@ -15,25 +15,25 @@ export const BTN_TEXT: Record<AnnBtn, string> = {
 };
 
 export const DRAFT = {
-  badge: "TEZ ORADA",
-  title: "BEPUL onlayn\nkoreys tili guruhi",
-  sub: "Dekabr · Zoom orqali · Koreyadagi jamoa bilan",
-  text: `📣 TEZ ORADA: STORY Korean — BEPUL onlayn guruh!
+  badge: "BEPUL",
+  title: "Onlayn\nkoreys tili\ndarslari",
+  sub: "Zoom orqali · Koreya madaniyati va jonli til",
+  text: `🎁 STORY Korean’dan maxsus taklif: BEPUL onlayn koreys tili darslari!
 
-Dekabr oyida birinchi bepul guruhimizni ochamiz 🇰🇷
+Koreyada o‘qish, ishlash yoki yashashni rejalashtiryapsizmi? Unda faqat darslikdagi til yetmaydi — koreyslar hayotda qanday gaplashishini bilish kerak.
 
 ✅ Zoom orqali jonli darslar
-✅ Koreyadagi hayot, madaniyat va odob — koreyslar qanday o‘ylaydi, qanday gaplashadi
-✅ Jonli koreys tili: darslikda yo‘q, lekin hayotda eng kerakli iboralar
-✅ Koreyada joylashgan STORY jamoasi bilan (koreys jamoa a’zosi ham darsda qatnashadi)
-
-ℹ️ Bu TOPIK tayyorgarlik guruhi emas. TOPIK uchun — kanaldagi testlar va botdagi materiallar.
+✅ Darslikda yo‘q, lekin hayotda eng kerakli iboralar
+✅ Koreya madaniyati, odob-axloq va koreyscha fikrlash
+✅ Darsda koreys jamoamiz a’zosi ham qatnashadi — koreys bilan bevosita gaplashasiz
 
 👤 Kimlar uchun?
-TOPIK 2급 va undan yuqori darajadagilar (koreyscha oddiy gaplarni tushuna oladiganlar)
+TOPIK 2-daraja va undan yuqori (koreyscha oddiy gaplarni tushunadiganlar)
 
-📅 Qabul sanasi tez orada e’lon qilinadi.
-Joylar cheklangan — birinchi bo‘lib bilish uchun hozir navbatga yoziling 👇`,
+ℹ️ Bu TOPIK tayyorgarlik guruhi emas.
+
+📅 Qabul sanasi tez orada e’lon qilinadi. Joylar cheklangan.
+Birinchilardan bo‘lib bilish uchun hoziroq navbatga yoziling 👇`,
 };
 
 export async function renderAnnounce(a: { badge: string; title: string; sub: string }): Promise<ArrayBuffer> {
