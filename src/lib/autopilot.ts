@@ -91,7 +91,7 @@ export async function postWriting(c: Card): Promise<string> {
 const TIP_LABEL: Record<string, string> = { grammar: "📗 Grammatika", word: "📘 So‘z boyligi", tip: "🎯 TOPIK maslahat" };
 export async function postTip(c: Card): Promise<string> {
   const head = `${TIP_LABEL[c.tag ?? "tip"] ?? "💡"}${c.body_ko ? ` · ${c.body_ko}` : ""}`;
-  const r = await post(`${head}\n\n${c.body_uz ?? ""}${SIGN}`, botBtn("channel"));
+  const r = await post(`${head}\n\n${c.body_uz ?? ""}${SIGN}`, botBtn("lib", "📚 Bepul materiallar · botda"));
   if (!r.ok) return `팁 실패: ${r.description}`;
   await markPosted(c.id, r.result?.message_id);
   return `팁 올림(#${c.id})`;
@@ -105,24 +105,55 @@ export async function postQuestion(c: Card): Promise<string> {
   return `질문 올림(#${c.id})`;
 }
 
-// ───────── ④ 자료 소개 (화 20시) — 파일은 봇에서 받게 (구독 확인 → 봇 사용자 명단) ─────────
+// ───────── ④ 자료 소개 (화 20시) — 이번 주 자료실 모음 + 새 파일 하나 (2026-12-03 개편) ─────────
+// 채널 글이 자료실에 자동으로 쌓이므로(libsync) 화요일엔 "이번 주 자료실에 들어간 것"을 모아 봇으로 보냄.
+// 대표가 봇에 넣은 파일 자료가 있으면 그중 아직 소개 안 한 것 하나를 맨 위에 (구독 확인 → 봇 사용자 명단).
 const CAT_UZ: Record<string, string> = { tests: "TOPIK test", writing: "쓰기 — yozish", words: "So‘z va grammatika", guide: "Qo‘llanma" };
+const CAT_ICON: Record<string, string> = { tests: "📝", writing: "✍️", words: "📚", guide: "🧭" };
 export async function postLibraryDrop(force = false): Promise<string> {
   const sb = db();
   if (!force) {
-    const { data: last } = await sb.from("library_items").select("channel_posted_at").not("channel_posted_at", "is", null).order("channel_posted_at", { ascending: false }).limit(1).maybeSingle();
-    if (last?.channel_posted_at && Date.now() - Date.parse(last.channel_posted_at) < 6 * 24 * HOUR) return "자료 소개는 이번 주에 이미 올렸어요";
+    const last = await getSetting("last_library_post");
+    if (last && Date.now() - Date.parse(last) < 6 * 24 * HOUR) return "자료 소개는 이번 주에 이미 올렸어요";
   }
-  const { data: it, error } = await sb.from("library_items").select("id,title,description,category").eq("active", true).neq("file_type", "link")
-    .order("channel_posted_at", { ascending: true, nullsFirst: true }).order("sort").order("id").limit(1).maybeSingle();
-  if (error) return "자료 표 확인 필요 (0008 SQL)";
-  if (!it) return "소개할 자료가 없어요 — 봇에 파일을 보내 자료실에 넣어 주세요";
   if (!BOT_USERNAME) return "NEXT_PUBLIC_BOT_USERNAME 이 없어요";
-  const text = `📥 Bepul material · ${CAT_UZ[it.category] ?? "TOPIK"}\n\n📄 ${it.title}${it.description ? `\n\n${it.description}` : ""}\n\n🖨 Chop etib oling va imtihongacha yodlang!\n👇 Botimiz orqali bepul yuklab oling${SIGN}`;
-  const r = await post(text, botBtn(`lib_${it.id}`, "📥 Yuklab olish · bepul"));
+  const since = new Date(Date.now() - 7 * 24 * HOUR).toISOString();
+  const [{ data: file }, { data: fresh }, { count: total }] = await Promise.all([
+    sb.from("library_items").select("id,title,description,category,channel_posted_at").eq("active", true).neq("file_type", "link")
+      .order("channel_posted_at", { ascending: true, nullsFirst: true }).order("sort").order("id").limit(1).maybeSingle(),
+    sb.from("library_items").select("id,title,category").eq("active", true).gte("created_at", since).order("created_at", { ascending: false }).limit(50),
+    sb.from("library_items").select("id", { count: "exact", head: true }).eq("active", true),
+  ]);
+  const week = (fresh ?? []).filter((x) => x.id !== file?.id);
+  const newFile = file && !file.channel_posted_at ? file : null;
+  if (week.length < 3 && !newFile) return "이번 주 새 자료가 3개 미만이고 새 파일도 없어요 — 건너뜀";
+
+  const byCat: Record<string, number> = {};
+  week.forEach((x) => (byCat[x.category] = (byCat[x.category] ?? 0) + 1));
+  const lines = [
+    "📚 Bu haftaning materiallari — botda bir joyda!",
+    "",
+    ...(newFile ? [`🆕 Yangi fayl: ${newFile.title}${newFile.description ? ` — ${newFile.description}` : ""}`, ""] : []),
+    ...(week.length ? [
+      `Shu hafta kanalda chiqqan ${week.length} ta dars botdagi 📚 Materiallar bo‘limiga saqlandi:`,
+      ...Object.entries(byCat).map(([k, v]) => `${CAT_ICON[k] ?? "•"} ${CAT_UZ[k] ?? k} — ${v} ta`),
+      "",
+      ...week.slice(0, 6).map((x) => `▫️ ${x.title}`),
+      ...(week.length > 6 ? [`… va yana ${week.length - 6} ta`] : []),
+      "",
+    ] : []),
+    `Jami ${total ?? week.length} ta material. O‘tkazib yuborgan darslaringizni botda mavzu bo‘yicha toping 👇`,
+  ];
+  const kb = { inline_keyboard: [
+    ...(newFile ? [[{ text: `📥 ${newFile.title}`.slice(0, 60), url: `https://t.me/${BOT_USERNAME}?start=lib_${newFile.id}` }]] : []),
+    [{ text: "📚 Barcha materiallar · bepul", url: `https://t.me/${BOT_USERNAME}?start=lib` }],
+  ] };
+  const r = await post(lines.join("\n") + SIGN, kb);
   if (!r.ok) return `자료 소개 실패: ${r.description}`;
-  await sb.from("library_items").update({ channel_posted_at: new Date().toISOString() }).eq("id", it.id);
-  return `자료 소개 올림(#${it.id} ${it.title})`;
+  const now = new Date().toISOString();
+  await setSetting("last_library_post", now);
+  if (newFile) await sb.from("library_items").update({ channel_posted_at: now }).eq("id", newFile.id);
+  return `자료실 주간 모음 올림(이번 주 ${week.length}개${newFile ? ` + 새 파일 #${newFile.id}` : ""})`;
 }
 
 // ───────── ⑤ 수업 모집 (목 20시) — 열린 반이 있으면 반 정보, 없으면 대기 명단 ─────────
@@ -227,7 +258,7 @@ export async function postFun(c: Card): Promise<string> {
   } else {
     const ex = (c.examples ?? []).map((x) => `📝 ${x.ko}\n— ${x.uz}`).join("\n");
     const head = `${FUN_HEAD[tag] ?? "✨"}\n\n🇰🇷 ${c.expr_ko ?? ""}${c.meaning_uz ? ` — ${c.meaning_uz}` : ""}`;
-    const kb = c.url ? { inline_keyboard: [[{ text: tag === "kpop" ? "▶️ Rasmiy MV (YouTube)" : "🔗 Ko‘rish", url: c.url }]] } : botBtn("channel");
+    const kb = c.url ? { inline_keyboard: [[{ text: tag === "kpop" ? "▶️ Rasmiy MV (YouTube)" : "🔗 Ko‘rish", url: c.url }]] } : botBtn("lib", "📚 Bepul materiallar · botda");
     r = await post(`${head}\n\n${c.body_uz ?? ""}${ex ? `\n\n${ex}` : ""}${SIGN}`, kb);
   }
   if (!r.ok) return `재미 콘텐츠 실패: ${r.description}`;

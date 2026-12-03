@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { syncLibrary } from "@/lib/libsync";
 import { postNextCard } from "@/lib/cards";
 import { runExamCampaign } from "@/lib/exams";
 import { stockAlert } from "@/lib/autopilot";
@@ -26,5 +27,6 @@ export async function GET(req: Request) {
       reply_markup: { inline_keyboard: [[{ text: "🌅 아침 카드 확인", web_app: { url: `${origin}/app?to=/admin/cards` } }]] },
     })));
   }
-  return NextResponse.json({ ok: true, result: out, exam, stock: stockMsg });
+  const library = await syncLibrary().catch((e) => `자료실 연결 오류: ${String(e).slice(0, 80)}`); // 채널 글 → 자료실 (2026-12-03)
+  return NextResponse.json({ ok: true, result: out, exam, stock: stockMsg, library });
 }

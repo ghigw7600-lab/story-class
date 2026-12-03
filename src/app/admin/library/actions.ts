@@ -34,3 +34,11 @@ export async function addLink(f: FormData) {
   await logEvent(me.tg_id, "library", "link", title);
   back("m=added");
 }
+
+// [채널 글 지금 연결] — cron을 기다리지 않고 바로 자료실에 넣기
+export async function syncNow() {
+  await requireOwner();
+  const { syncLibrary } = await import("@/lib/libsync");
+  const r = await syncLibrary();
+  back(`m=sync&n=${encodeURIComponent(r)}`);
+}

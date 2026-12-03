@@ -150,12 +150,19 @@ async function sendCategories(chatId: number, l: L) {
   });
 }
 
-async function sendCategory(chatId: number, cat: string, l: L) {
-  const { data } = await db().from("library_items").select("id,title").eq("category", cat).eq("active", true).order("sort").order("id", { ascending: false }).limit(30);
+// 분류 안 자료: 최신 순 20개씩 (채널 글이 매일 쌓이므로 '더 보기'로 넘김, 2026-12-03)
+const PAGE = 20;
+async function sendCategory(chatId: number, cat: string, l: L, offset = 0) {
+  const { data, count } = await db().from("library_items").select("id,title", { count: "exact" }).eq("category", cat).eq("active", true)
+    .order("sort").order("created_at", { ascending: false }).order("id", { ascending: false }).range(offset, offset + PAGE - 1);
   const rows = (data ?? []).map((it) => [{ text: it.title.slice(0, 60), callback_data: `item:${it.id}` }]);
+  const nav = [
+    ...(offset > 0 ? [{ text: l === "uz" ? "⬅️ Oldingi" : "⬅️ 이전", callback_data: `cat:${cat}:${Math.max(0, offset - PAGE)}` }] : []),
+    ...((count ?? 0) > offset + PAGE ? [{ text: l === "uz" ? "Yana ➡️" : "더 보기 ➡️", callback_data: `cat:${cat}:${offset + PAGE}` }] : []),
+  ];
   await tgCall("sendMessage", {
-    chat_id: chatId, text: `${CATS[l][cat] ?? "📚"} 👇`,
-    reply_markup: { inline_keyboard: [...rows, [{ text: T[l].back, callback_data: "cats" }]] },
+    chat_id: chatId, text: `${CATS[l][cat] ?? "📚"} · ${offset + 1}–${offset + rows.length} / ${count ?? rows.length} 👇`,
+    reply_markup: { inline_keyboard: [...rows, ...(nav.length ? [nav] : []), [{ text: T[l].back, callback_data: "cats" }]] },
   });
 }
 
@@ -204,11 +211,12 @@ async function sendSchedule(chatId: number, l: L) {
 }
 
 // ───────── 채널 글 버튼으로 들어온 경우 (/start 뒤 값) ─────────
-//  lib_<번호> = 자료 바로 받기 · wait = 수업 대기 명단 · classes = 수업 보기 · reg = 접수 도우미
+//  lib = 자료실 분류 · lib_<번호> = 자료 바로 받기 · wait = 수업 대기 명단 · classes = 수업 보기 · reg = 접수 도우미
 async function handleSource(chatId: number, from: From, source: string | null, l: L, origin: string) {
   const t = T[l];
   if (!source) return;
   if (source === "reg") return sendRegGuide(chatId, l);
+  if (source === "lib") return sendCategories(chatId, l);
   if (source.startsWith("lib_")) return sendItem(chatId, Number(source.slice(4)), l);
   if (source === "classes") return sendClasses(chatId, from, l, origin);
   if (source === "wait") return startWait(chatId, from, l);
@@ -363,6 +371,6 @@ export async function onCallback(c: Cb, origin = "") {
   if (data.startsWith("lv:") || data.startsWith("want:")) return answerWait(chatId, c.from, data, l);
   if (data === "cats") return sendCategories(chatId, l);
   if (data === "reg") return sendRegGuide(chatId, l);
-  if (data.startsWith("cat:")) return sendCategory(chatId, data.slice(4), l);
+  if (data.startsWith("cat:")) { const [, cat, off] = data.split(":"); return sendCategory(chatId, cat, l, Number(off) || 0); }
   if (data.startsWith("item:")) return sendItem(chatId, Number(data.slice(5)), l);
 }
