@@ -9,6 +9,8 @@ import AdminTop from "../../../AdminTop";
 import { setClassStatus } from "../../../actions";
 
 // 상태 바꾸기 확인 — 누르기 전에 '바뀌면 일어나는 일'을 보여 줌 (실수로 학생에게 보이는 일 방지)
+export const maxDuration = 60;
+
 export default async function StatusConfirm({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ to?: string }> }) {
   await requireOwner();
   const { id } = await params;
@@ -58,6 +60,11 @@ export default async function StatusConfirm({ params, searchParams }: { params: 
             {to === "open" && (
               <label className="choice"><input type="checkbox" name="notify" defaultChecked={leads > 0} />
                 <span>관심 학생 <b>{leads}명</b>에게 봇으로 &apos;신청 열림&apos; 알림 보내기 <span className="muted">({c.track === "topik" ? "TOPIK·둘 다·모름" : "문화·둘 다·모름"}으로 답한 학생)</span></span>
+              </label>
+            )}
+            {to === "open" && (
+              <label className="choice"><input type="checkbox" name="channel" defaultChecked />
+                <span>채널(@storytopik)에도 <b>&apos;신청 열림&apos; 카드</b> 올리기 <span className="muted">— 신청 마감일을 넣어 두면 마감 2일 전 20시에 &apos;자리 얼마 안 남음&apos; 글이 자동으로 답장돼요</span></span>
               </label>
             )}
             {preview && <><p className="muted" style={{ marginBottom: 4 }}>학생에게 가는 글</p><div className="pre">{preview}</div></>}

@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { postClassOpen } from "@/lib/classpost";
 import { revalidatePath } from "next/cache";
 import { db, logEvent } from "@/lib/db";
 import { requireOwner } from "@/lib/session";
@@ -85,6 +86,11 @@ export async function setClassStatus(f: FormData) {
     const sent = await sendMany(leads.map((l) => l.tg_id), MSG_OPEN({ ...c, status: to }),
       site ? { inline_keyboard: [[{ text: "📝 Yozilish · Записаться", web_app: { url: `${site}/app` } }]] } : undefined);
     extra = ` · 관심 학생 알림 ${sent}/${leads.length}명`;
+  }
+  // 신청 열기 → 채널에도 '신청 열림' 카드 (마감 2일 전엔 evening cron이 답장으로 '자리 얼마 안 남음')
+  if (to === "open" && f.get("channel")) {
+    const r = await postClassOpen(c).catch((e) => `채널 글 오류: ${String(e).slice(0, 60)}`);
+    extra += ` · ${r}`;
   }
   // 폐강 → 신청자 정리 + 안내 + 관심 학생으로 되돌림
   if (to === "cancelled") {

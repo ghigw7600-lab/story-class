@@ -9,6 +9,8 @@ import { getSetting, setSetting, autoApprove } from "./settings";
 import { runExamCampaign } from "./exams";
 import { tgCall } from "./tg";
 import { postNextPast, postPastAnswers } from "./past";
+import { classLines, seatsLeft, postClassDeadlines } from "./classpost";
+import { postFollow } from "./announce";
 
 // 자동 운영 — 경쟁 채널(ONLINE TOPIK, 하루 8~9개)의 리듬을 자동으로.
 // 타슈켄트 시간 기준 하루 일정:
@@ -170,20 +172,7 @@ export async function postRecruit(force = false): Promise<string> {
   let text: string, kb: unknown;
   if (list.length) {
     const blocks: string[] = [];
-    for (const c of list) {
-      const { count } = await sb.from("enrollments").select("id", { count: "exact", head: true }).eq("class_id", c.id).in("status", ["applied", "proof", "active"]);
-      const left = Math.max(0, (c.capacity ?? 15) - (count ?? 0));
-      blocks.push([
-        `🟡 ${c.kind === "free" ? "🎁 BEPUL · " : ""}${c.name}`,
-        c.intro_uz ? c.intro_uz : "",
-        c.min_level ? `👤 TOPIK ${c.min_level}-daraja va undan yuqori` : "",
-        c.days?.length ? `📅 ${c.days.map((d: number) => UZ_DAYS[d]).join(" • ")}${c.start_time ? ` → ${String(c.start_time).slice(0, 5)} (Toshkent vaqti)` : ""}` : "",
-        c.starts_on ? `🚀 Boshlanishi: ${uzD(c.starts_on)}` : "",
-        c.kind !== "free" && c.fee ? `💳 To‘lov: ${Number(c.fee).toLocaleString("ru-RU")}${c.fee_note ? ` ${c.fee_note}` : ""}` : "",
-        c.enroll_end ? `⏳ Yozilish: ${uzD(c.enroll_end)} gacha` : "",
-        `👥 Bo‘sh joy: ${left} ta`,
-      ].filter(Boolean).join("\n"));
-    }
+    for (const c of list) blocks.push(classLines(c as Parameters<typeof classLines>[0], await seatsLeft(c as { id: string; capacity: number })));
     text = `📢 STORY Korean — ONLINE GURUHLARGA QABUL OCHIQ!\n\n${blocks.join("\n\n")}\n\n🖥 Darslar Zoom orqali, Koreyadagi jamoa bilan.\n📝 Ro‘yxatdan o‘tish — botimizda, 1 daqiqa 👇${SIGN}`;
     kb = botBtn("classes", "📝 Guruhga yozilish");
   } else {
@@ -313,6 +302,8 @@ export async function runEvening(): Promise<string[]> {
   else if (d === 4) out.push(await postRecruit());
   else if (d === 0) out.push(await postNextFun(FUN_NIGHT));
   out.push(...await runExamCampaign("evening"));
+  out.push(...await postClassDeadlines()); // 반 신청 마감 2일 전 (2026-12-03)
+  const fol = await postFollow(); if (fol) out.push(fol); // 공지 후속 글
   await logEvent(null, "auto", "evening", out.join(" · "));
   return out;
 }

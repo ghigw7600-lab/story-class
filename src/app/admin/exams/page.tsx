@@ -71,7 +71,7 @@ export default async function ExamsAdmin({ searchParams }: { searchParams: Promi
                 아래 일정으로 자동으로 그려져요. 예상 일정은 그림에 <b>TAXMINIY(예상)</b>, 공식 확인한 건 <b>RASMIY</b>로 표시돼요.
                 올리면 채널 맨 위에 고정까지 해요(봇에 고정 권한이 없으면 직접 고정 안내). 날짜를 고치거나 공식 확인하면 다시 올려 주세요.
               </p>
-              <form action={postScheduleNow}><input type="hidden" name="year" value="2027" /><button className="btn primary">📌 2027 일정표 채널에 올리고 고정</button></form>
+              <form action={postScheduleNow}><input type="hidden" name="year" value="2027" /><button className="btn primary">📌 2027 일정표 채널에 올리고 고정 (+ 시험 투표)</button></form>
             </div>
           </div>
         </div>

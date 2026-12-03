@@ -82,6 +82,18 @@ export async function postSchedule(year: number): Promise<{ ok: boolean; msg: st
   const r = await sendPhoto(png, scheduleCaption(year, events), kb);
   if (!r.ok || !r.result?.message_id) return { ok: false, msg: `올리기 실패: ${r.description ?? "알 수 없음"}` };
   const pin = (await tgCall("pinChatMessage", { chat_id: CHANNEL, message_id: r.result.message_id, disable_notification: true })) as { ok: boolean; description?: string };
-  await logEvent(null, "schedule", String(year), pin.ok ? "일정표 올림·고정" : `일정표 올림(고정 실패: ${pin.description})`);
-  return { ok: true, msg: pin.ok ? "일정표를 올리고 채널 맨 위에 고정했어요." : `일정표는 올렸지만 고정은 못 했어요(${pin.description ?? "권한"}) — 채널에서 글을 길게 눌러 [고정]해 주세요.` };
+  // 참여 투표 "어떤 시험 보실 거예요?" (2026-12-03, ONLINE TOPIK 방식) — 앞으로 남은 시험만, 일정표에 답장으로
+  const today = new Date(Date.now() + 5 * 3600_000).toISOString().slice(0, 10);
+  const next = events.filter((e) => e.exam_date >= today).slice(0, 9);
+  let poll = "";
+  if (next.length >= 2) {
+    const p = (await tgCall("sendPoll", {
+      chat_id: CHANNEL, question: "Qaysi imtihonga topshirmoqchisiz? 🤔",
+      options: [...next.map((e) => ({ text: `${e.name.replace(/-TOPIK/, " TOPIK")} — ${uzDate(e.exam_date)}`.slice(0, 100) })), { text: "Hali bilmayman" }],
+      is_anonymous: true, reply_parameters: { message_id: r.result.message_id, allow_sending_without_reply: true },
+    })) as { ok: boolean; description?: string };
+    poll = p.ok ? " + 투표" : ` (투표 실패: ${p.description})`;
+  }
+  await logEvent(null, "schedule", String(year), (pin.ok ? "일정표 올림·고정" : `일정표 올림(고정 실패: ${pin.description})`) + poll);
+  return { ok: true, msg: (pin.ok ? "일정표를 올리고 채널 맨 위에 고정했어요." : `일정표는 올렸지만 고정은 못 했어요(${pin.description ?? "권한"}) — 채널에서 글을 길게 눌러 [고정]해 주세요.`) + (poll === " + 투표" ? " 바로 아래에 '어떤 시험 보실 거예요?' 투표도 올렸어요." : poll) };
 }
