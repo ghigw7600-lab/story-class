@@ -29,8 +29,10 @@ export async function setLang(f: FormData) {
 export async function applyClass(f: FormData) {
   const me = await requireMe();
   const classId = str(f, "class_id");
-  const { data: c } = await db().from("classes").select("id,name,status,capacity").eq("id", classId).maybeSingle();
-  if (!c || c.status === "closed") redirect("/home?m=closed");
+  const { data: c } = await db().from("classes").select("id,name,status,capacity,kind,enroll_end").eq("id", classId).maybeSingle();
+  // 신청은 '신청 받는 중'인 반만, 신청 마감일 전까지 (2026-12-03)
+  const todayTk = new Date(Date.now() + 5 * 3600_000).toISOString().slice(0, 10);
+  if (!c || c.status !== "open" || (c.enroll_end && c.enroll_end < todayTk)) redirect("/home?m=closed");
   const { count } = await db().from("enrollments").select("id", { count: "exact", head: true }).eq("class_id", classId).eq("status", "active");
   if ((count ?? 0) >= c.capacity) redirect("/home?m=full");
   const { data: old } = await db().from("enrollments").select("id,status").eq("class_id", classId).eq("tg_id", me.tg_id).maybeSingle();
@@ -38,9 +40,12 @@ export async function applyClass(f: FormData) {
   if (old) await db().from("enrollments").update({ status: "applied", proof_path: null, proof_at: null }).eq("id", old.id);
   else await db().from("enrollments").insert({ class_id: classId, tg_id: me.tg_id });
   await logEvent(me.tg_id, "apply", classId, c.name);
-  await notifyOwners(`📝 새 수강 신청\n${me.passport_name ?? me.tg_name} → ${c.name}\n입금 사진이 오면 다시 알려 드려요.`);
+  const free = c.kind === "free";
+  await notifyOwners(free
+    ? `📝 무료반 신청 — 승인 대기\n${me.passport_name ?? me.tg_name} → ${c.name}\n텔레그램으로 짧게 대화해 급수를 확인한 뒤 [✔ 승인] 또는 [거절·안내]를 눌러 주세요.`
+    : `📝 새 수강 신청\n${me.passport_name ?? me.tg_name} → ${c.name}\n입금 사진이 오면 다시 알려 드려요.`, await origin());
   revalidatePath("/home");
-  redirect("/home?m=applied");
+  redirect(free ? "/home?m=free_applied" : "/home?m=applied");
 }
 
 export async function uploadProof(f: FormData) {
@@ -50,7 +55,7 @@ export async function uploadProof(f: FormData) {
   if (!(file instanceof File) || file.size === 0) redirect("/home?m=nofile");
   if (file.size > 10 * 1024 * 1024) redirect("/home?m=big");
   const { data: e } = await db().from("enrollments").select("id,tg_id,status,class_id,classes(name)").eq("id", enrollId).maybeSingle();
-  if (!e || e.tg_id !== me.tg_id || e.status === "dropped") redirect("/home");
+  if (!e || e.tg_id !== me.tg_id || e.status === "dropped" || e.status === "rejected") redirect("/home");
   const ext = (file.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5) || "jpg";
   const path = `${me.tg_id}/${e.id}-${Date.now()}.${ext}`;
   const up = await db().storage.from("proofs").upload(path, file, { contentType: file.type || "image/jpeg" });

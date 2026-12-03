@@ -7,7 +7,7 @@ import { NAVY, RED, BLUE, SKY, div, font, sendPhoto, type TgRes } from "./cards"
 import { tgCall } from "./tg";
 
 // 📣 공지 (2026-11-30, 대표): 대표가 관리 화면에서 그림 카드 + 글 + 버튼 + 고정을 한 번에.
-// 첫 공지 = 12월 무료 온라인 TOPIK반 "TEZ ORADA" (신청일 미정 → 대기 명단 ?start=wait)
+// 첫 공지 = 12월 무료 온라인반(한국 문화·실전 한국어 — 12-03 문구 수정, TOPIK 준비반 아님) "TEZ ORADA" (신청일 미정 → 대기 명단 ?start=wait)
 
 export type AnnBtn = "wait" | "classes" | "consult" | "reg" | "none";
 export const BTN_TEXT: Record<AnnBtn, string> = {
@@ -16,16 +16,18 @@ export const BTN_TEXT: Record<AnnBtn, string> = {
 
 export const DRAFT = {
   badge: "TEZ ORADA",
-  title: "BEPUL onlayn\nTOPIK guruhi",
+  title: "BEPUL onlayn\nkoreys tili guruhi",
   sub: "Dekabr · Zoom orqali · Koreyadagi jamoa bilan",
-  text: `📣 TEZ ORADA: STORY Korean — BEPUL onlayn TOPIK guruhi!
+  text: `📣 TEZ ORADA: STORY Korean — BEPUL onlayn guruh!
 
 Dekabr oyida birinchi bepul guruhimizni ochamiz 🇰🇷
 
 ✅ Zoom orqali jonli darslar
-✅ TOPIK tayyorgarlik: grammatika, so‘z boyligi, 듣기·읽기·쓰기
-✅ Koreya madaniyati va hayoti haqida alohida darslar — koreyslar qanday o‘ylaydi, qanday gaplashadi
-✅ Koreyada joylashgan STORY jamoasi bilan
+✅ Koreyadagi hayot, madaniyat va odob — koreyslar qanday o‘ylaydi, qanday gaplashadi
+✅ Jonli koreys tili: darslikda yo‘q, lekin hayotda eng kerakli iboralar
+✅ Koreyada joylashgan STORY jamoasi bilan (koreys jamoa a’zosi ham darsda qatnashadi)
+
+ℹ️ Bu TOPIK tayyorgarlik guruhi emas. TOPIK uchun — kanaldagi testlar va botdagi materiallar.
 
 👤 Kimlar uchun?
 TOPIK 2급 va undan yuqori darajadagilar (koreyscha oddiy gaplarni tushuna oladiganlar)

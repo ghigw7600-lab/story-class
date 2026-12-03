@@ -44,9 +44,13 @@ const T = {
     regSoon: "🗓 Ro‘yxatdan o‘tish sanasi e’lon qilinishi bilan kanalda xabar beramiz.",
     schTitle: "📅 O‘zbekistonda TOPIK imtihonlari", result: "natija", schGuess: "⏳ — taxminiy sana. Rasmiy e’lon chiqishi bilan yangilaymiz.",
     schEmpty: "📅 Yaqin imtihon sanalari hali e’lon qilinmagan. Kanalimizni kuzatib boring!",
-    classesText: "🎓 STORY Korean onlayn TOPIK darslari — guruhlar, jadval va ro‘yxatdan o‘tish 👇", classesBtn: "📚 Darslarni ko‘rish",
+    classesText: "🎓 STORY Korean onlayn darslari — guruhlar, jadval va ro‘yxatdan o‘tish 👇", classesBtn: "📚 Darslarni ko‘rish",
+    closedText: "🎓 Hozircha qabul yopiq.\n\nBirinchi BEPUL guruhimiz — Koreyadagi hayot, madaniyat va jonli koreys tili (TOPIK 2-daraja va undan yuqori). Navbatga yoziling — qabul ochilganda birinchi bo‘lib xabar beramiz 👇",
+    qLevel: "1/2 · TOPIK darajangiz qanday?", lvNone: "Yo‘q", lv4: "4+",
+    qWant: "2/2 · Sizga qaysi dars kerak?", wCulture: "🇰🇷 Koreyada hayot · madaniyat · jonli til", wTopik: "📝 TOPIK tayyorgarlik", wBoth: "Ikkalasi ham",
     consultText: "💬 Koreyada o‘qish (til kursi D-4, bakalavr D-2, magistratura) bo‘yicha bepul konsultatsiya — STORY CONSULTING 👇",
     waitOk: "🔔 Navbatga yozildingiz! Yangi guruhga qabul ochilganda birinchi bo‘lib shu botda xabar beramiz.\n\nShu orada kanalimizdagi bepul mashqlarni qiling 💪",
+    waitTopik: "\n\n📚 TOPIK uchun hozirdan botdagi Materiallar bo‘limidan foydalaning!",
     date: uzDate,
   },
   ko: {
@@ -67,9 +71,13 @@ const T = {
     regSoon: "🗓 접수 날짜는 공지가 나오면 채널에 알려요.",
     schTitle: "📅 우즈베키스탄 TOPIK 시험 일정", result: "성적 발표", schGuess: "⏳ — 예상 날짜예요. 공식 공지가 나오면 바뀌어요.",
     schEmpty: "📅 가까운 시험 날짜가 아직 없어요. 관리 화면 [📅 시험]에서 넣어 주세요.",
-    classesText: "🎓 STORY Korean 온라인 TOPIK 수업 — 반·시간표·신청 👇", classesBtn: "📚 수업 보기",
+    classesText: "🎓 STORY Korean 온라인 수업 — 반·시간표·신청 👇", classesBtn: "📚 수업 보기",
+    closedText: "🎓 지금은 신청 받는 반이 없어요. (학생에게는 대기 명단 안내 + 질문 2개가 나가요)\n\n첫 무료반 — 한국 생활·문화·실전 한국어 (TOPIK 2급 이상). 대기 명단에 올리면 신청이 열릴 때 먼저 알려요 👇",
+    qLevel: "1/2 · TOPIK 급수는?", lvNone: "없음", lv4: "4급+",
+    qWant: "2/2 · 어떤 수업을 원해요?", wCulture: "🇰🇷 한국 생활·문화·실전 한국어", wTopik: "📝 TOPIK 준비", wBoth: "둘 다",
     consultText: "💬 한국 유학(어학연수 D-4·학사 D-2·석사) 무료 상담 — STORY CONSULTING 👇",
     waitOk: "🔔 대기 명단에 넣었어요. 새 반 신청이 열리면 이 봇으로 먼저 알려 드려요.",
+    waitTopik: "\n\n📚 TOPIK은 지금 봇 자료실을 먼저 써 보세요!",
     date: KR_DATE,
   },
 };
@@ -202,19 +210,62 @@ async function handleSource(chatId: number, from: From, source: string | null, l
   if (!source) return;
   if (source === "reg") return sendRegGuide(chatId, l);
   if (source.startsWith("lib_")) return sendItem(chatId, Number(source.slice(4)), l);
-  if (source === "classes") {
+  if (source === "classes") return sendClasses(chatId, from, l, origin);
+  if (source === "wait") return startWait(chatId, from, l);
+}
+
+// ───────── 🎓 수업: 신청 받는 반이 있으면 미니앱, 없으면 대기 명단 (2026-12-03) ─────────
+async function hasOpenClass(): Promise<boolean> {
+  const today = tashkentToday();
+  const { data } = await db().from("classes").select("enroll_end").eq("status", "open");
+  return (data ?? []).some((c) => !c.enroll_end || c.enroll_end >= today);
+}
+async function sendClasses(chatId: number, from: From, l: L, origin: string) {
+  const t = T[l];
+  if (await hasOpenClass()) {
     await tgCall("sendMessage", { chat_id: chatId, text: t.classesText, reply_markup: { inline_keyboard: [[{ text: t.classesBtn, web_app: { url: `${origin}/app` } }]] } });
     return;
   }
-  if (source === "wait") {
-    const { data } = await db().from("bot_users").select("waitlist_at").eq("tg_id", from.id).maybeSingle();
-    if (!data?.waitlist_at) {
-      await db().from("bot_users").update({ waitlist_at: new Date().toISOString() }).eq("tg_id", from.id);
-      const { count } = await db().from("bot_users").select("tg_id", { count: "exact", head: true }).not("waitlist_at", "is", null);
-      await notifyOwners(`🔔 수업 대기 명단 +1: ${from.first_name ?? ""}${from.username ? ` (@${from.username})` : ""} — 지금 ${count ?? "?"}명`);
-      await logEvent(from.id, "bot", "waitlist", "대기 명단");
-    }
-    await tgCall("sendMessage", { chat_id: chatId, text: t.waitOk });
+  await tgCall("sendMessage", { chat_id: chatId, text: t.closedText, reply_markup: { inline_keyboard: [[{ text: "🔔 Navbatga yozilish (bepul)", callback_data: "wait" }]] } });
+}
+
+// ───────── 대기 명단: 등록 → 급수 → 원하는 수업 (버튼 두 번) → 대표 알림 ─────────
+async function startWait(chatId: number, from: From, l: L) {
+  const t = T[l];
+  const { data } = await db().from("bot_users").select("waitlist_at,topik_level,want").eq("tg_id", from.id).maybeSingle();
+  if (!data?.waitlist_at) {
+    await db().from("bot_users").update({ waitlist_at: new Date().toISOString(), lead_stage: "new" }).eq("tg_id", from.id);
+    await logEvent(from.id, "bot", "waitlist", "대기 명단");
+  }
+  if (data?.topik_level && data?.want) { await tgCall("sendMessage", { chat_id: chatId, text: t.waitOk }); return; }
+  await tgCall("sendMessage", {
+    chat_id: chatId, text: t.qLevel,
+    reply_markup: { inline_keyboard: [[{ text: t.lvNone, callback_data: "lv:0" }, { text: "1", callback_data: "lv:1" }, { text: "2", callback_data: "lv:2" }, { text: "3", callback_data: "lv:3" }, { text: t.lv4, callback_data: "lv:4" }]] },
+  });
+}
+async function answerWait(chatId: number, from: From, data: string, l: L) {
+  const t = T[l];
+  if (data.startsWith("lv:")) {
+    const lv = data.slice(3);
+    if (!["0", "1", "2", "3", "4"].includes(lv)) return;
+    await db().from("bot_users").update({ topik_level: lv }).eq("tg_id", from.id);
+    await tgCall("sendMessage", {
+      chat_id: chatId, text: t.qWant,
+      reply_markup: { inline_keyboard: [[{ text: t.wCulture, callback_data: "want:culture" }], [{ text: t.wTopik, callback_data: "want:topik" }], [{ text: t.wBoth, callback_data: "want:both" }]] },
+    });
+    return;
+  }
+  const want = data.slice(5);
+  if (!["culture", "topik", "both"].includes(want)) return;
+  const { data: before } = await db().from("bot_users").select("want,topik_level,waitlist_at").eq("tg_id", from.id).maybeSingle();
+  await db().from("bot_users").update({ want, ...(before?.waitlist_at ? {} : { waitlist_at: new Date().toISOString() }) }).eq("tg_id", from.id);
+  await tgCall("sendMessage", { chat_id: chatId, text: t.waitOk + (want === "topik" ? t.waitTopik : "") });
+  if (!before?.want) {
+    const { count } = await db().from("bot_users").select("tg_id", { count: "exact", head: true }).not("waitlist_at", "is", null).in("lead_stage", ["new", "contacted"]);
+    const lv = before?.topik_level ?? "?";
+    const LV: Record<string, string> = { "0": "급수 없음", "4": "4급+", "?": "급수 ?" };
+    const W: Record<string, string> = { culture: "문화·회화", topik: "TOPIK 준비", both: "둘 다" };
+    await notifyOwners(`🙋 관심 학생 +1: ${from.first_name ?? ""}${from.username ? ` (@${from.username})` : ""}\n${LV[lv] ?? `${lv}급`} · ${W[want]} — 대기 ${count ?? "?"}명\n관리 화면 [🙋 관심 학생]에서 볼 수 있어요.`);
   }
 }
 
@@ -280,10 +331,7 @@ export async function onMessage(m: Msg, origin: string) {
     return;
   }
   if (isBtn(text, "schedule")) return sendSchedule(m.chat.id, l);
-  if (isBtn(text, "classes")) {
-    await tgCall("sendMessage", { chat_id: m.chat.id, text: t.classesText, reply_markup: { inline_keyboard: [[{ text: t.classesBtn, web_app: { url: `${origin}/app` } }]] } });
-    return;
-  }
+  if (isBtn(text, "classes")) return sendClasses(m.chat.id, from, l, origin);
   if (isBtn(text, "consult")) {
     await tgCall("sendMessage", { chat_id: m.chat.id, text: t.consultText, reply_markup: { inline_keyboard: [[{ text: "🎓 STORY CONSULTING", url: `https://t.me/${CONSULT_BOT}?start=korean_bot` }]] } });
     return;
@@ -311,6 +359,8 @@ export async function onCallback(c: Cb, origin = "") {
   }
   await tgCall("answerCallbackQuery", { callback_query_id: c.id });
   if (!(await isSubscribed(c.from.id))) { await askToSubscribe(chatId, t); return; }
+  if (data === "wait") return startWait(chatId, c.from, l);
+  if (data.startsWith("lv:") || data.startsWith("want:")) return answerWait(chatId, c.from, data, l);
   if (data === "cats") return sendCategories(chatId, l);
   if (data === "reg") return sendRegGuide(chatId, l);
   if (data.startsWith("cat:")) return sendCategory(chatId, data.slice(4), l);

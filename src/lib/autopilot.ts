@@ -134,26 +134,29 @@ export async function postRecruit(force = false): Promise<string> {
   const today = todayStr();
   if (!force && (await getSetting("last_recruit")) >= new Date(Date.now() + 5 * HOUR - 6 * 24 * HOUR).toISOString().slice(0, 10)) return "모집 글은 이번 주에 이미 올렸어요";
   const sb = db();
-  const { data: classes } = await sb.from("classes").select("id,name,level,days,start_time,minutes,starts_on,capacity,fee,fee_note,status").eq("status", "open").order("starts_on", { ascending: true, nullsFirst: false }).limit(3);
-  const list = (classes ?? []).filter((c) => !c.starts_on || c.starts_on >= today);
+  const { data: classes } = await sb.from("classes").select("id,name,level,days,start_time,minutes,starts_on,capacity,fee,fee_note,status,kind,track,min_level,intro_uz,enroll_end").eq("status", "open").order("starts_on", { ascending: true, nullsFirst: false }).limit(3);
+  const list = (classes ?? []).filter((c) => (!c.starts_on || c.starts_on >= today) && (!c.enroll_end || c.enroll_end >= today));
   let text: string, kb: unknown;
   if (list.length) {
     const blocks: string[] = [];
     for (const c of list) {
-      const { count } = await sb.from("enrollments").select("id", { count: "exact", head: true }).eq("class_id", c.id).neq("status", "dropped");
+      const { count } = await sb.from("enrollments").select("id", { count: "exact", head: true }).eq("class_id", c.id).in("status", ["applied", "proof", "active"]);
       const left = Math.max(0, (c.capacity ?? 15) - (count ?? 0));
       blocks.push([
-        `🟡 ${c.name}${c.level ? ` (${c.level})` : ""}`,
+        `🟡 ${c.kind === "free" ? "🎁 BEPUL · " : ""}${c.name}`,
+        c.intro_uz ? c.intro_uz : "",
+        c.min_level ? `👤 TOPIK ${c.min_level}-daraja va undan yuqori` : "",
         c.days?.length ? `📅 ${c.days.map((d: number) => UZ_DAYS[d]).join(" • ")}${c.start_time ? ` → ${String(c.start_time).slice(0, 5)} (Toshkent vaqti)` : ""}` : "",
         c.starts_on ? `🚀 Boshlanishi: ${uzD(c.starts_on)}` : "",
-        c.fee ? `💳 To‘lov: ${Number(c.fee).toLocaleString("ru-RU")}${c.fee_note ? ` ${c.fee_note}` : ""}` : "",
+        c.kind !== "free" && c.fee ? `💳 To‘lov: ${Number(c.fee).toLocaleString("ru-RU")}${c.fee_note ? ` ${c.fee_note}` : ""}` : "",
+        c.enroll_end ? `⏳ Yozilish: ${uzD(c.enroll_end)} gacha` : "",
         `👥 Bo‘sh joy: ${left} ta`,
       ].filter(Boolean).join("\n"));
     }
-    text = `📢 STORY Korean — ONLINE TOPIK GURUHLARIGA QABUL OCHIQ!\n\n${blocks.join("\n\n")}\n\n🖥 Darslar Zoom orqali, Koreyadagi ustozlar bilan.\n📝 Ro‘yxatdan o‘tish — botimizda, 1 daqiqa 👇${SIGN}`;
+    text = `📢 STORY Korean — ONLINE GURUHLARGA QABUL OCHIQ!\n\n${blocks.join("\n\n")}\n\n🖥 Darslar Zoom orqali, Koreyadagi jamoa bilan.\n📝 Ro‘yxatdan o‘tish — botimizda, 1 daqiqa 👇${SIGN}`;
     kb = botBtn("classes", "📝 Guruhga yozilish");
   } else {
-    text = `📢 STORY Korean — yangi ONLINE TOPIK guruhlari tez orada!\n\n✅ Zoom orqali onlayn darslar\n✅ TOPIK I va TOPIK II tayyorgarlik\n✅ Koreyadagi jamoa: TOPIK + Koreyada o‘qish bo‘yicha yordam\n\nQabul ochilganda birinchi bo‘lib bilishni xohlaysizmi? Navbatga yoziling — qabul kuni sizga botda xabar beramiz 👇${SIGN}`;
+    text = `📢 STORY Korean — birinchi BEPUL onlayn guruh tez orada!\n\n🇰🇷 Koreyadagi hayot, madaniyat, odob va jonli koreys tili — darslikda yo‘q, lekin hayotda eng kerakli narsalar\n✅ Zoom orqali, Koreyadagi jamoa bilan\n👤 TOPIK 2-daraja va undan yuqori o‘quvchilar uchun\n\nℹ️ Bu TOPIK tayyorgarlik guruhi emas. TOPIK uchun — kanaldagi testlar va botdagi materiallar.\n\nQabul ochilganda birinchi bo‘lib bilish uchun navbatga yoziling 👇${SIGN}`;
     kb = botBtn("wait", "🔔 Navbatga yozilish");
   }
   const r = await post(text, kb);

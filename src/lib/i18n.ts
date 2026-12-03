@@ -30,6 +30,12 @@ const T = {
     logout: "Chiqish",
     no_zoom: "Dars havolasi hali qo'yilmagan. Administratorga yozing.",
     not_active: "To'lov tasdiqlangandan keyin darsga kirishingiz mumkin.",
+    free: "BEPUL",
+    wait_approve: "Ariza berildi — tasdiqlanishini kuting",
+    wait_approve_hint: "Tez orada shu botda javob beramiz.",
+    free_rule: "Ketma-ket 2 marta sababsiz qatnashmasangiz, joy navbatdagilarga beriladi.",
+    level_from: "TOPIK {n}-daraja va undan yuqori",
+    enroll_until: "Yozilish",
   },
   ru: {
     hello: "Здравствуйте",
@@ -59,6 +65,12 @@ const T = {
     logout: "Выйти",
     no_zoom: "Ссылка на урок ещё не добавлена. Напишите администратору.",
     not_active: "Вход на урок откроется после подтверждения оплаты.",
+    free: "БЕСПЛАТНО",
+    wait_approve: "Заявка принята — ждите подтверждения",
+    wait_approve_hint: "Скоро ответим в этом боте.",
+    free_rule: "Если пропустите 2 урока подряд без причины, место перейдёт следующему в очереди.",
+    level_from: "TOPIK {n} и выше",
+    enroll_until: "Запись до",
   },
 } as const;
 export type Key = keyof typeof T.uz;
