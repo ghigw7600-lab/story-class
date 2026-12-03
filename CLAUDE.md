@@ -114,6 +114,13 @@
 - 화요일 20시 '자료 소개' → **이번 주 자료실 모음**(이번 주 들어간 글 분류별 수·제목 6개 + 아직 소개 안 한 파일 1개) + [📚 Barcha materiallar](?start=lib). 이번 주 새 것 < 3개이고 새 파일도 없으면 건너뜀. settings.last_library_post.
 - 팁·재미 글 버튼: '📚 Bepul materiallar · botda'(?start=lib) → 채널 글 ↔ 봇 자료실이 서로 이어짐.
 
+## 공지 자동 흐름 · 시험 투표 · 자체 PDF (2026-12-03, 대표 "나머지는 진행")
+- 새 공지(대표가 직접 올림) = 이벤트 무료 온라인 한국어 수업(BEPUL 카드, 날짜 X, TOPIK 준비반 아님). 봄 시험 3개(IBT 18 · PBT 111 · 112) 공식 확인 완료.
+- [📣 공지] **후속 글**: 공지할 때 'N일 뒤 한 번 더'를 켜면 settings.ann_follow에 예약 → 그날 20시(evening cron) 원 공지에 **답장**으로 짧은 글 + 같은 버튼. 화면에서 지금 올리기·취소.
+- 반 [신청 열기] 확인 화면에 '채널에도 올리기' → 카드 "Qabul ochildi!" + 반 정보 + [Guruhga yozilish] (settings class_post:<id>). 신청 마감 1~2일 전 20시 → 그 글에 답장 "Yozilish ertaga yopiladi · N ta joy qoldi"(반마다 한 번, 자리 0이면 안 올림). `src/lib/classpost.ts`.
+- [📌 일정표 올리고 고정] 뒤에 답장으로 투표 "Qaysi imtihonga topshirmoqchisiz?"(남은 시험 + Hali bilmayman).
+- 자료실 PDF: 공식 기출 모음 PDF는 저작권 때문에 X → **자체 PDF**. 1호 = 쓰기 51·52 연습 26개 + 풀이법 + 모범답안 (`tools/pdf/`, HTML → Chromium PDF). 다음 후보: 표현 카드 모음, 문법·어휘 팁 모음, 유형별 풀이 요령(+topik.go.kr 링크).
+
 ## 1단계 (2026-11-17 완료, 2026-11-18 배포)
 - 학생: 처음 여권 영문 이름·전화(선택) → 반 신청 → 입금 사진 → 입금 확인되면 [Darsga kirish] (출석 기록 + Zoom). UZ/RU 바꾸기.
 - 대표(/admin): 오늘 숫자(입금 확인 대기·수강 중·오늘 수업), 입금 사진 보고 [✔ 입금 확인](학생에게 봇 알림), 반 목록·만들기. 반 화면: 최근 4주 출석표(✔ △ ✕ ○·출석률), 명단·그만둠, 반 정보·Zoom 링크·강사.
