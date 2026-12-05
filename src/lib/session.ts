@@ -64,7 +64,7 @@ export const getMe = cache(async (): Promise<Person | null> => {
 
 export async function requireMe() {
   const me = await getMe();
-  if (!me) redirect("/");
+  if (!me) redirect("/login");
   return me;
 }
 

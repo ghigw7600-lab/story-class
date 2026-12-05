@@ -7,7 +7,7 @@ import { isOwnerId } from "@/lib/env";
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const u = verifyLoginWidget(Object.fromEntries(url.searchParams.entries()));
-  if (!u) return NextResponse.redirect(new URL("/?e=1", url));
+  if (!u) return NextResponse.redirect(new URL("/login?e=1", url));
   await startSession(u);
   return NextResponse.redirect(new URL(isOwnerId(u.id) ? "/admin" : "/home", url));
 }

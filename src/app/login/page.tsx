@@ -1,10 +1,10 @@
 import { redirect } from "next/navigation";
 import { getMe } from "@/lib/session";
 import { BOT_USERNAME } from "@/lib/env";
-import TgLoginButton from "./TgLoginButton";
+import TgLoginButton from "../TgLoginButton";
 
-// 첫 화면 — 로그인돼 있으면 바로 내 화면으로. 아니면 봇 열기 / 텔레그램 로그인 버튼(컴퓨터용)
-export default async function Landing({ searchParams }: { searchParams: Promise<{ e?: string }> }) {
+// 수강생 로그인 (2026-12-05: 첫 화면은 공개 홈페이지로 바뀌고 여기로 옮김) — 로그인돼 있으면 바로 내 화면으로. 아니면 봇 열기 / 텔레그램 로그인 버튼(컴퓨터용)
+export default async function Login({ searchParams }: { searchParams: Promise<{ e?: string }> }) {
   const me = await getMe();
   if (me) redirect(me.role === "owner" ? "/admin" : "/home");
   const { e } = await searchParams;
