@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import V from "../../V";
 
 export const metadata: Metadata = { title: "이용약관" };
 
@@ -11,17 +12,17 @@ export default function Terms() {
       <section className="s-page-head">
         <div className="s-in">
           <h1>이용약관</h1>
-          <p>{SITE.academyName}의 온라인 수업과 수강 관리 서비스 이용에 관한 약속입니다.</p>
+          <p><V v={SITE.academyName} need="학원 이름" />의 온라인 수업과 수강 관리 서비스 이용에 관한 약속입니다.</p>
         </div>
       </section>
       <div className="s-body">
         <div className="s-in s-prose">
           <h2>제1조 목적</h2>
-          <p>이 약관은 {SITE.academyName}(이하 &lsquo;학원&rsquo;)이 제공하는 실시간 온라인 수업과 수강 관리 서비스의 이용 조건과 절차, 학원과 수강생의 권리·의무를 정합니다.</p>
+          <p>이 약관은 <V v={SITE.academyName} need="학원 이름" />(이하 &lsquo;학원&rsquo;)이 제공하는 실시간 온라인 수업과 수강 관리 서비스의 이용 조건과 절차, 학원과 수강생의 권리·의무를 정합니다.</p>
 
           <h2>제2조 수강 계약</h2>
           <ul>
-            <li>수강생이 텔레그램 봇으로 수강을 신청하고, 학원이 확정(유료반: 교습비 입금 확인, 무료반: 수준 확인 후 승인)하면 수강 계약이 성립합니다.</li>
+            <li>수강생이 텔레그램 봇으로 수강을 신청하고, 학원이 교습비 입금을 확인하면 수강 계약이 성립합니다.</li>
             <li>학원은 정원 초과, 신청 마감, 대상 수준 불일치 등의 사유로 신청을 거절할 수 있으며, 이 경우 이유를 안내하고 받은 교습비는 전액 돌려드립니다.</li>
           </ul>
 

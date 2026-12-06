@@ -176,3 +176,20 @@
 @media (prefers-reduced-motion: reduce) {
   .s *, .s *::before, .s *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* 2026-12-05 2차: 우즈벡어 전환 · 시험 일정 · 채널 글 */
+.s-nobr { white-space: nowrap; }
+@media (max-width: 420px) { .s-nobr { white-space: normal; } }
+.s-nav a.s-langsw { color: var(--primary-normal); font-weight: 600; border: 1px solid var(--line-normal); margin-left: var(--sp-8); }
+.s-empty { color: var(--label-alt); padding: var(--sp-24) 0; border-top: 1px solid var(--line-normal); border-bottom: 1px solid var(--line-normal); }
+.s-sub { display: block; font-size: var(--t-14); font-weight: 400; color: var(--label-assist); }
+.s-strong { font-weight: 700; color: var(--label-normal) !important; white-space: nowrap; }
+.s-tag { display: inline-block; padding: 0 var(--sp-8); border-radius: 999px; font-size: var(--t-14); font-weight: 600; color: var(--label-alt); border: 1px solid var(--line-normal); white-space: nowrap; }
+.s-tag.ok { color: var(--primary-normal); border-color: var(--primary-normal); }
+.s-posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-normal); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-48); }
+.s-posts li { border-bottom: 1px solid var(--line-normal); }
+.s-posts a { display: grid; gap: var(--sp-4); padding: var(--sp-16) 0; min-height: 44px; text-decoration: none; color: var(--label-normal) !important; }
+.s-posts a:hover .ttl { text-decoration: underline; text-underline-offset: 3px; }
+.s-posts .ttl { font-weight: 600; }
+.s-posts .meta { font-size: var(--t-14); color: var(--label-assist); }
+@media (max-width: 760px) { .s-posts { grid-template-columns: minmax(0, 1fr); } }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/site";
-import V from "../V";
+import V from "../../V";
 
 export const metadata: Metadata = { title: "개인정보처리방침" };
 
@@ -11,7 +11,7 @@ export default function Privacy() {
       <section className="s-page-head">
         <div className="s-in">
           <h1>개인정보처리방침</h1>
-          <p>{SITE.academyName}(이하 &lsquo;학원&rsquo;)은 「개인정보 보호법」에 따라 수강생의 개인정보를 보호하고, 관련 고충을 빠르게 처리하기 위해 다음과 같이 처리방침을 둡니다.</p>
+          <p><V v={SITE.academyName} need="학원 이름" />(이하 &lsquo;학원&rsquo;)은 「개인정보 보호법」에 따라 수강생의 개인정보를 보호하고, 관련 고충을 빠르게 처리하기 위해 다음과 같이 처리방침을 둡니다.</p>
         </div>
       </section>
       <div className="s-body">
