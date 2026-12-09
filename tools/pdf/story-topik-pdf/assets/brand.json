@@ -1,0 +1,8 @@
+{
+  "name": "Story TOPIK",
+  "tagline": "Koreys tili kursi · har hafta yangi o‘qish materiali",
+  "notice": "본문·문제는 Story TOPIK이 직접 만든 연습용 자료입니다 (기출 아님). ",
+  "contact": "",
+  "colors": { "blue": "#0047A0", "red": "#CD2E3A" },
+  "watermark_opacity": 0.05
+}
