@@ -54,9 +54,33 @@ async function apply(b: Batch): Promise<string> {
   return `퀴즈 ${quiz.length} · 카드 ${b.cards.length} · 소식 초안 ${b.news.length}`;
 }
 
+// 시험 정보 고치기 — 공식 공고가 나오면 여기에 한 줄 추가 (id마다 한 번만, settings "examfix:<id>")
+const EXAM_FIXES: { id: string; name: string; patch: Record<string, unknown> }[] = [
+  { id: "ibt18-official", name: "18-TOPIK (IBT)", patch: {
+    reg_start: "2026-12-11", reg_end: "2026-12-19", confirmed: true,
+    link: "https://topiktashkec.uz/uz/announcing/89",
+    note: "공식(타슈켄트 교육원 2026-12-09 공고): 개인 계정 12/11 10:00~12/17 24:00(신청 당일 생성 불가) · 온라인 신청 12/18 19:00~12/19 19:00(자리 차면 마감) · 납부 12/21~25 평일 09~18시 교육원 방문 · 입실 08:30~08:50 · 자리 TOPIK I 574 / II 540 · 응시료 40만/60만 숨",
+  } },
+];
+
+async function syncExamFixes(): Promise<string[]> {
+  const out: string[] = [];
+  for (const f of EXAM_FIXES) {
+    if (await getSetting(`examfix:${f.id}`)) continue;
+    const { data, error } = await db().from("exam_events").update(f.patch).eq("name", f.name).select("id");
+    if (error) { out.push(`시험 정보 고치기 실패(${f.id}): ${error.message}`); continue; }
+    if (!data?.length) { out.push(`시험 정보 고치기: ${f.name} 없음`); continue; }
+    await setSetting(`examfix:${f.id}`, new Date().toISOString());
+    await logEvent(null, "content", f.id, `${f.name} 공식 정보 반영`);
+    out.push(`${f.name} 공식 정보 반영`);
+  }
+  return out;
+}
+
 // 모든 채널 예약 실행의 맨 처음에 부름. 넣을 게 없으면 설정만 확인하고 끝.
 export async function syncContent(origin: string): Promise<string | null> {
   const out: string[] = [];
+  try { out.push(...await syncExamFixes()); } catch (e) { out.push(`시험 정보 고치기 실패: ${String(e).slice(0, 120)}`); }
   for (const b of BATCHES) {
     try {
       if (await getSetting(`content:${b.id}`)) continue;
