@@ -4,6 +4,8 @@ import { autoApprove, pastOn } from "@/lib/settings";
 import { CARD_COLS2, CARD_COLS3, type Card } from "@/lib/cards";
 import { stock, KIND_KO, STUDY_TAGS, MISTAKE_TAGS, INFO_TAGS } from "@/lib/autopilot";
 import { listeningState } from "@/lib/listening";
+import { hasManager } from "@/lib/manager";
+import { igStatus } from "@/lib/instagram";
 import AdminTop from "../AdminTop";
 import { toggleAuto, togglePast, rejectItem, saveItem, postNow } from "./actions";
 
@@ -100,7 +102,7 @@ export default async function AutoAdmin({ searchParams }: { searchParams: Promis
   ]);
   const funList = (funs ?? []) as unknown as Card[];
   const list = (items ?? []) as unknown as Card[];
-  const [past, listen] = await Promise.all([pastOn(), listeningState().catch(() => [])]);
+  const [past, listen, ig] = await Promise.all([pastOn(), listeningState().catch(() => []), igStatus().catch(() => "?")]);
 
   return (
     <>
@@ -131,6 +133,15 @@ export default async function AutoAdmin({ searchParams }: { searchParams: Promis
               <p className="muted" style={{ margin: "4px 0 0" }}>국립국제교육원 허락을 받기 전이라 꺼 두었어요. 대신 새로 쓴 유형별 문제가 올라가요. 허락을 받으면 켜세요.</p>
             </div>
             <form action={togglePast}><input type="hidden" name="on" value={past ? "off" : "on"} /><button className="btn">{past ? "끄기" : "켜기"}</button></form>
+          </div>
+        </div>
+        <div className="card">
+          <div className="row">
+            <div className="grow">
+              <b>🤖 매니저 봇: {hasManager() ? "토큰 있음" : "⚪ 아직 — Vercel에 MANAGER_BOT_TOKEN"}</b>
+              <p className="muted" style={{ margin: "4px 0 0" }}>소식 초안 승인 · 영상 → 인스타·채널 · 인스타: {ig}. 매일 오전 9시 40분(한국) Claude가 소식을 모아 낮 12시쯤 매니저 봇으로 보내요.</p>
+            </div>
+            <a className="btn" href="/api/manager/setup">연결·점검</a>
           </div>
         </div>
         <div className="card">

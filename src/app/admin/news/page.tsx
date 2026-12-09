@@ -11,7 +11,7 @@ const MSG: Record<string, string> = {
   posted: "채널에 올렸어요.", rejected: "버렸어요.", drafted: "초안을 만들었어요 — 아래에서 확인해 주세요.",
   source: "가져올 곳을 바꿨어요.", gone: "이미 올라간 글이에요.",
 };
-const KIND: Record<string, string> = { topik: "TOPIK", visa: "비자", study: "유학·장학금", culture: "한국 생활·문화" };
+const KIND: Record<string, string> = { topik: "TOPIK", visa: "비자·출입국", study: "유학·장학금", culture: "한국 생활·문화", korea: "한국 생활·일자리", kculture: "K-pop·드라마·영화" };
 const fmt = (s: string | null) => (s ? new Date(s).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "");
 type Source = { id: number; name: string; url: string; active: boolean };
 

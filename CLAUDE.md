@@ -140,6 +140,15 @@
 - 버튼이 있으면 댓글 칸이 숨겨짐 → 오답노트·정보 글은 버튼 없이, 유학(study) 글만 상담 버튼.
 - 시험 방법: 가짜 텔레그램 + PGlite로 migration·seed를 그대로 돌려 28일을 시간대별로 실행(오류 0, 글자 수 제한 통과).
 
+## STORY 매니저 봇 (2026-12-09, 대표 "매니저 역할의 봇을 따로 · 인스타 영상도 업로드")
+- 대표 답: 소식은 **@storytopik 하나에** 올림. 한국 생활·일자리 글은 거창한 홍보가 아니라 "한국에서 공부하는 학생 중 관심 있는 분은 주목! 현재 한국에서는 …" 식으로 **자주 않게** → 서버 규칙: korea 3일·kculture 2일 간격(`NEWS_GAP_H`), 하루 1개(16시 KST). 대표 생각: 우즈벡 학생이 공부하는 목적도 결국 한국에서 돈 벌기 → 돈 이야기는 규칙·주의·권리 중심(불법취업 부추김 X, '보장' 표현 X).
+- 소식 수집 = **Claude 예약 작업**(추가 비용 없음, 대표 Claude 사용량): 매일 09:40 KST `tools/manager/README.md`를 따라 조사 → `content/news/YYYY-MM-DD.json` 만들고 `node tools/manager/check.mjs` 통과 → 그 파일만 main에 push. 서버는 예약 실행마다 `tick`(src/lib/tick.ts) → `syncNewsDrafts`가 news_items(draft)에 넣고(url unique) 매니저 봇으로 카드. 14일 지난 초안·승인 대기는 자동 ignored. 지침을 바꾸려면 README만 고치면 됨.
+- news_items.kind 추가: korea(한국 생활·일자리) · kculture(K-pop·드라마·영화). 채널 글 아이콘 `NEWS_ICON`.
+- **매니저 봇**(`src/lib/manager.ts`, webhook `/api/manager`, 연결 `/api/manager/setup`, 환경변수 `MANAGER_BOT_TOKEN`): 대표만(OWNER_IDS). 소식 카드 [승인][버리기][우즈벡어 고치기(다음 메시지 = 첫 줄 제목·나머지 본문)][지금 올리기][원문]. /start 상태 · /drafts · /videos · /ig 토큰 · /cancel. 대기 상태 = settings mgr_wait:<id>. 매니저 봇 [관리 화면] 미니앱도 로그인되게 verifyInitData가 두 토큰 모두 받음.
+- **영상**(0013 `manager_videos`, `src/lib/videos.ts`): 매니저 봇에 영상(캡션 = 설명글) → 카드에서 📸 인스타·📢 채널 선택 + 지금 / 타슈켄트 18·21시 예약 → [확정]. 채널 = 매니저 봇이 file_id로 sendVideo(**매니저 봇이 @storytopik 관리자여야 함** — 텔레그램 file_id는 봇마다 달라서). 인스타 = Instagram API with Instagram Login(graph.instagram.com, 페이스북 페이지 불필요, @story.topik 크리에이터 계정) — getFile(봇 제한 **20MB**) → 비공개 저장소 videos → 6시간 서명 링크 → REELS 컨테이너 → FINISHED 확인 → media_publish → 저장소에서 지움. '지금'은 응답 뒤 after()로 최대 4분, 못 끝나면 예약 실행 때 이어서. 동시 처리 막기 = updated_at 낙관적 잠금. 기본 설명글 `DEFAULT_CAPTION`(현지인 확인 필요).
+- 인스타 토큰: Meta 앱 대시보드 → Instagram → API setup with Instagram business login → [Generate token](60일) → 대표가 매니저 봇에 `/ig 토큰`(봇이 메시지 바로 지움) → settings ig_token, 7일마다 자동 연장(refreshIg). 토큰을 대화·저장소에 두지 않음.
+- 대표 준비: BotFather 새 봇 → Vercel MANAGER_BOT_TOKEN + Redeploy → 0013 SQL → [⚙️ 자동] [연결·점검] → 매니저 봇을 채널 관리자로 → /ig 토큰.
+
 ## 공개 홈페이지 — 교육청 원격학원 등록용 (2026-12-05, 대표)
 - 계기: 교육청 인가(원격교습 학원 등록)에 홈페이지 필요. `/` = 공개 홈페이지, 예전 로그인 첫 화면은 **`/login`** 으로 옮김(로그인 안 된 학생은 /login으로 보냄, 위젯 실패 = /login?e=1). 미니앱(`/app`)·봇·관리 화면은 그대로.
 - 페이지: `/`(소개·수업 흐름·교습과정 요약) · `/about`(설립 목적·원격교습 운영 환경·학원 정보) · `/courses`(교습과정·교습비 표·납부·출석 규칙·**환불 기준 = 학원법 시행령 별표4**, #refund) · `/teachers`(강사 인적사항) · `/privacy` · `/terms`. 코드 `src/app/(site)/`, 스타일은 `.s` 안에서만(`site.css`, 앱 globals.css와 안 섞임 — `.top` 같은 앱 클래스 이름 쓰지 말 것).

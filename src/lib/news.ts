@@ -161,7 +161,8 @@ export async function draftFromLink(url: string, pasted: string): Promise<{ ok: 
 
 // ───────── ② 올리기 ─────────
 export async function postNews(n: NewsItem): Promise<{ ok: boolean; error?: string }> {
-  const text = `📰 ${n.title_uz ?? ""}\n\n${n.body_uz ?? ""}${n.source_name ? `\n\n🔗 Manba: ${n.source_name}` : ""}${SIGN}`;
+  const icon = NEWS_ICON[n.kind ?? ""] ?? "📰";
+  const text = `${icon} ${n.title_uz ?? ""}\n\n${n.body_uz ?? ""}${n.source_name ? `\n\n🔗 Manba: ${n.source_name}` : ""}${SIGN}`;
   const cta = n.cta === "consult"
     ? { text: "🎓 STORY CONSULTING · bepul konsultatsiya", url: `https://t.me/${CONSULT_BOT}?start=channel` }
     : BOT_USERNAME ? { text: "📚 STORY Korean · TOPIK darslari", url: `https://t.me/${BOT_USERNAME}?start=channel` } : null;
@@ -174,11 +175,28 @@ export async function postNews(n: NewsItem): Promise<{ ok: boolean; error?: stri
   return { ok: true };
 }
 
-// 예약 실행: 승인된 소식 중 가장 오래된 것 1개
+// 종류 (2026-12-09 매니저 봇): topik · visa(비자·출입국) · study(유학·장학금) · korea(한국 생활·일자리 — 한국에 있는 학생용) · kculture(K-pop·드라마·영화)
+export const NEWS_ICON: Record<string, string> = { topik: "📝", visa: "🛂", study: "🎓", korea: "🇰🇷", kculture: "🎬", culture: "🎬" };
+// 너무 잦지 않게: 한국 생활·일자리는 3일에 1번(주 2번쯤), K-컬처는 2일에 1번
+export const NEWS_GAP_H: Record<string, number> = { korea: 72, kculture: 48 };
+
+async function postedWithin(kind: string, hours: number) {
+  const { data } = await db().from("news_items").select("posted_at").eq("kind", kind).eq("status", "posted").order("posted_at", { ascending: false }).limit(1).maybeSingle();
+  return !!data?.posted_at && Date.now() - Date.parse(data.posted_at) < hours * 3600_000;
+}
+
+// 예약 실행: 승인된 소식 중 가장 오래된 것 1개 (간격 규칙에 걸리면 그다음 것)
 export async function postNextApproved(): Promise<string> {
-  const { data } = await db().from("news_items").select(NEWS_COLS).eq("status", "approved").order("created_at").order("id").limit(1).maybeSingle();
-  if (!data) return "승인된 소식이 없어요";
-  const r = await postNews(data as NewsItem);
+  const { data: list } = await db().from("news_items").select(NEWS_COLS).eq("status", "approved").order("created_at").order("id").limit(30);
+  let data: NewsItem | null = null;
+  for (const n of (list ?? []) as NewsItem[]) {
+    const gap = NEWS_GAP_H[n.kind ?? ""];
+    if (gap && (await postedWithin(n.kind!, gap))) continue;
+    data = n;
+    break;
+  }
+  if (!data) return list?.length ? "승인된 소식은 있지만 간격 규칙으로 오늘은 쉼 (한국 생활 3일·K-컬처 2일)" : "승인된 소식이 없어요";
+  const r = await postNews(data);
   await logEvent(null, "news", String(data.id), r.ok ? "소식 올림" : `소식 올리기 실패: ${r.error}`);
   return r.ok ? `소식 올림(#${data.id})` : `실패: ${r.error}`;
 }
