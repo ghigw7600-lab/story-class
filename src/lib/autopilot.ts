@@ -2,19 +2,22 @@ import "server-only";
 import { ImageResponse } from "next/og";
 import { db, logEvent } from "./db";
 import { BOT_USERNAME, OWNER_IDS } from "./env";
-import { CHANNEL, SIGN, tagLine, HASHTAGS } from "./channel";
-import { CONSULT_BOT } from "./news";
+import { CHANNEL, SIGN, tagLine, HASHTAGS, postNextQuiz, SLOT_RANGE } from "./channel";
+import { CONSULT_BOT, postNextApproved } from "./news";
+import { postNextListening } from "./listening";
 import { CARD_COLS2, CARD_COLS3, NAVY, RED, BLUE, SKY, div, font, nextCard, sendPhoto, type Card } from "./cards";
-import { getSetting, setSetting, autoApprove } from "./settings";
+import { getSetting, setSetting, autoApprove, pastOn } from "./settings";
 import { runExamCampaign } from "./exams";
 import { tgCall } from "./tg";
 import { postNextPast, postPastAnswers } from "./past";
 import { classLines, seatsLeft, postClassDeadlines } from "./classpost";
 import { postFollow } from "./announce";
 
-// 자동 운영 — 경쟁 채널(ONLINE TOPIK, 하루 8~9개)의 리듬을 자동으로.
-// 타슈켄트 시간 기준 하루 일정:
-//   10시 표현 카드(+화·금 투표)  ·  14시 쓰기 연습/팁  ·  18시 퀴즈(일 = 주간 정답)  ·  20시 질문/자료/모집/상담
+// 자동 운영 — 경쟁 채널(ONLINE TOPIK, 하루 8~9개)의 리듬을 자동으로. 2026-12-09 리부트: 하루 4~5개 → 8~10개.
+// 타슈켄트 시간 기준 하루 일정 (🔔 = 알림 소리 나는 글, 나머지는 조용히 — 글이 늘어도 구독자가 채널을 끄지 않게):
+//   08시 아침 퀴즈(2~3급) · 10시 표현 카드 🔔(+화·금 투표) · 12시 소식 🔔(없으면 한국 생활·유학·TOPIK 정보)
+//   14시 월수금 쓰기 / 화 듣기 / 목·토 읽기 지문 / 일 재미 · 16시 월수금 오답노트 / 나머지 문법·어휘·요령
+//   18시 3급 목표 퀴즈 + 오답 해설 🔔 (일 = 주간 정답) · 20시 질문/자료/모집/상담 🔔 · 21시 재미(K-pop·드라마·이모지·문화 퀴즈·밸런스·발음)
 // 우즈벡어 고정 문구는 현지인 확인 필요.
 
 const HOUR = 3600_000;
@@ -23,8 +26,8 @@ export const tashkentDow = () => tashkentNow().getUTCDay(); // 0=일 … 6=토
 const todayStr = () => tashkentNow().toISOString().slice(0, 10);
 
 type TgRes = { ok: boolean; description?: string; result?: { message_id?: number } };
-const post = (text: string, keyboard?: unknown, reply?: number) => tgCall("sendMessage", {
-  chat_id: CHANNEL, text: text.slice(0, 4096), link_preview_options: { is_disabled: true },
+const post = (text: string, keyboard?: unknown, reply?: number, quiet = false) => tgCall("sendMessage", {
+  chat_id: CHANNEL, text: text.slice(0, 4096), link_preview_options: { is_disabled: true }, disable_notification: quiet,
   ...(keyboard ? { reply_markup: keyboard } : {}),
   ...(reply ? { reply_parameters: { message_id: reply, allow_sending_without_reply: true } } : {}),
 }) as Promise<TgRes>;
@@ -72,7 +75,7 @@ async function postWritingAnswers(): Promise<string[]> {
   const { data } = await db().from("daily_cards").select(CARD_COLS2).eq("kind", "writing").eq("status", "posted").is("answer_posted_at", null).not("answer", "is", null).order("posted_at").limit(3);
   const out: string[] = [];
   for (const c of (data ?? []) as unknown as Card[]) {
-    const r = await post(`✅ #${c.tag ?? "51"}쓰기 — namuna javob\n\n${c.answer}\n\n💡 Ma’nosi to‘g‘ri bo‘lsa, boshqa javob ham to‘g‘ri bo‘lishi mumkin. Javobingizni namuna bilan solishtiring!${SIGN}`, undefined, c.message_id ?? undefined);
+    const r = await post(`✅ #${c.tag ?? "51"}쓰기 — namuna javob\n\n${c.answer}\n\n💡 Ma’nosi to‘g‘ri bo‘lsa, boshqa javob ham to‘g‘ri bo‘lishi mumkin. Javobingizni namuna bilan solishtiring!${SIGN}`, undefined, c.message_id ?? undefined, true);
     if (r.ok) await db().from("daily_cards").update({ answer_posted_at: new Date().toISOString() }).eq("id", c.id);
     out.push(r.ok ? `쓰기 정답 올림(#${c.id})` : `쓰기 정답 실패: ${r.description}`);
   }
@@ -82,18 +85,27 @@ async function postWritingAnswers(): Promise<string[]> {
 export async function postWriting(c: Card): Promise<string> {
   try {
     const caption = `✍️ #${c.tag ?? "51"}쓰기 · Yozib ko‘ring!\n\n${c.body_uz || "㉠ va ㉡ o‘rniga mos javobni izohlarda yozing 👇"}\n\n✅ Namuna javob keyingi yozish kunida kanalda chiqadi.${tagLine("writing")}${SIGN}`;
-    const r = await sendPhoto(await renderWriting(c), caption.slice(0, 1024), null); // 댓글로 답 받기 → 버튼 없음
+    const r = await sendPhoto(await renderWriting(c), caption.slice(0, 1024), null, true); // 댓글로 답 받기 → 버튼 없음
     if (!r.ok) return `쓰기 연습 실패: ${r.description}`;
     await markPosted(c.id, r.result?.message_id);
     return `쓰기 연습 올림(#${c.id})`;
   } catch (e) { return `쓰기 그림 실패: ${String(e).slice(0, 80)}`; }
 }
 
-// ───────── ② 어휘·문법 팁 (화·목·토 14시) ─────────
-const TIP_LABEL: Record<string, string> = { grammar: "📗 Grammatika", word: "📘 So‘z boyligi", tip: "🎯 TOPIK maslahat" };
+// ───────── ② 팁 세 묶음: 학습 팁 · 오답노트(우즈벡 학생이 자주 틀리는 것) · 정보(TOPIK·한국 생활·유학) ─────────
+export const STUDY_TAGS = ["grammar", "word", "tip"];
+export const MISTAKE_TAGS = ["mistake"];
+export const INFO_TAGS = ["topikinfo", "korea", "study"];
+const TIP_LABEL: Record<string, string> = {
+  grammar: "📗 Grammatika", word: "📘 So‘z boyligi", tip: "🎯 TOPIK maslahat",
+  mistake: "🧯 Ko‘p qilinadigan xato · 오답노트", topikinfo: "📋 TOPIK haqida", korea: "🇰🇷 Koreyada hayot", study: "🎓 Koreyada o‘qish",
+};
+// 버튼이 붙으면 댓글 칸이 숨겨짐 → 댓글을 받는 글(오답노트·정보)은 버튼 없이, 유학 글만 상담 버튼
+const tipButton = (tag: string) => STUDY_TAGS.includes(tag) ? botBtn("lib", "📚 Bepul materiallar · botda")
+  : tag === "study" ? { inline_keyboard: [[{ text: "🎓 Bepul konsultatsiya · STORY CONSULTING", url: `https://t.me/${CONSULT_BOT}?start=storytopik` }]] } : undefined;
 export async function postTip(c: Card): Promise<string> {
   const head = `${TIP_LABEL[c.tag ?? "tip"] ?? "💡"}${c.body_ko ? ` · ${c.body_ko}` : ""}`;
-  const r = await post(`${head}\n\n${c.body_uz ?? ""}${tagLine(c.tag ?? "tip")}${SIGN}`, botBtn("lib", "📚 Bepul materiallar · botda"));
+  const r = await post(`${head}\n\n${c.body_uz ?? ""}${tagLine(c.tag ?? "tip")}${SIGN}`, tipButton(c.tag ?? "tip"), undefined, true);
   if (!r.ok) return `팁 실패: ${r.description}`;
   await markPosted(c.id, r.result?.message_id);
   return `팁 올림(#${c.id})`;
@@ -204,11 +216,13 @@ export async function postConsult(force = false): Promise<string> {
   return "유학 상담 글 올림";
 }
 
-// ───────── ⑦ 재미 콘텐츠 (일요일) ─────────
-// 14시 = 글: kpop · drama · real · proverb  /  20시 = 참여: balance(투표) · food(메뉴판 읽기 챌린지)
+// ───────── ⑦ 재미 콘텐츠 (매일 21시 + 일요일 14·20시) ─────────
+// 읽는 글: kpop · drama · real · proverb  /  참여: balance(투표) · food(메뉴판 읽기) · tongue(발음 챌린지)  /  퀴즈: emoji(이모지 단어) · culture(한국 문화)
 export const FUN_DAY = ["kpop", "drama", "real", "proverb"];
-export const FUN_NIGHT = ["balance", "food"];
+export const FUN_NIGHT = ["balance", "food", "tongue"];
+export const FUN_QUIZ = ["emoji", "culture"];
 const FUN_HEAD: Record<string, string> = {
+  tongue: "👅 Tez aytish challenji", emoji: "🧩 Emoji so‘z o‘yini", culture: "🇰🇷 Koreyani bilasizmi?",
   kpop: "🎵 K-pop bilan koreys tili", drama: "🎬 Dramalarda tez-tez eshitiladi", real: "😎 Darslikda vs hayotda", proverb: "📜 Koreys maqoli",
 };
 
@@ -240,17 +254,24 @@ export async function postFun(c: Card): Promise<string> {
   if (tag === "balance") {
     const opts = (c.options ?? []).slice(0, 10);
     if (opts.length < 2) return "투표 선택지가 2개 이상 필요해요";
-    r = (await tgCall("sendPoll", { chat_id: CHANNEL, question: `⚖️ ${c.question ?? ""}`.slice(0, 300), options: opts.map((t) => ({ text: t.slice(0, 100) })), is_anonymous: true })) as TgRes;
+    r = (await tgCall("sendPoll", { chat_id: CHANNEL, question: `⚖️ ${c.question ?? ""}`.slice(0, 300), options: opts.map((t) => ({ text: t.slice(0, 100) })), is_anonymous: true, disable_notification: true })) as TgRes;
+  } else if (FUN_QUIZ.includes(tag)) {
+    const opts = (c.options ?? []).slice(0, 10);
+    const correct = opts.indexOf(c.answer ?? "");
+    if (correct < 0) return "정답이 선택지에 없어요 — 정답을 선택지와 똑같이 써 주세요";
+    r = (await tgCall("sendPoll", { chat_id: CHANNEL, question: `${FUN_HEAD[tag]}\n${c.question ?? ""}`.slice(0, 300), options: opts.map((t) => ({ text: t.slice(0, 100) })), type: "quiz", correct_option_id: correct, is_anonymous: true, disable_notification: true, ...(c.note_uz ? { explanation: c.note_uz.slice(0, 200) } : {}) })) as TgRes;
+  } else if (tag === "tongue") {
+    r = await post(`${FUN_HEAD.tongue}\n\n🗣 ${c.expr_ko ?? ""}\n\n🇺🇿 ${c.meaning_uz ?? ""}\n\n${c.body_uz ?? ""}${SIGN}`, undefined, undefined, true); // 댓글에 음성 → 버튼 없음
   } else if (tag === "food") {
     try {
       const caption = `🍜 O‘qish challenji · ${c.question ?? ""}\n\n${c.body_uz || "Menyuni ovoz chiqarib o‘qing va izohlarda 🎙 ovozli xabar qoldiring! Qaysi taomni buyurtma qilardingiz?"}${SIGN}`;
-      r = await sendPhoto(await renderFood(c), caption.slice(0, 1024), null); // 댓글에 음성 → 버튼 없음
+      r = await sendPhoto(await renderFood(c), caption.slice(0, 1024), null, true); // 댓글에 음성 → 버튼 없음
     } catch (e) { return `메뉴판 그림 실패: ${String(e).slice(0, 80)}`; }
   } else {
     const ex = (c.examples ?? []).map((x) => `📝 ${x.ko}\n— ${x.uz}`).join("\n");
     const head = `${FUN_HEAD[tag] ?? "✨"}\n\n🇰🇷 ${c.expr_ko ?? ""}${c.meaning_uz ? ` — ${c.meaning_uz}` : ""}`;
     const kb = c.url ? { inline_keyboard: [[{ text: tag === "kpop" ? "▶️ Rasmiy MV (YouTube)" : "🔗 Ko‘rish", url: c.url }]] } : botBtn("lib", "📚 Bepul materiallar · botda");
-    r = await post(`${head}\n\n${c.body_uz ?? ""}${ex ? `\n\n${ex}` : ""}${tagLine(tag)}${SIGN}`, kb);
+    r = await post(`${head}\n\n${c.body_uz ?? ""}${ex ? `\n\n${ex}` : ""}${tagLine(tag)}${SIGN}`, kb, undefined, true);
   }
   if (!r.ok) return `재미 콘텐츠 실패: ${r.description}`;
   await markPosted(c.id, r.result?.message_id);
@@ -271,25 +292,67 @@ async function postNextFun(tags: string[]): Promise<string> {
 }
 
 // ───────── 시간대별 실행 ─────────
-async function postNextOf(kind: "writing" | "tip" | "question"): Promise<string> {
+async function postNextTip(tags: string[]): Promise<string | null> {
+  const c = await nextCard("tip", tags);
+  if (!c) return null;
+  const r = await postTip(c);
+  await logEvent(null, "auto", c.tag ?? "tip", r);
+  return r;
+}
+
+async function postNextOf(kind: "writing" | "question"): Promise<string> {
   if (await postedRecently(kind)) return `${kind} 오늘 이미 올림`;
   const c = await nextCard(kind);
-  const name = { writing: "쓰기 연습", tip: "팁", question: "참여 질문" }[kind];
+  const name = { writing: "쓰기 연습", question: "참여 질문" }[kind];
   if (!c) return `창고에 ${name}가 없어요`;
-  const r = kind === "writing" ? await postWriting(c) : kind === "tip" ? await postTip(c) : await postQuestion(c);
+  const r = kind === "writing" ? await postWriting(c) : await postQuestion(c);
   await logEvent(null, "auto", kind, r);
   return r;
 }
 
-// 14시: 월·수·금 = 쓰기 연습(+지난 쓰기 정답) / 화·목 = 기출 1문제(없으면 팁) / 토 = 팁 / 일 = 재미(K-pop·드라마·실제 한국어·속담)  + 시험 당일 실시간 글
+// 08시: 아침 퀴즈 (2~3급, 짧게)
+export async function runEarly(): Promise<string[]> {
+  return [(await postNextQuiz("early")) ?? "아침 퀴즈 창고가 비었어요"];
+}
+
+// 12시: 승인된 소식이 있으면 소식, 없으면 정보 글(TOPIK·한국 생활·유학) — 이 시간은 비지 않게
+export async function runNoon(): Promise<string[]> {
+  const news = await postNextApproved();
+  if (news.startsWith("소식 올림")) return [news];
+  return [news, (await postNextTip(INFO_TAGS)) ?? "정보 글 창고가 비었어요"];
+}
+
+// 14시: 월·수·금 = 쓰기 연습(+지난 쓰기 정답) / 화 = 듣기(녹음 있으면) / 목·토 = 읽기 지문 문제 / 일 = 재미  + 시험 당일 실시간 글
+// 기출 원문은 허락받기 전까지 쉼 — [⚙️ 자동]에서 켜면 목요일에 다시 올라감
 export async function runAfternoon(): Promise<string[]> {
   const d = tashkentDow();
   const out: string[] = [];
+  const reading = async () => (await postNextQuiz("reading")) ?? (await postNextTip(STUDY_TAGS)) ?? "읽기 문제·팁 창고가 비었어요";
   if (d === 1 || d === 3 || d === 5) { out.push(...await postWritingAnswers()); out.push(await postNextOf("writing")); }
-  else if (d === 2 || d === 4) out.push((await postNextPast()) ?? await postNextOf("tip")); // 화·목 = 기출 1문제 (준비된 게 없으면 팁)
-  else if (d === 6) out.push(await postNextOf("tip"));
+  else if (d === 2) out.push((await postNextListening()) ?? await reading());
+  else if (d === 4) out.push(((await pastOn()) ? await postNextPast() : null) ?? await reading());
+  else if (d === 6) out.push(await reading());
   else out.push(await postNextFun(FUN_DAY)); // 일요일
   out.push(...await runExamCampaign("afternoon"));
+  return out;
+}
+
+// 16시: 월·수·금 = 오답노트 / 화·목·토·일 = 문법·어휘·요령 (한쪽이 비면 다른 쪽)
+export async function runTeatime(): Promise<string[]> {
+  const d = tashkentDow();
+  const order = d === 1 || d === 3 || d === 5 ? [MISTAKE_TAGS, STUDY_TAGS] : [STUDY_TAGS, MISTAKE_TAGS];
+  return [(await postNextTip(order[0])) ?? (await postNextTip(order[1])) ?? "팁 창고가 비었어요"];
+}
+
+// 21시: 재미 — 월·수·일 퀴즈(이모지·문화) / 화·금 읽는 글(K-pop·드라마·실제 한국어·속담) / 목·토 참여(밸런스·메뉴판·발음)
+export async function runNight(): Promise<string[]> {
+  const main = [FUN_QUIZ, FUN_QUIZ, FUN_DAY, FUN_QUIZ, FUN_NIGHT, FUN_DAY, FUN_NIGHT][tashkentDow()];
+  const out: string[] = [];
+  for (const tags of [main, ...[FUN_QUIZ, FUN_DAY, FUN_NIGHT].filter((t) => t !== main)]) {
+    const r = await postNextFun(tags);
+    out.push(r);
+    if (!r.startsWith("창고에")) break; // 그 묶음이 비었을 때만 다른 묶음으로
+  }
   return out;
 }
 
@@ -311,22 +374,29 @@ export async function runEvening(): Promise<string[]> {
 }
 
 // ───────── 창고 점검: 남은 날 수 ─────────
-// 한 주에 쓰는 양: 표현 7 · 투표 2 · 쓰기 3 · 팁 3 · 질문 4 · 재미 2 · 퀴즈 6
-export const PER_WEEK: Record<string, number> = { expression: 7, poll: 2, writing: 3, tip: 3, question: 4, fun: 2, past: 2, quiz: 6 };
-export const KIND_KO: Record<string, string> = { expression: "표현 카드", poll: "투표", writing: "쓰기 연습", tip: "팁", question: "참여 질문", fun: "재미 콘텐츠", past: "기출 해설", quiz: "퀴즈" };
-
+// 한 주에 쓰는 양 (2026-12-09 편성 기준)
+export const KIND_KO: Record<string, string> = {
+  quiz_early: "아침 퀴즈 (2~3급)", quiz_evening: "저녁 퀴즈 (3급 + 오답 해설)", quiz_reading: "읽기 지문 문제",
+  expression: "표현 카드", poll: "투표", writing: "쓰기 연습", mistake: "오답노트", study: "문법·어휘·요령", info: "정보 (TOPIK·생활·유학)",
+  question: "참여 질문", fun_read: "재미: 읽는 글", fun_join: "재미: 밸런스·메뉴판·발음", fun_quiz: "재미: 이모지·문화 퀴즈", tip: "팁", fun: "재미 콘텐츠",
+};
 export async function stock(): Promise<{ kind: string; left: number; days: number }[]> {
   const sb = db();
-  const auto = await autoApprove();
-  const st = auto ? ["draft", "approved"] : ["approved"];
-  const out: { kind: string; left: number; days: number }[] = [];
-  for (const kind of ["expression", "poll", "writing", "tip", "question", "fun"]) {
-    const { count } = await sb.from("daily_cards").select("id", { count: "exact", head: true }).eq("kind", kind).in("status", st);
-    out.push({ kind, left: count ?? 0, days: Math.floor(((count ?? 0) / PER_WEEK[kind]) * 7) });
-  }
-  const { count: q } = await sb.from("channel_posts").select("id", { count: "exact", head: true }).eq("status", "queued");
-  out.push({ kind: "quiz", left: q ?? 0, days: Math.floor(((q ?? 0) / PER_WEEK.quiz) * 7) });
-  return out;
+  const st = (await autoApprove()) ? ["draft", "approved"] : ["approved"];
+  const card = async (kind: string, tags?: string[]) => {
+    let q = sb.from("daily_cards").select("id", { count: "exact", head: true }).eq("kind", kind).in("status", st);
+    if (tags) q = q.in("tag", tags);
+    return (await q).count ?? 0;
+  };
+  const quiz = async (slot: keyof typeof SLOT_RANGE) =>
+    (await sb.from("channel_posts").select("id", { count: "exact", head: true }).eq("status", "queued").gte("sort", SLOT_RANGE[slot][0]).lt("sort", SLOT_RANGE[slot][1])).count ?? 0;
+  const rows: [string, number, Promise<number>][] = [
+    ["quiz_early", 7, quiz("early")], ["expression", 7, card("expression")], ["poll", 2, card("poll")], ["info", 7, card("tip", INFO_TAGS)],
+    ["writing", 3, card("writing")], ["quiz_reading", 3, quiz("reading")], ["mistake", 3, card("tip", MISTAKE_TAGS)], ["study", 4, card("tip", STUDY_TAGS)],
+    ["quiz_evening", 6, quiz("evening")], ["question", 4, card("question")],
+    ["fun_read", 3, card("fun", FUN_DAY)], ["fun_join", 3, card("fun", FUN_NIGHT)], ["fun_quiz", 3, card("fun", FUN_QUIZ)],
+  ];
+  return Promise.all(rows.map(async ([kind, perWeek, n]) => { const left = await n; return { kind, left, days: Math.floor((left / perWeek) * 7) }; }));
 }
 
 // 월요일 아침: 2주 치 밑으로 떨어진 게 있으면 대표에게 한 번 알림
@@ -334,7 +404,7 @@ export async function stockAlert(origin: string): Promise<string | null> {
   if (tashkentDow() !== 1) return null;
   const low = (await stock()).filter((s) => s.days < 14);
   if (!low.length) return null;
-  const text = `📦 자동 운영 창고가 줄었어요\n\n${low.map((s) => `• ${KIND_KO[s.kind]}: ${s.left}개 (약 ${s.days}일 치)`).join("\n")}\n\nClaude 대화에서 "다음 묶음 만들어줘"라고 하면 SQL로 채워 드려요.`;
+  const text = `📦 자동 운영 창고가 줄었어요\n\n${low.map((s) => `• ${KIND_KO[s.kind]}: ${s.left}개 (약 ${s.days}일 치)`).join("\n")}\n\nClaude 대화에서 "다음 묶음 만들어줘"라고 하면 채워 드려요.`;
   await Promise.all(OWNER_IDS.map((id) => tgCall("sendMessage", {
     chat_id: id, text, reply_markup: { inline_keyboard: [[{ text: "⚙️ 자동 운영 보기", web_app: { url: `${origin}/app?to=/admin/auto` } }]] },
   })));

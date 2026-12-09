@@ -1,4 +1,5 @@
 import "server-only";
+import { saveVoice, sendScript } from "./listening";
 import { db, logEvent } from "./db";
 import { tgCall } from "./tg";
 import { notifyOwners } from "./notify";
@@ -95,7 +96,7 @@ type From = { id: number; first_name?: string; username?: string; language_code?
 type FileRef = { file_id: string; file_name?: string; title?: string };
 export type Msg = {
   chat: { id: number; type: string }; from?: From; text?: string; caption?: string;
-  document?: FileRef; audio?: FileRef; video?: FileRef; photo?: FileRef[];
+  document?: FileRef; audio?: FileRef; video?: FileRef; photo?: FileRef[]; voice?: FileRef;
   forward_origin?: { type: string; chat?: { id: number; title?: string; username?: string } };
 };
 export type Cb = { id: string; from: From; data?: string; message?: { chat: { id: number } } };
@@ -314,8 +315,12 @@ export async function onMessage(m: Msg, origin: string) {
     await tgCall("sendMessage", { chat_id: m.chat.id, text: `🗄 보관 채널로 연결했어요: ${ch.title ?? ch.id}\n봇이 이 채널의 관리자(메시지 게시 권한)여야 해요. 이제 관리 화면 [📝 기출]에서 파일을 올리면 여기에 보관돼요.` });
     return;
   }
+  // 대표: 듣기 문제 녹음 (/rec → 대본 → 음성 메시지)
+  if (owner && m.voice) return saveVoice(m.chat.id, m.voice.file_id);
   if (owner && (await ownerUpload(m))) return;
   const text = (m.text ?? "").trim();
+  const rec = owner ? text.match(/^(?:\/rec|녹음)(?:\s+(\d+))?$/) : null;
+  if (rec) return sendScript(m.chat.id, rec[1] ? Number(rec[1]) : undefined);
 
   // 대표 전용: 학생 화면(우즈벡어) ↔ 한국어
   if (owner && (text === "/uz" || text === "/ko")) {

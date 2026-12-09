@@ -18,6 +18,15 @@ export async function toggleAuto(f: FormData) {
   back(`m=${on ? "on" : "off"}`);
 }
 
+// 기출 원문 올리기 켜기·끄기 (허락 전 = 꺼짐)
+export async function togglePast(f: FormData) {
+  const me = await requireOwner();
+  const on = str(f, "on") === "on";
+  await setSetting("past_on", on ? "on" : "off");
+  await logEvent(me.tg_id, "auto", "past_on", on ? "켬" : "끔");
+  back(`m=${on ? "paston" : "pastoff"}`);
+}
+
 export async function rejectItem(f: FormData) {
   const me = await requireOwner();
   const id = Number(str(f, "id"));
@@ -29,7 +38,7 @@ export async function saveItem(f: FormData) {
   await requireOwner();
   const id = Number(str(f, "id"));
   const patch: Record<string, string | null> = {};
-  for (const k of ["question", "body_ko", "body_uz", "answer", "expr_ko", "meaning_uz"]) if (f.has(k)) patch[k] = str(f, k) || null;
+  for (const k of ["question", "body_ko", "body_uz", "answer", "expr_ko", "meaning_uz", "note_uz"]) if (f.has(k)) patch[k] = str(f, k) || null;
   if (f.has("options")) (patch as Record<string, unknown>).options = str(f, "options").split("\n").map((x) => x.trim()).filter(Boolean);
   await db().from("daily_cards").update(patch).eq("id", id).in("status", ["draft", "approved"]);
   back(`m=saved#i${id}`);

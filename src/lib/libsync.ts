@@ -18,8 +18,8 @@ const day = (iso: string | null) => (iso ? iso.slice(5, 10).split("-").reverse()
 type Row = { source: string; category: string; title: string; description: string | null; url: string; created_at?: string };
 type C = { id: number; kind: string; tag: string | null; expr_ko: string | null; meaning_uz: string | null; body_ko: string | null; body_uz: string | null; question: string | null; message_id: number | null; posted_at: string | null };
 
-const TIP_CAT: Record<string, string> = { grammar: "words", word: "words", tip: "guide" };
-const TIP_HEAD: Record<string, string> = { grammar: "📗 Grammatika", word: "📘 So‘z", tip: "🎯 TOPIK maslahat" };
+const TIP_CAT: Record<string, string> = { grammar: "words", word: "words", tip: "guide", mistake: "words", topikinfo: "guide", korea: "guide", study: "guide" };
+const TIP_HEAD: Record<string, string> = { grammar: "📗 Grammatika", word: "📘 So‘z", tip: "🎯 TOPIK maslahat", mistake: "🧯 Xato", topikinfo: "📋 TOPIK", korea: "🇰🇷 Koreya", study: "🎓 O‘qish" };
 const FUN_HEAD: Record<string, string> = { kpop: "🎵 K-pop", drama: "🎬 Drama", real: "😎 Hayotda", proverb: "📜 Maqol" };
 const PAST_KIND: Record<string, string> = { listening: "듣기", reading: "읽기", writing: "쓰기" };
 

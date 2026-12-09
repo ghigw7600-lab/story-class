@@ -90,13 +90,14 @@ const classButton = () => BOT_USERNAME
 export type TgRes = { ok: boolean; description?: string; result?: { message_id?: number } };
 
 // keyboard: 안 주면 수업 봇 버튼, null 이면 버튼 없음 (버튼이 있으면 텔레그램이 댓글 칸을 숨김)
-export async function sendPhoto(png: ArrayBuffer, caption: string, keyboard?: unknown): Promise<TgRes> {
+export async function sendPhoto(png: ArrayBuffer, caption: string, keyboard?: unknown, quiet = false): Promise<TgRes> {
   if (!BOT_TOKEN) return { ok: false, description: "BOT_TOKEN 없음" };
   const f = new FormData();
   f.set("chat_id", CHANNEL);
   f.set("caption", caption);
   const kb = keyboard === null ? null : keyboard ?? classButton();
   if (kb) f.set("reply_markup", JSON.stringify(kb));
+  if (quiet) f.set("disable_notification", "true");
   f.set("photo", new Blob([png], { type: "image/png" }), "story-korean.png");
   try {
     const r = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: "POST", body: f, signal: AbortSignal.timeout(20000) });
@@ -112,7 +113,7 @@ export async function postCard(c: Card): Promise<{ ok: boolean; error?: string }
   } else {
     const opts = (c.options ?? []).filter(Boolean).slice(0, 10);
     if (!c.question || opts.length < 2) return { ok: false, error: "질문과 보기 2개 이상이 필요해요" };
-    r = (await tgCall("sendPoll", { chat_id: CHANNEL, question: c.question.slice(0, 300), options: opts.map((t) => ({ text: t.slice(0, 100) })), is_anonymous: true })) as TgRes;
+    r = (await tgCall("sendPoll", { chat_id: CHANNEL, question: c.question.slice(0, 300), options: opts.map((t) => ({ text: t.slice(0, 100) })), is_anonymous: true, disable_notification: true })) as TgRes;
   }
   if (!r.ok) return { ok: false, error: r.description ?? "텔레그램 오류" };
   await db().from("daily_cards").update({ status: "posted", posted_at: new Date().toISOString(), message_id: r.result?.message_id ?? null }).eq("id", c.id);
@@ -120,13 +121,15 @@ export async function postCard(c: Card): Promise<{ ok: boolean; error?: string }
 }
 
 // 다음에 올릴 카드: 승인된 것 먼저, 자동 승인이 켜져 있으면 초안도 (버린 것은 제외)
-export async function nextCard(kind: Card["kind"]): Promise<Card | null> {
-  const sb = db();
-  const { data } = await sb.from("daily_cards").select(CARD_COLS2).eq("kind", kind).eq("status", "approved").order("sort").order("id").limit(1).maybeSingle();
-  if (data) return data as unknown as Card;
-  if (!(await autoApprove())) return null;
-  const { data: d2 } = await sb.from("daily_cards").select(CARD_COLS2).eq("kind", kind).eq("status", "draft").order("sort").order("id").limit(1).maybeSingle();
-  return (d2 as unknown as Card) ?? null;
+// tags: 같은 종류(tip) 안에서 오답노트·정보·학습 팁을 나눠 고를 때
+export async function nextCard(kind: Card["kind"], tags?: string[]): Promise<Card | null> {
+  const find = async (status: string) => {
+    let q = db().from("daily_cards").select(CARD_COLS2).eq("kind", kind).eq("status", status);
+    if (tags) q = q.in("tag", tags);
+    const { data } = await q.order("sort").order("id").limit(1).maybeSingle();
+    return (data as unknown as Card) ?? null;
+  };
+  return (await find("approved")) ?? ((await autoApprove()) ? await find("draft") : null);
 }
 
 export async function postNextCard(kind: "expression" | "poll"): Promise<string> {

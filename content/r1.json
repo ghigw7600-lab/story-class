@@ -1,0 +1,1819 @@
+{
+ "id": "r1",
+ "quizzes": [
+  {
+   "sort": 1000,
+   "source": "STORY 연습문제 · 문법",
+   "level": "2급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n버스를 잘못 ( ) 다른 동네에 갔어요.",
+   "options": [
+    "타서",
+    "타면",
+    "타려고",
+    "타지만"
+   ],
+   "correct": 0,
+   "explain_short": "-아서/어서 = sabab. 잘못 타다 = noto‘g‘ri avtobusga chiqib qolmoq.",
+   "explain_full": null
+  },
+  {
+   "sort": 1001,
+   "source": "STORY 연습문제 · 어휘",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n밤에 커피를 마셨더니 잠이 안 ( ).",
+   "options": [
+    "자요",
+    "와요",
+    "가요",
+    "해요"
+   ],
+   "correct": 1,
+   "explain_short": "잠이 오다 = uyqu kelmoq. 잠을 자다 = uxlamoq. 이/가 bilan 오다, 을/를 bilan 자다.",
+   "explain_full": null
+  },
+  {
+   "sort": 1002,
+   "source": "STORY 연습문제 · 문법",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n오늘은 산책하( ) 좋은 날씨예요.",
+   "options": [
+    "기에",
+    "느라",
+    "거나",
+    "려고"
+   ],
+   "correct": 0,
+   "explain_short": "-기에 좋다 = …ish uchun qulay/yaxshi. 산책하기에 좋다 = sayr qilishga zo‘r.",
+   "explain_full": null
+  },
+  {
+   "sort": 1003,
+   "source": "STORY 연습문제 · 어휘 · 반대말",
+   "level": "3급",
+   "passage": null,
+   "question": "‘늘다’의 반대말은 무엇입니까?",
+   "options": [
+    "오르다",
+    "붙다",
+    "줄다",
+    "크다"
+   ],
+   "correct": 2,
+   "explain_short": "늘다 = ko‘paymoq ↔ 줄다 = kamaymoq. 오르다 ↔ 내리다 (narx). 쓰기 53 uchun kerak!",
+   "explain_full": null
+  },
+  {
+   "sort": 1004,
+   "source": "STORY 연습문제 · 문법",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n약을 먹었( ) 아직도 머리가 아파요.",
+   "options": [
+    "으니까",
+    "으면",
+    "는데도",
+    "거나"
+   ],
+   "correct": 2,
+   "explain_short": "-는데도 = …gan bo‘lsa ham. Dori ichdim, lekin kutilgan natija bo‘lmadi.",
+   "explain_full": null
+  },
+  {
+   "sort": 1005,
+   "source": "STORY 연습문제 · 조사",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n이 문제는 너무 어려워서 선생님( ) 못 풀었어요.",
+   "options": [
+    "으로",
+    "에서",
+    "에게",
+    "조차"
+   ],
+   "correct": 3,
+   "explain_short": "-조차 = hatto … ham. Kutilmagan, eng chekka holat: hatto ustoz ham yecholmadi.",
+   "explain_full": null
+  },
+  {
+   "sort": 1006,
+   "source": "STORY 연습문제 · 문법",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n창문을 ( ) 자서 감기에 걸렸어요.",
+   "options": [
+    "여는 김에",
+    "연 채로",
+    "여느라고",
+    "열 만큼"
+   ],
+   "correct": 1,
+   "explain_short": "-(으)ㄴ 채로 = …gan holatda. 창문을 연 채로 = derazani ochiq qoldirib.",
+   "explain_full": null
+  },
+  {
+   "sort": 1007,
+   "source": "STORY 연습문제 · 어휘",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n제가 잘못했기 때문에 친구에게 먼저 ( )했어요.",
+   "options": [
+    "축하",
+    "소개",
+    "칭찬",
+    "사과"
+   ],
+   "correct": 3,
+   "explain_short": "사과하다 = kechirim so‘ramoq (사과 = olma ham!). 잘못하다 = ayb ish qilmoq.",
+   "explain_full": null
+  },
+  {
+   "sort": 2000,
+   "source": "STORY 연습문제 · 읽기 1–2번 유형 · 문법",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n길이 너무 막혀서 하마터면 비행기를 ( ).",
+   "options": [
+    "놓친 적이 있다",
+    "놓칠 뻔했다",
+    "놓친 셈이다",
+    "놓칠 만했다"
+   ],
+   "correct": 1,
+   "explain_short": "하마터면 = sal qolsa. Doim -(으)ㄹ 뻔하다 bilan keladi: bo‘lishiga oz qoldi, lekin bo‘lmadi.",
+   "explain_full": "✅ 놓칠 뻔했다\nsal qolsa kechikardim, lekin ulgurdim\n\n❌ 놓친 적이 있다\n“…gan paytim bo‘lgan” — tajriba haqida. 하마터면 bilan ishlatilmaydi\n\n❌ 놓칠 만했다\n“…ishga arziydi / tabiiy edi” — ma’noga mos emas\n\n❌ 놓친 셈이다\n“deyarli kechikkan hisob” — bu yerda esa ulgurgan\n\n🔑 Gapda 하마터면 ko‘rsangiz, javobdan darrov -(으)ㄹ 뻔했다 ni qidiring."
+  },
+  {
+   "sort": 2001,
+   "source": "STORY 연습문제 · 읽기 3–4번 유형 · 비슷한 의미",
+   "level": "3급",
+   "passage": null,
+   "question": "[ ] 부분과 의미가 가장 비슷한 것을 고르십시오.\n회의가 [끝나는 대로] 연락드리겠습니다.",
+   "options": [
+    "끝나더라도",
+    "끝나기 전에",
+    "끝나는 동안",
+    "끝나자마자"
+   ],
+   "correct": 3,
+   "explain_short": "-는 대로 = …ishi bilanoq ≈ -자마자. Ikkalasi ham “darhol, kechiktirmasdan” degani.",
+   "explain_full": "✅ 끝나자마자\ntugashi bilanoq — ma’nosi bir xil\n\n❌ 끝나기 전에\ntugashidan oldin — teskari\n\n❌ 끝나는 동안\ntugayotgan payt davomida — boshqa ma’no\n\n❌ 끝나더라도\ntugasa ham — qarama-qarshilik\n\n🔑 -는 대로 ning 2 ta ma’nosi bor: ① …ishi bilanoq (끝나는 대로) ② …ganidek (들은 대로). Gapdan ajrating."
+  },
+  {
+   "sort": 2002,
+   "source": "STORY 연습문제 · 읽기 21번 유형 · 관용 표현",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n민수는 친구의 비밀을 절대 말하지 않는다. 친구들은 민수가 ( ) 고민을 이야기한다.",
+   "options": [
+    "귀가 얇아서",
+    "입이 무거워서",
+    "발이 넓어서",
+    "손이 커서"
+   ],
+   "correct": 1,
+   "explain_short": "입이 무겁다 = sir saqlay oladi. Teskarisi: 입이 가볍다 = gapni ushlab turolmaydi.",
+   "explain_full": "✅ 입이 무거워서\nsir saqlay oladi (so‘zma-so‘z: og‘zi og‘ir)\n\n❌ 발이 넓어서\ntanish-bilishi ko‘p — sirga aloqasi yo‘q\n\n❌ 손이 커서\nqo‘li ochiq, ko‘p qilib beradi\n\n❌ 귀가 얇아서\ngapga tez ishonadi\n\n🔑 Tana a’zolari bilan iboralar (입·발·손·귀·눈) TOPIK II da ko‘p uchraydi. Juftlab yodlang: 무겁다 ↔ 가볍다."
+  },
+  {
+   "sort": 2003,
+   "source": "STORY 연습문제 · 읽기 1–2번 유형 · 문법",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n학교에 ( ) 우체국에 들러서 소포를 보냈다.",
+   "options": [
+    "가느라고",
+    "가려면",
+    "가는 만큼",
+    "가는 길에"
+   ],
+   "correct": 3,
+   "explain_short": "-는 길에 = ketayotib, yo‘l-yo‘lakay. 들르다 (kirib o‘tmoq) bilan ko‘p ishlatiladi.",
+   "explain_full": "✅ 가는 길에\nketayotib, yo‘l-yo‘lakay\n\n❌ 가느라고\n“borish bilan band bo‘lib” — keyin odatda yomon natija keladi\n\n❌ 가는 만큼\n“borgan darajada” — mos emas\n\n❌ 가려면\n“borish uchun” — shart, keyin …해야 한다 keladi\n\n🔑 들르다, 사다, 만나다 fe’llari + yo‘l ma’nosi bo‘lsa → 가는 길에 / 오는 길에."
+  },
+  {
+   "sort": 2004,
+   "source": "STORY 연습문제 · 읽기 25–27번 유형 · 신문 제목",
+   "level": "4급 도전",
+   "passage": null,
+   "question": "신문 기사의 제목을 가장 잘 설명한 것을 고르십시오.\n“배추값 껑충, 김장 고민 깊어져”",
+   "options": [
+    "김장을 하는 사람이 줄어서 배추값이 떨어졌다.",
+    "배추값이 크게 올라서 김장을 걱정하는 사람이 많다.",
+    "배추가 맛이 없어서 김장을 하지 않는다.",
+    "배추값이 내려서 김장을 하는 사람이 늘었다."
+   ],
+   "correct": 1,
+   "explain_short": "껑충 = sakrab, keskin (narx oshganda). 김장 = qishga ko‘p kimchi tayyorlash.",
+   "explain_full": "✅ 배추값이 크게 올라서 김장을 걱정하는 사람이 많다.\n껑충 = keskin oshdi, 고민 깊어져 = tashvish kuchaydi\n\n❌ 배추값이 내려서 김장을 하는 사람이 늘었다.\n껑충 — oshish, tushish emas\n\n❌ 김장을 하는 사람이 줄어서 배추값이 떨어졌다.\nnarx ham, sabab ham noto‘g‘ri\n\n❌ 배추가 맛이 없어서 김장을 하지 않는다.\nsarlavhada ta’m haqida gap yo‘q\n\n🔑 Sarlavhalarda fe’l o‘rniga tasviriy so‘z keladi: 껑충 (keskin oshdi), 뚝 (keskin tushdi), 주춤 (sekinlashdi)."
+  },
+  {
+   "sort": 2005,
+   "source": "STORY 연습문제 · 읽기 16–18번 유형 · 빈칸 내용",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 들어갈 말로 가장 알맞은 것을 고르십시오.\n겨울에는 방 안의 공기가 쉽게 건조해진다. 공기가 건조하면 목이 아프고 감기에 걸리기 쉽다. 이때 젖은 수건을 방에 걸어 두면 ( ) 도움이 된다.",
+   "options": [
+    "수건을 깨끗하게 하는 데",
+    "습도를 높이는 데",
+    "창문을 자주 여는 데",
+    "방을 따뜻하게 하는 데"
+   ],
+   "correct": 1,
+   "explain_short": "건조하다 = quruq ↔ 습도 = namlik. Muammo quruq havo, demak yechim — namlikni oshirish.",
+   "explain_full": "✅ 습도를 높이는 데\nhavo quruq → namlik kerak. Sochiqdagi suv bug‘lanadi\n\n❌ 방을 따뜻하게 하는 데\nmatn harorat haqida emas, quruqlik haqida\n\n❌ 수건을 깨끗하게 하는 데\nmaqsad sochiq emas, sog‘liq\n\n❌ 창문을 자주 여는 데\nderaza haqida matnda yo‘q\n\n🔑 Bo‘sh joydan OLDINGI gapdagi muammoni toping. Javob — o‘sha muammoning yechimi."
+  },
+  {
+   "sort": 2006,
+   "source": "STORY 연습문제 · 읽기 1–2번 유형 · 문법",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n동생은 숙제를 시작도 안 했으면서 다 ( ) 말했다.",
+   "options": [
+    "하는 김에",
+    "하는 대신",
+    "하기 위해",
+    "한 것처럼"
+   ],
+   "correct": 3,
+   "explain_short": "-(으)ㄴ 것처럼 = …gandek. Aslida unday emas, lekin shunday ko‘rsatyapti.",
+   "explain_full": "✅ 한 것처럼\nqilib bo‘lgandek — aslida qilmagan\n\n❌ 하는 김에\n“qilayotgan ekanman, yo‘l-yo‘lakay…”\n\n❌ 하기 위해\n“qilish uchun” — maqsad\n\n❌ 하는 대신\n“qilish o‘rniga”\n\n🔑 “시작도 안 했으면서” — haqiqat teskari ekanini aytyapti. Shunda -ㄴ 것처럼 yoki -ㄴ 척 keladi."
+  },
+  {
+   "sort": 2007,
+   "source": "STORY 연습문제 · 읽기 3–4번 유형 · 비슷한 의미",
+   "level": "3급",
+   "passage": null,
+   "question": "[ ] 부분과 의미가 가장 비슷한 것을 고르십시오.\n이 가방은 [비싼 데다가] 무거워서 안 샀어요.",
+   "options": [
+    "비쌀까 봐",
+    "비쌀 뿐만 아니라",
+    "비싸기는 하지만",
+    "비싼 대신에"
+   ],
+   "correct": 1,
+   "explain_short": "-(으)ㄴ 데다가 = …ning ustiga yana ≈ -(으)ㄹ 뿐만 아니라. Ikkala sabab ham bir xil yo‘nalishda.",
+   "explain_full": "✅ 비쌀 뿐만 아니라\nnafaqat qimmat, balki … — ustiga qo‘shish\n\n❌ 비싸기는 하지만\nqimmat-ku, lekin … — qarama-qarshi gap keladi\n\n❌ 비싼 대신에\nqimmat, lekin evaziga yaxshi tomoni bor\n\n❌ 비쌀까 봐\nqimmat bo‘lsa-ya deb (xavotir)\n\n🔑 비싸다 (−) + 무겁다 (−): ikkalasi ham salbiy. Demak “lekin” emas, “ustiga” ma’nosi kerak."
+  },
+  {
+   "sort": 2008,
+   "source": "STORY 연습문제 · 읽기 19번 유형 · 접속 부사",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n씻은 채소는 바로 먹는 것이 좋다. ( ) 물기가 있는 채로 오래 두면 쉽게 상하기 때문이다.",
+   "options": [
+    "그래도",
+    "게다가",
+    "왜냐하면",
+    "반면에"
+   ],
+   "correct": 2,
+   "explain_short": "왜냐하면 … 때문이다 = chunki … . Gap oxirida “때문이다” ko‘rsangiz, boshida 왜냐하면.",
+   "explain_full": "✅ 왜냐하면\nchunki — oxiridagi “때문이다” bilan juft keladi\n\n❌ 그래도\nshunday bo‘lsa ham — qarshi fikr\n\n❌ 게다가\nustiga-ustak — yangi ma’lumot qo‘shadi\n\n❌ 반면에\nboshqa tomondan — taqqoslash\n\n🔑 Bog‘lovchi savolida avval gap OXIRIGA qarang: 때문이다 → 왜냐하면, 것이다 → 즉."
+  },
+  {
+   "sort": 2009,
+   "source": "STORY 연습문제 · 읽기 1–2번 유형 · 문법",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n집에서 늦게 ( ) 기차를 놓치고 말았다.",
+   "options": [
+    "출발하기 위해",
+    "출발한 덕분에",
+    "출발하는 바람에",
+    "출발하더라도"
+   ],
+   "correct": 2,
+   "explain_short": "-는 바람에 = … sababli (yomon natija). -(으)ㄴ 덕분에 = … tufayli (yaxshi natija).",
+   "explain_full": "✅ 출발하는 바람에\nkutilmagan/yomon sabab → yomon natija\n\n❌ 출발한 덕분에\n“sharofati bilan” — faqat YAXSHI natija uchun\n\n❌ 출발하기 위해\n“jo‘nash uchun” — maqsad\n\n❌ 출발하더라도\n“jo‘nasa ham” — qarshi ma’no\n\n🔑 Natijaga qarang: 놓치고 말았다 — yomon. Yomon natija → 바람에 / 탓에, yaxshi natija → 덕분에."
+  },
+  {
+   "sort": 2010,
+   "source": "STORY 연습문제 · 읽기 25–27번 유형 · 신문 제목",
+   "level": "4급 도전",
+   "passage": null,
+   "question": "신문 기사의 제목을 가장 잘 설명한 것을 고르십시오.\n“주말 전국에 함박눈, 빙판길 조심해야”",
+   "options": [
+    "주말에 전국에 눈이 많이 와서 길이 미끄러울 수 있다.",
+    "주말에 눈을 보러 여행을 가는 사람이 많을 것이다.",
+    "주말에 눈이 그치고 날씨가 따뜻해질 것이다.",
+    "주말에 일부 지역에만 눈이 조금 올 것이다."
+   ],
+   "correct": 0,
+   "explain_short": "함박눈 = yirik-yirik qor. 빙판길 = muzlab qolgan yo‘l. 전국 = butun mamlakat.",
+   "explain_full": "✅ 주말에 전국에 눈이 많이 와서 길이 미끄러울 수 있다.\n함박눈 = yirik qor, 빙판길 = muzlagan yo‘l\n\n❌ 주말에 눈이 그치고 날씨가 따뜻해질 것이다.\n함박눈 — qor yog‘ishi, to‘xtashi emas\n\n❌ 주말에 눈을 보러 여행을 가는 사람이 많을 것이다.\nsayohat haqida gap yo‘q\n\n❌ 주말에 일부 지역에만 눈이 조금 올 것이다.\n전국 = butun mamlakat, 일부 지역 emas\n\n🔑 전국 ↔ 일부 지역 — tuzoq javoblarda ko‘pincha shu so‘z almashtiriladi."
+  },
+  {
+   "sort": 2011,
+   "source": "STORY 연습문제 · 읽기 16–18번 유형 · 빈칸 내용",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 들어갈 말로 가장 알맞은 것을 고르십시오.\n물건을 정리할 때는 자주 쓰는 것과 안 쓰는 것을 먼저 나눈다. 자주 쓰는 물건은 가까운 곳에 두고 안 쓰는 물건은 ( ) 것이 좋다. 그래야 방이 넓어진다.",
+   "options": [
+    "같은 것을 하나 더 사는",
+    "손이 쉽게 닿는 곳에 두는",
+    "필요한 사람에게 주거나 버리는",
+    "매일 꺼내서 사용하는"
+   ],
+   "correct": 2,
+   "explain_short": "Keyingi gap: “그래야 방이 넓어진다” (shunda xona kengayadi) → buyum kamayishi kerak.",
+   "explain_full": "✅ 필요한 사람에게 주거나 버리는\nxona kengayishi uchun buyum kamayishi kerak\n\n❌ 손이 쉽게 닿는 곳에 두는\nbu ko‘p ishlatiladigan buyumlar uchun\n\n❌ 같은 것을 하나 더 사는\nxona torayadi — teskari\n\n❌ 매일 꺼내서 사용하는\nishlatilmaydigan buyum deyilgan\n\n🔑 Bo‘sh joydan KEYIN 그래야 (shundagina) kelsa — natijadan orqaga qarab javobni toping."
+  },
+  {
+   "sort": 2012,
+   "source": "STORY 연습문제 · 읽기 1–2번 유형 · 문법",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n한국에서 오래 ( ) 이제는 매운 음식도 잘 먹게 되었다.",
+   "options": [
+    "살려면",
+    "살다 보니",
+    "살자마자",
+    "살더라도"
+   ],
+   "correct": 1,
+   "explain_short": "-다 보니(까) = …ib yurib, (o‘zi sezmay) shunday bo‘lib qoldi. 게 되었다 bilan yaxshi birikadi.",
+   "explain_full": "✅ 살다 보니\nyashab yurib, vaqt o‘tib shunday bo‘ldi\n\n❌ 살더라도\nyashasa ham\n\n❌ 살려면\nyashash uchun — shart\n\n❌ 살자마자\nyashashi bilanoq — 오래 (uzoq) bilan mos emas\n\n🔑 -다 보니 → o‘tgan/hozirgi natija (되었다). -다 보면 → kelajak natija (될 것이다)."
+  },
+  {
+   "sort": 2013,
+   "source": "STORY 연습문제 · 읽기 3–4번 유형 · 비슷한 의미",
+   "level": "3급",
+   "passage": null,
+   "question": "[ ] 부분과 의미가 가장 비슷한 것을 고르십시오.\n버스가 끊겨서 집까지 [걸어갈 수밖에 없었다].",
+   "options": [
+    "걸어갈 필요가 없었다",
+    "걸어갈 줄 몰랐다",
+    "걸어가면 안 되었다",
+    "걸어가야만 했다"
+   ],
+   "correct": 3,
+   "explain_short": "-(으)ㄹ 수밖에 없다 = …dan boshqa iloj yo‘q ≈ -아야만 하다. 버스가 끊기다 = avtobus qatnovi tugadi.",
+   "explain_full": "✅ 걸어가야만 했다\nfaqat piyoda ketishga to‘g‘ri keldi — bir xil\n\n❌ 걸어갈 필요가 없었다\npiyoda ketish shart emas edi — teskari\n\n❌ 걸어갈 줄 몰랐다\npiyoda ketishini bilmagandim\n\n❌ 걸어가면 안 되었다\npiyoda ketish mumkin emas edi\n\n🔑 -밖에 + 없다 ko‘rinishi inkor, ma’nosi esa “faqat shu bor”. Inkor deb o‘ylab adashmang!"
+  },
+  {
+   "sort": 2014,
+   "source": "STORY 연습문제 · 읽기 21번 유형 · 관용 표현",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n지영 씨는 ( ) 어디에 가도 아는 사람을 만난다.",
+   "options": [
+    "입이 짧아서",
+    "손이 커서",
+    "눈이 높아서",
+    "발이 넓어서"
+   ],
+   "correct": 3,
+   "explain_short": "발이 넓다 = tanish-bilishi ko‘p. “어디에 가도 아는 사람” — kalit so‘z.",
+   "explain_full": "✅ 발이 넓어서\ntanish-bilishi ko‘p\n\n❌ 눈이 높아서\ntalabi baland\n\n❌ 손이 커서\nqo‘li ochiq, ko‘p tayyorlaydi\n\n❌ 입이 짧아서\nkam yeydi, tanlab yeydi\n\n🔑 Iborani so‘zma-so‘z tarjima qilmang: 발이 넓다 — oyog‘i keng emas 🙂"
+  },
+  {
+   "sort": 2015,
+   "source": "STORY 연습문제 · 읽기 1–2번 유형 · 문법",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n감기에 걸리지 ( ) 옷을 따뜻하게 입으세요.",
+   "options": [
+    "않도록",
+    "않더니",
+    "않느라고",
+    "않다가"
+   ],
+   "correct": 0,
+   "explain_short": "-지 않도록 = …maslik uchun. Buyruq va maslahat (-세요) bilan ishlatish mumkin.",
+   "explain_full": "✅ 않도록\n…maslik uchun — maqsad, buyruq bilan mos\n\n❌ 않느라고\ninkor bilan bunday ishlatilmaydi\n\n❌ 않더니\no‘zgarish/natija haqida — buyruq bilan kelmaydi\n\n❌ 않다가\nish yarmida o‘zgarganda\n\n🔑 Gap oxiri -(으)세요 bo‘lsa: -아서, -느라고, -더니 ni darrov o‘chirib tashlang."
+  },
+  {
+   "sort": 2016,
+   "source": "STORY 연습문제 · 읽기 13–15번 유형 · 글의 순서",
+   "level": "3급",
+   "passage": null,
+   "question": "순서에 맞게 배열한 것을 고르십시오.\n(가) 그래서 사전을 찾아보았다.\n(나) 어제 한국 소설을 읽기 시작했다.\n(다) 그런데 첫 쪽부터 모르는 단어가 나왔다.\n(라) 뜻을 알고 나니 이야기가 더 재미있어졌다.",
+   "options": [
+    "(나) → (라) → (다) → (가)",
+    "(나) → (가) → (다) → (라)",
+    "(다) → (가) → (나) → (라)",
+    "(나) → (다) → (가) → (라)"
+   ],
+   "correct": 3,
+   "explain_short": "그런데, 그래서 bilan boshlangan gap birinchi bo‘la olmaydi → matn (나) dan boshlanadi.",
+   "explain_full": "✅ (나) → (다) → (가) → (라)\nboshladim → lekin notanish so‘z → shuning uchun lug‘at → endi qiziq\n\n❌ (나) → (가) → (다) → (라)\nlug‘atga sabab hali aytilmagan\n\n❌ (다) → (가) → (나) → (라)\n그런데 bilan matn boshlanmaydi\n\n❌ (나) → (라) → (다) → (가)\nma’nosini bilish lug‘atdan keyin bo‘ladi\n\n🔑 Tartib savolida: ① bog‘lovchisiz gapni toping — u birinchi ② keyin sabab → natija."
+  },
+  {
+   "sort": 2017,
+   "source": "STORY 연습문제 · 읽기 16–18번 유형 · 빈칸 내용",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 들어갈 말로 가장 알맞은 것을 고르십시오.\n외국어로 말할 때 실수를 두려워하는 사람이 많다. 그러나 실수를 고치면서 배운 것은 오래 기억한다. 그러므로 외국어를 잘하려면 ( ) 말해 보는 것이 중요하다.",
+   "options": [
+    "완벽하게 외운 후에만",
+    "실수하지 않도록 조용히",
+    "틀리더라도 자주",
+    "어려운 단어만 골라서"
+   ],
+   "correct": 2,
+   "explain_short": "그러나 dan keyin muallifning fikri keladi: xato — foydali. Demak 틀리더라도 (xato bo‘lsa ham).",
+   "explain_full": "✅ 틀리더라도 자주\nxato qilsangiz ham, tez-tez — matnning asosiy fikri\n\n❌ 완벽하게 외운 후에만\nxatodan qo‘rqish — matn bunga qarshi\n\n❌ 실수하지 않도록 조용히\nxato foydali deyilgan\n\n❌ 어려운 단어만 골라서\nqiyin so‘z haqida gap yo‘q\n\n🔑 그러나 / 하지만 dan KEYINGI gap — muallifning haqiqiy fikri. Javob shunga mos bo‘ladi."
+  },
+  {
+   "sort": 2018,
+   "source": "STORY 연습문제 · 읽기 1–2번 유형 · 문법",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n그 식당은 줄을 서서 ( ) 음식이 맛있다.",
+   "options": [
+    "기다릴 만큼",
+    "기다리자마자",
+    "기다리려고",
+    "기다리느라고"
+   ],
+   "correct": 0,
+   "explain_short": "-(으)ㄹ 만큼 = …gudek darajada ≈ -(으)ㄹ 정도로. Darajani ko‘rsatadi.",
+   "explain_full": "✅ 기다릴 만큼\nnavbatda kutishga arzigudek darajada\n\n❌ 기다리느라고\nkutish bilan band bo‘lib — yomon natija keladi\n\n❌ 기다리자마자\nkutishi bilanoq\n\n❌ 기다리려고\nkutish maqsadida\n\n🔑 Keyin 맛있다, 예쁘다, 크다 kabi sifat kelsa — daraja (만큼 / 정도로) ni qidiring."
+  },
+  {
+   "sort": 2019,
+   "source": "STORY 연습문제 · 읽기 3–4번 유형 · 비슷한 의미",
+   "level": "3급",
+   "passage": null,
+   "question": "[ ] 부분과 의미가 가장 비슷한 것을 고르십시오.\n비가 [오더라도] 행사는 그대로 합니다.",
+   "options": [
+    "와서",
+    "오면서",
+    "와도",
+    "올까 봐"
+   ],
+   "correct": 2,
+   "explain_short": "-더라도 = …sa ham ≈ -아도/어도. 그대로 = o‘zgarmasdan, shundayligicha.",
+   "explain_full": "✅ 와도\nyog‘sa ham — bir xil\n\n❌ 와서\nyog‘gani uchun — sabab\n\n❌ 오면서\nyog‘ayotib — bir vaqtda\n\n❌ 올까 봐\nyog‘ib qolsa-ya deb — xavotir\n\n🔑 “그대로, 반드시, 꼭” so‘zlari bor gapda -더라도 / -아도 ko‘p uchraydi."
+  },
+  {
+   "sort": 2020,
+   "source": "STORY 연습문제 · 읽기 어휘 · 어울리는 말",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n새로운 환경에 적응하려면 시간이 ( ).",
+   "options": [
+    "걸린다",
+    "흐른다",
+    "보낸다",
+    "늦는다"
+   ],
+   "correct": 0,
+   "explain_short": "시간이 걸리다 = vaqt ketmoq. 시간을 보내다 = vaqt o‘tkazmoq. Qo‘shimchasiga qarang: 이 yoki 을.",
+   "explain_full": "✅ 걸린다\nvaqt ketadi, vaqt kerak\n\n❌ 흐른다\nvaqt oqadi (o‘tadi) — “kerak” ma’nosi yo‘q\n\n❌ 보낸다\n시간을 보내다 — 을/를 bilan keladi\n\n❌ 늦는다\nodam yoki avtobus kechikadi, vaqt emas\n\n🔑 So‘zni yolg‘iz emas, juft yodlang: 시간이 걸리다 · 돈이 들다 · 힘이 나다."
+  },
+  {
+   "sort": 2021,
+   "source": "STORY 연습문제 · 읽기 1–2번 유형 · 문법",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 알맞은 것을 고르십시오.\n내일까지 서류를 ( ) 오늘 밤에 다 준비해야 해요.",
+   "options": [
+    "내다가",
+    "내더니",
+    "내려면",
+    "내느라고"
+   ],
+   "correct": 2,
+   "explain_short": "-(으)려면 … -아야 하다 = …ish uchun … kerak. TOPIK’da juda ko‘p uchraydigan juftlik.",
+   "explain_full": "✅ 내려면\ntopshirish uchun / topshirmoqchi bo‘lsangiz\n\n❌ 내느라고\ntopshirish bilan band bo‘lib\n\n❌ 내더니\ntopshirdi-yu, keyin…\n\n❌ 내다가\ntopshirayotib, yarmida…\n\n🔑 Gap oxirida -아야 하다 / 필요하다 / 좋다 bo‘lsa → -(으)려면 ni tekshiring."
+  },
+  {
+   "sort": 2022,
+   "source": "STORY 연습문제 · 읽기 25–27번 유형 · 신문 제목",
+   "level": "4급 도전",
+   "passage": null,
+   "question": "신문 기사의 제목을 가장 잘 설명한 것을 고르십시오.\n“한국어 배우는 외국인 급증, 시험장 자리 하늘의 별 따기”",
+   "options": [
+    "한국어 학습자가 크게 늘어 시험 자리를 구하기가 매우 어렵다.",
+    "한국어 시험이 어려워져서 포기하는 외국인이 많다.",
+    "한국어를 배우는 외국인이 줄어 시험장에 자리가 남는다.",
+    "시험장이 많아져서 한국어를 배우는 외국인이 늘었다."
+   ],
+   "correct": 0,
+   "explain_short": "급증 = keskin ko‘payish. 하늘의 별 따기 = osmondan yulduz uzishdek qiyin.",
+   "explain_full": "✅ 한국어 학습자가 크게 늘어 시험 자리를 구하기가 매우 어렵다.\n급증 = keskin ko‘paydi, 하늘의 별 따기 = juda qiyin\n\n❌ 시험장이 많아져서 한국어를 배우는 외국인이 늘었다.\n시험장 ko‘paygani aytilmagan\n\n❌ 한국어를 배우는 외국인이 줄어 시험장에 자리가 남는다.\n급증 — ko‘payish, kamayish emas\n\n❌ 한국어 시험이 어려워져서 포기하는 외국인이 많다.\nqiyin bo‘lgan narsa — joy topish, imtihon emas\n\n🔑 급증 (keskin ko‘paydi) ↔ 급감 (keskin kamaydi). Bitta bo‘g‘in butun javobni o‘zgartiradi!"
+  },
+  {
+   "sort": 2023,
+   "source": "STORY 연습문제 · 읽기 16–18번 유형 · 빈칸 내용",
+   "level": "3급",
+   "passage": null,
+   "question": "( )에 들어갈 말로 가장 알맞은 것을 고르십시오.\n아침에 눈을 뜨면 휴대 전화부터 보는 사람이 많다. 그런데 일어나자마자 화면을 보면 눈이 쉽게 피곤해진다. 아침에는 화면을 보는 대신 ( ) 것이 좋다.",
+   "options": [
+    "창문을 열고 가볍게 몸을 움직이는",
+    "누워서 짧은 영상을 보는",
+    "화면을 더 밝게 하는",
+    "휴대 전화로 뉴스를 읽는"
+   ],
+   "correct": 0,
+   "explain_short": "A 대신 B = A o‘rniga B. Ekran o‘rniga — ekrandan boshqa narsa bo‘lishi kerak.",
+   "explain_full": "✅ 창문을 열고 가볍게 몸을 움직이는\nekran o‘rniga boshqa ish — mantiqan mos\n\n❌ 누워서 짧은 영상을 보는\nbu ham ekran\n\n❌ 휴대 전화로 뉴스를 읽는\nbu ham ekran\n\n❌ 화면을 더 밝게 하는\nko‘z yana ham charchaydi\n\n🔑 대신 dan keyin doim BOSHQA harakat keladi. Ekranga bog‘liq 3 ta javobni birdaniga o‘chiring."
+  },
+  {
+   "sort": 3000,
+   "source": "STORY 연습문제 · 읽기 9–12번 유형 · 안내문",
+   "level": "3급",
+   "passage": "[기숙사 겨울 방학 이용 안내]\n• 기간: 12월 21일(월) ~ 2월 26일(금)\n• 신청: 12월 14일까지, 기숙사 홈페이지\n• 요금: 하루 12,000원 (식사비 별도)\n• 방학 동안 1층 식당은 점심에만 엽니다.",
+   "question": "안내문의 내용과 같은 것을 고르십시오.",
+   "options": [
+    "12월 21일부터 신청할 수 있다.",
+    "요금에 식사비가 포함되어 있다.",
+    "방학에는 1층 식당에서 저녁을 먹을 수 없다.",
+    "신청은 전화로 해야 한다."
+   ],
+   "correct": 2,
+   "explain_short": "-에만 = faqat …da. 별도 = alohida. E’lonlarda shu 2 ta so‘z eng ko‘p tuzoq bo‘ladi.",
+   "explain_full": "✅ 방학에는 1층 식당에서 저녁을 먹을 수 없다.\n점심에만 = faqat tushlikda → kechki ovqat yo‘q\n\n❌ 요금에 식사비가 포함되어 있다.\n별도 = alohida to‘lanadi\n\n❌ 신청은 전화로 해야 한다.\n홈페이지 = sayt orqali\n\n❌ 12월 21일부터 신청할 수 있다.\n21-dekabr — boshlanish kuni, ariza 14-dekabrgacha\n\n🔑 E’lon savolida avval 4 ta javobni o‘qing, keyin matndan faqat kerakli qatorni qidiring — vaqt tejaladi."
+  },
+  {
+   "sort": 3001,
+   "source": "STORY 연습문제 · 읽기 9–12번 유형 · 내용 일치",
+   "level": "3급",
+   "passage": "요즘 대학교 근처에 무인 세탁소가 많아졌다. 무인 세탁소에는 직원이 없어서 손님이 직접 기계를 사용한다. 하루 종일 문을 열기 때문에 밤늦게도 이용할 수 있다. 기계 사용 방법을 모르면 벽에 있는 번호로 전화해서 물어보면 된다.",
+   "question": "글의 내용과 같은 것을 고르십시오.",
+   "options": [
+    "늦은 시간에도 빨래를 할 수 있다.",
+    "전화로 예약을 해야 한다.",
+    "저녁에는 문을 닫는다.",
+    "직원이 빨래를 도와준다."
+   ],
+   "correct": 0,
+   "explain_short": "무인 (無人) = xodimsiz. 밤늦게도 ≈ 늦은 시간에도: to‘g‘ri javob matnni boshqa so‘z bilan aytadi.",
+   "explain_full": "✅ 늦은 시간에도 빨래를 할 수 있다.\n밤늦게도 이용할 수 있다 — aynan shu\n\n❌ 직원이 빨래를 도와준다.\n무인 = odamsiz, xodim yo‘q\n\n❌ 전화로 예약을 해야 한다.\ntelefon — faqat savol bo‘lsa\n\n❌ 저녁에는 문을 닫는다.\n하루 종일 = kun bo‘yi ochiq\n\n🔑 To‘g‘ri javob matndagi so‘zni aynan takrorlamaydi, boshqa so‘z bilan aytadi. Aynan takrorlasa — ehtiyot bo‘ling."
+  },
+  {
+   "sort": 3002,
+   "source": "STORY 연습문제 · 읽기 중심 생각",
+   "level": "3급",
+   "passage": "단어를 외울 때 한 번에 많이 외우려고 하는 사람이 많다. 그러나 하루에 백 개를 외워도 다시 보지 않으면 대부분 잊어버린다. 열 개만 외우더라도 다음 날, 일주일 뒤에 다시 보면 오래 기억할 수 있다. 단어 공부에서 중요한 것은 양이 아니라 반복이다.",
+   "question": "글의 중심 생각으로 알맞은 것을 고르십시오.",
+   "options": [
+    "단어는 한꺼번에 많이 외우는 것이 좋다.",
+    "단어는 여러 번 반복해서 보아야 한다.",
+    "하루에 열 개 이상 외우면 안 된다.",
+    "잊어버린 단어는 다시 볼 필요가 없다."
+   ],
+   "correct": 1,
+   "explain_short": "A이/가 아니라 B = A emas, B. Muallifning asosiy fikri doim B qismida.",
+   "explain_full": "✅ 단어는 여러 번 반복해서 보아야 한다.\noxirgi gap: 양이 아니라 반복 (miqdor emas, takror)\n\n❌ 단어는 한꺼번에 많이 외우는 것이 좋다.\nmuallif bunga qarshi\n\n❌ 잊어버린 단어는 다시 볼 필요가 없다.\nteskari fikr\n\n❌ 하루에 열 개 이상 외우면 안 된다.\n열 개 — faqat misol, taqiq emas\n\n🔑 “A가 아니라 B이다” qolipini ko‘rsangiz, B — asosiy fikr. 54-yozma savolda ham ishlating!"
+  },
+  {
+   "sort": 3003,
+   "source": "STORY 연습문제 · 읽기 23번 유형 · 심정",
+   "level": "3급",
+   "passage": "한국에 온 지 한 달쯤 되었을 때였다. 버스를 탔는데 교통 카드에 돈이 없었다. 뒤에서 사람들이 기다리고 있어서 [얼굴이 빨개졌다]. 그때 뒤에 서 계시던 할머니께서 웃으면서 내 버스비를 내 주셨다. 나는 “감사합니다”라고 몇 번이나 말했다.",
+   "question": "[ ] 부분에 나타난 ‘나’의 심정으로 알맞은 것을 고르십시오.",
+   "options": [
+    "당황스럽다",
+    "자랑스럽다",
+    "부럽다",
+    "지루하다"
+   ],
+   "correct": 0,
+   "explain_short": "얼굴이 빨개지다 = qizarib ketmoq. Karta bo‘sh, orqada odamlar → 당황스럽다 (dovdirab qolish).",
+   "explain_full": "✅ 당황스럽다\nkutilmagan holatda nima qilishni bilmay qolish\n\n❌ 자랑스럽다\nfaxrlanish\n\n❌ 지루하다\nzerikish\n\n❌ 부럽다\nhavas qilish\n\n🔑 Savol faqat [ ] qismi haqida! Oxiridagi “감사합니다” ga qarab “고맙다” ni qidirmang."
+  },
+  {
+   "sort": 3004,
+   "source": "STORY 연습문제 · 읽기 9–12번 유형 · 안내문",
+   "level": "3급",
+   "passage": "[외국인 유학생 한국어 말하기 대회]\n• 참가 대상: 한국에 온 지 2년이 안 된 유학생\n• 주제: 내가 만난 한국 사람\n• 신청: 1월 15일까지 원고를 이메일로 제출\n• 상품: 1등 50만 원, 참가자 모두 기념품",
+   "question": "안내문의 내용과 같은 것을 고르십시오.",
+   "options": [
+    "1등만 선물을 받는다.",
+    "주제를 자유롭게 정할 수 있다.",
+    "한국에서 3년 산 학생도 참가할 수 있다.",
+    "대회에 나가려면 먼저 글을 써서 보내야 한다."
+   ],
+   "correct": 3,
+   "explain_short": "원고를 제출하다 = matnni topshirmoq ≈ 글을 써서 보내다. 원고 so‘zini yodlab oling.",
+   "explain_full": "✅ 대회에 나가려면 먼저 글을 써서 보내야 한다.\n원고 = yozma matn, 제출 = topshirish\n\n❌ 한국에서 3년 산 학생도 참가할 수 있다.\n2년이 안 된 = 2 yildan kam\n\n❌ 1등만 선물을 받는다.\n참가자 모두 = barcha qatnashchilar\n\n❌ 주제를 자유롭게 정할 수 있다.\nmavzu berilgan\n\n🔑 대상 (kim), 기간 (qachon), 방법 (qanday) — e’londagi shu 3 qatordan eng ko‘p savol chiqadi."
+  },
+  {
+   "sort": 3005,
+   "source": "STORY 연습문제 · 읽기 9–12번 유형 · 내용 일치",
+   "level": "3급",
+   "passage": "지난주에 처음으로 김장을 해 보았다. 김장은 겨울에 먹을 김치를 한꺼번에 많이 만드는 일이다. 옆집 아주머니가 방법을 가르쳐 주셨는데 생각보다 힘이 들었다. 하지만 다 같이 이야기하면서 하니까 시간 가는 줄 몰랐다. 집에 올 때는 김치도 한 통 받았다.",
+   "question": "글의 내용과 같은 것을 고르십시오.",
+   "options": [
+    "나는 혼자서 김장을 했다.",
+    "나는 김장을 여러 번 해 보았다.",
+    "김장은 생각한 것보다 쉬웠다.",
+    "나는 김장을 하고 김치를 얻어 왔다."
+   ],
+   "correct": 3,
+   "explain_short": "얻다 = (tekinga) olmoq ≈ 받다. 시간 가는 줄 모르다 = vaqt qanday o‘tganini sezmaslik.",
+   "explain_full": "✅ 나는 김장을 하고 김치를 얻어 왔다.\n김치도 한 통 받았다 ≈ 얻어 왔다\n\n❌ 나는 김장을 여러 번 해 보았다.\n처음으로 = birinchi marta\n\n❌ 나는 혼자서 김장을 했다.\n다 같이 = hamma birga\n\n❌ 김장은 생각한 것보다 쉬웠다.\n생각보다 힘이 들었다 = o‘ylaganimdan qiyin\n\n🔑 처음으로, 혼자, 다 같이, 생각보다 — shu kichik so‘zlar javobni hal qiladi. Tagiga chizing."
+  },
+  {
+   "sort": 3006,
+   "source": "STORY 연습문제 · 읽기 중심 생각",
+   "level": "3급",
+   "passage": "유학을 가면 한국 친구를 빨리 사귀고 싶어 한다. 그런데 모임에 많이 간다고 해서 친한 친구가 생기는 것은 아니다. 취미가 같은 사람들을 자주 만나면 할 이야기가 많아서 쉽게 가까워진다. 그래서 나는 유학생들에게 동아리에 들어가라고 말하고 싶다.",
+   "question": "글의 중심 생각으로 알맞은 것을 고르십시오.",
+   "options": [
+    "친구를 사귀려면 모임에 많이 가야 한다.",
+    "친구를 사귀려면 동아리 활동을 하는 것이 좋다.",
+    "친한 친구는 적을수록 좋다.",
+    "한국어를 잘해야 친구를 사귈 수 있다."
+   ],
+   "correct": 1,
+   "explain_short": "-다고 해서 -는 것은 아니다 = …gani bilan … degani emas. 동아리 = universitetdagi to‘garak.",
+   "explain_full": "✅ 친구를 사귀려면 동아리 활동을 하는 것이 좋다.\noxirgi gap: 동아리에 들어가라고 말하고 싶다\n\n❌ 친구를 사귀려면 모임에 많이 가야 한다.\n…생기는 것은 아니다 — muallif rad etyapti\n\n❌ 한국어를 잘해야 친구를 사귈 수 있다.\ntil darajasi haqida gap yo‘q\n\n❌ 친한 친구는 적을수록 좋다.\nmatnda yo‘q\n\n🔑 “나는 … 말하고 싶다 / 생각한다 / -아야 한다” — asosiy fikr shu qoliplarda yashirinadi."
+  },
+  {
+   "sort": 3007,
+   "source": "STORY 연습문제 · 읽기 · 조사 결과 읽기",
+   "level": "3급",
+   "passage": "유학생 200명에게 한국 생활에서 가장 어려운 점을 물었다. ‘한국어’라고 대답한 사람이 45%로 가장 많았고 ‘생활비’가 30%로 그 뒤를 이었다. ‘음식’은 15%, ‘친구 사귀기’는 10%였다. 작년에 25%였던 ‘음식’은 올해 크게 줄었다.\n(연습용으로 만든 조사입니다.)",
+   "question": "글의 내용과 같은 것을 고르십시오.",
+   "options": [
+    "음식이 어렵다는 대답은 작년보다 적어졌다.",
+    "생활비가 가장 어렵다는 대답이 제일 많았다.",
+    "절반이 넘는 학생이 한국어가 어렵다고 했다.",
+    "친구 사귀기가 음식보다 어렵다고 했다."
+   ],
+   "correct": 0,
+   "explain_short": "그 뒤를 잇다 = undan keyingi o‘rinda. 절반 = yarmi (50%). 45% — yarmidan kam!",
+   "explain_full": "✅ 음식이 어렵다는 대답은 작년보다 적어졌다.\n25% → 15%: 줄었다 ≈ 적어졌다\n\n❌ 생활비가 가장 어렵다는 대답이 제일 많았다.\neng ko‘pi — 한국어 (45%)\n\n❌ 친구 사귀기가 음식보다 어렵다고 했다.\n10% < 15%\n\n❌ 절반이 넘는 학생이 한국어가 어렵다고 했다.\n45% — yarmidan (50%) kam\n\n🔑 쓰기 53 uchun tayyor gap: “A가 ○%로 가장 많았고 B가 ○%로 그 뒤를 이었다.” Yodlab oling 📌"
+  },
+  {
+   "sort": 3008,
+   "source": "STORY 연습문제 · 읽기 16–18번 유형 · 빈칸 내용",
+   "level": "3급",
+   "passage": "편의점에서는 음식을 사서 바로 먹을 수 있다. 그래서 편의점에는 뜨거운 물과 전자레인지가 있고 앉을 자리가 있는 곳도 많다. 다 먹은 후에는 쓰레기를 치우고 자리를 정리해야 한다. 다음에 오는 사람이 ( ) 하기 위해서이다.",
+   "question": "( )에 들어갈 말로 가장 알맞은 것을 고르십시오.",
+   "options": [
+    "음식을 더 싸게 살 수 있게",
+    "전자레인지를 쓰지 못하게",
+    "편의점을 빨리 찾을 수 있게",
+    "자리를 깨끗하게 쓸 수 있게"
+   ],
+   "correct": 3,
+   "explain_short": "-게 하기 위해서이다 = …sin degan maqsadda. 치우다 / 정리하다 = yig‘ishtirmoq.",
+   "explain_full": "✅ 자리를 깨끗하게 쓸 수 있게\ntozalash sababi — keyingi odam toza joyda o‘tirsin\n\n❌ 음식을 더 싸게 살 수 있게\nnarxga aloqasi yo‘q\n\n❌ 전자레인지를 쓰지 못하게\nteskari ma’no\n\n❌ 편의점을 빨리 찾을 수 있게\nyo‘l topishga aloqasi yo‘q\n\n🔑 “… 위해서이다” — oldingi gapning maqsadi. Avval oldingi gapni (자리를 정리해야 한다) qayta o‘qing."
+  },
+  {
+   "sort": 3009,
+   "source": "STORY 연습문제 · 읽기 · 글을 쓴 목적",
+   "level": "3급",
+   "passage": "제목: 수요일 수업 안내\n안녕하세요? 한국어 중급반 김민지입니다. 다음 주 수요일에는 학교 행사 때문에 수업을 할 수 없습니다. 그래서 금요일 오후 3시에 수업을 하려고 합니다. 금요일에 올 수 없는 학생은 내일까지 저에게 문자로 알려 주세요.",
+   "question": "이 글을 쓴 이유로 알맞은 것을 고르십시오.",
+   "options": [
+    "학교 행사에 초대하려고",
+    "숙제를 내 달라고 부탁하려고",
+    "수업 날짜가 바뀐 것을 알리려고",
+    "시험 날짜를 물어보려고"
+   ],
+   "correct": 2,
+   "explain_short": "-(으)려고 = …ish uchun (maqsad). 때문에 (sabab) bilan 그래서 (natija) ni ajrating.",
+   "explain_full": "✅ 수업 날짜가 바뀐 것을 알리려고\n수요일 → 금요일 ga ko‘chdi\n\n❌ 학교 행사에 초대하려고\n행사 — faqat sabab\n\n❌ 시험 날짜를 물어보려고\nimtihon haqida gap yo‘q\n\n❌ 숙제를 내 달라고 부탁하려고\nuy vazifasi haqida gap yo‘q\n\n🔑 Xat maqsadi ko‘pincha 그래서 dan keyin turadi. Sababni (행사) maqsad deb o‘ylamang."
+  },
+  {
+   "sort": 3010,
+   "source": "STORY 연습문제 · 읽기 5–8번 유형 · 광고",
+   "level": "3급",
+   "passage": null,
+   "question": "다음은 무엇에 대한 글인지 고르십시오.\n“하루의 피로를 풀어 드립니다.\n눕는 순간, 잠이 옵니다.”",
+   "options": [
+    "세탁기",
+    "운동화",
+    "침대",
+    "커피"
+   ],
+   "correct": 2,
+   "explain_short": "눕다 = yotmoq, 피로를 풀다 = charchoqni chiqarmoq → 침대 (karavot).",
+   "explain_full": "✅ 침대\n눕다 = yotmoq, 잠이 오다 = uyqu kelmoq\n\n❌ 세탁기\nkir yuvish so‘zlari (빨래, 깨끗) yo‘q\n\n❌ 커피\nkofe uyquni qochiradi\n\n❌ 운동화\n걷다, 뛰다, 발 so‘zlari yo‘q\n\n🔑 Reklama savolida fe’lni toping: 눕다 → 침대, 입다 → 옷, 신다 → 신발, 마시다 → 음료."
+  },
+  {
+   "sort": 3011,
+   "source": "STORY 연습문제 · 읽기 9–12번 유형 · 내용 일치",
+   "level": "3급",
+   "passage": "‘혼밥’은 혼자 밥을 먹는다는 뜻이다. 예전에는 혼자 식당에 가는 것을 부끄러워하는 사람이 많았다. 그러나 요즘은 혼자 오는 손님을 위해 1인용 자리를 만드는 식당이 늘고 있다. 다른 사람의 시간에 맞추지 않아도 되어서 혼밥이 편하다는 사람도 많다.",
+   "question": "글의 내용과 같은 것을 고르십시오.",
+   "options": [
+    "요즘은 혼밥을 부끄러워하는 사람이 더 많아졌다.",
+    "혼자 앉는 자리가 있는 식당이 많아지고 있다.",
+    "혼밥은 여러 사람이 함께 먹는다는 뜻이다.",
+    "혼밥을 하려면 다른 사람과 시간을 맞춰야 한다."
+   ],
+   "correct": 1,
+   "explain_short": "혼밥 = 혼자 + 밥. 1인용 = bir kishilik. 예전에는 ↔ 요즘은: vaqtga e’tibor bering.",
+   "explain_full": "✅ 혼자 앉는 자리가 있는 식당이 많아지고 있다.\n1인용 자리 … 늘고 있다 ≈ 많아지고 있다\n\n❌ 혼밥은 여러 사람이 함께 먹는다는 뜻이다.\n혼자 = yolg‘iz\n\n❌ 요즘은 혼밥을 부끄러워하는 사람이 더 많아졌다.\nbu 예전 (avval) haqida\n\n❌ 혼밥을 하려면 다른 사람과 시간을 맞춰야 한다.\n맞추지 않아도 된다 — shart emas\n\n🔑 예전에는 … 그러나 요즘은 … — tuzoq javob ko‘pincha “avval” ni “hozir” deb beradi."
+  }
+ ],
+ "listening": [
+  {
+   "sort": 4000,
+   "source": "STORY 연습문제 · 듣기 4–8번 유형 · 이어질 말",
+   "level": "3급",
+   "passage": null,
+   "question": "이어질 수 있는 말로 알맞은 것을 고르십시오.",
+   "options": [
+    "그래요? 지금 바로 가 볼게요.",
+    "책상을 하나 사고 싶어요.",
+    "네, 제가 어제 맡겼어요.",
+    "안경이 잘 어울리시네요."
+   ],
+   "correct": 0,
+   "explain_short": "맡기다 = topshirib qo‘ymoq. Oxirgi gapdagi joy (안내 데스크) javobni beradi.",
+   "explain_full": "✅ 그래요? 지금 바로 가 볼게요.\nko‘zoynak 안내 데스크 da → o‘sha yerga boradi\n\n❌ 안경이 잘 어울리시네요.\nko‘zoynak yarashishi haqida emas\n\n❌ 책상을 하나 사고 싶어요.\nstol sotib olish haqida emas\n\n❌ 네, 제가 어제 맡겼어요.\ntopshirgan — erkak, ayol emas\n\n🔑 Bu turda doim OXIRGI gapga javob beriladi. Birinchi gapdagi so‘z (안경) takrorlangan javob — tuzoq.",
+   "key": "l1",
+   "script": "여자: 저기요, 혹시 여기 있던 안경 못 보셨어요?\n남자: 아, 책상 위에 있던 거요? 조금 전에 안내 데스크에 맡겼어요."
+  },
+  {
+   "sort": 4001,
+   "source": "STORY 연습문제 · 듣기 9–12번 유형 · 이어질 행동",
+   "level": "3급",
+   "passage": null,
+   "question": "여자가 이어서 할 행동으로 알맞은 것을 고르십시오.",
+   "options": [
+    "새 사진을 찍는다.",
+    "발표를 시작한다.",
+    "사진 크기를 줄인다.",
+    "회의실을 예약한다."
+   ],
+   "correct": 2,
+   "explain_short": "-부터 = avval … dan boshlab. Ayol 지금 바로 할게요 dedi → erkakning maslahatini bajaradi.",
+   "explain_full": "✅ 사진 크기를 줄인다.\nerkak taklif qildi, ayol “지금 바로 할게요” dedi\n\n❌ 회의실을 예약한다.\nbuni erkak qiladi (저는 …할게요)\n\n❌ 발표를 시작한다.\ntaqdimot — ertaga\n\n❌ 새 사진을 찍는다.\nyangi surat haqida gap yo‘q\n\n🔑 KIM qilishini belgilang: 저는 …할게요 — gapirgan odamning o‘zi. Savol 여자 yoki 남자 haqidami?",
+   "key": "l2",
+   "script": "남자: 수진 씨, 내일 발표 자료 다 됐어요?\n여자: 네, 거의요. 그런데 사진이 너무 커서 파일이 잘 안 열려요.\n남자: 그럼 사진 크기부터 줄여 보세요. 저는 회의실을 예약할게요.\n여자: 네, 지금 바로 할게요."
+  },
+  {
+   "sort": 4002,
+   "source": "STORY 연습문제 · 듣기 13–16번 유형 · 내용 일치",
+   "level": "3급",
+   "passage": null,
+   "question": "들은 내용과 같은 것을 고르십시오.",
+   "options": [
+    "도서관 공사는 오전에 한다.",
+    "1층 카페도 문을 닫는다.",
+    "공사는 내일까지 계속된다.",
+    "공사 시간에는 2층 열람실에 들어갈 수 없다."
+   ],
+   "correct": 3,
+   "explain_short": "평소와 같이 = odatdagidek. 열람실 = o‘quv zali. E’londa vaqt va joyni yozib boring.",
+   "explain_full": "✅ 공사 시간에는 2층 열람실에 들어갈 수 없다.\n이용할 수 없습니다 ≈ 들어갈 수 없다\n\n❌ 도서관 공사는 오전에 한다.\n오후 두 시 = tushdan keyin soat 2\n\n❌ 1층 카페도 문을 닫는다.\n평소와 같이 = odatdagidek ochiq\n\n❌ 공사는 내일까지 계속된다.\nfaqat bugun 2 dan 4 gacha\n\n🔑 E’lonni tinglaganda 3 ta narsani yozing: qachon (오후 2–4) · qayer (2층) · nima mumkin emas.",
+   "key": "l3",
+   "script": "남자: 학생 여러분께 알려 드립니다. 오늘 오후 두 시부터 네 시까지 도서관에서 전기 공사를 합니다. 이 시간에는 2층 열람실을 이용할 수 없습니다. 1층 카페는 평소와 같이 엽니다. 이용에 불편을 드려 죄송합니다."
+  },
+  {
+   "sort": 4003,
+   "source": "STORY 연습문제 · 듣기 17–20번 유형 · 중심 생각",
+   "level": "3급",
+   "passage": null,
+   "question": "여자의 중심 생각으로 알맞은 것을 고르십시오.",
+   "options": [
+    "말하기는 친구와 함께 연습해야 한다.",
+    "말하기는 직접 소리 내서 연습해야 는다.",
+    "말하기 연습은 한 달이면 충분하다.",
+    "말하기를 잘하려면 문법책을 많이 봐야 한다."
+   ],
+   "correct": 1,
+   "explain_short": "-아/어 봐야 늘다 = amalda qilib ko‘rsangizgina o‘sadi. 소리 내서 = ovoz chiqarib.",
+   "explain_full": "✅ 말하기는 직접 소리 내서 연습해야 는다.\n말을 해 봐야 늘어요 — asosiy fikr\n\n❌ 말하기를 잘하려면 문법책을 많이 봐야 한다.\n책도 좋지만 — lekin yetarli emas\n\n❌ 말하기는 친구와 함께 연습해야 한다.\nu yolg‘iz (혼자) mashq qilgan\n\n❌ 말하기 연습은 한 달이면 충분하다.\nbir oy — faqat o‘z tajribasi\n\n🔑 A도 좋지만 B — asosiy fikr doim B da. Misollar (한 달, 저녁) — tuzoq.",
+   "key": "l4",
+   "script": "남자: 요즘 문법책만 보고 있는데 말하기가 안 늘어요.\n여자: 책도 좋지만 말을 해 봐야 늘어요. 저는 매일 저녁에 그날 있었던 일을 혼자 소리 내서 말했어요.\n남자: 혼자서요?\n여자: 네. 처음에는 어색한데 한 달쯤 하니까 말이 빨리 나오더라고요."
+  }
+ ],
+ "cards": [
+  {
+   "kind": "tip",
+   "tag": "mistake",
+   "body_ko": "-아서 vs -(으)니까",
+   "body_uz": "O‘zbekchada ikkalasi ham “…gani uchun”. Shuning uchun ko‘p adashamiz!\n\n❌ 비가 와서 우산을 가져가세요.\n✅ 비가 오니까 우산을 가져가세요.\n\n🔑 Gap oxirida buyruq (-세요) yoki taklif (-ㅂ시다, -ㄹ까요?) bo‘lsa — faqat -(으)니까.\n\n✍️ O‘zingiz sinang: 시간이 ( 없다 ) 택시를 탑시다. → izohga yozing 👇",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-mistake-01",
+   "sort": 1000,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "mistake",
+   "body_ko": "좋다 vs 좋아하다",
+   "body_uz": "“Koreyani yaxshi ko‘raman” deb nima deysiz?\n\n❌ 저는 한국을 좋아요.\n✅ 저는 한국을 좋아해요.\n✅ 저는 한국이 좋아요.\n\n🔑 을/를 → 좋아하다 (harakat)\n🔑 이/가 → 좋다 (holat)\n\n싫다 / 싫어하다, 무섭다 / 무서워하다 ham xuddi shunday ishlaydi.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-mistake-02",
+   "sort": 1001,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "mistake",
+   "body_ko": "에 vs 에서",
+   "body_uz": "O‘zbekchada ikkalasi ham “-da”: kutubxonada.\n\n❌ 도서관에 공부해요.\n✅ 도서관에서 공부해요. (harakat bo‘lyapti)\n\n❌ 친구가 도서관에서 있어요.\n✅ 친구가 도서관에 있어요. (shunchaki bor)\n\n🔑 공부하다, 먹다, 만나다 → 에서\n🔑 있다, 없다, 많다 → 에",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-mistake-03",
+   "sort": 1002,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "mistake",
+   "body_ko": "누구에게 물어보다",
+   "body_uz": "O‘zbekchada “ustozDAN so‘rayman”. Koreyschada esa “ustozGA”!\n\n❌ 선생님에서 물어봤어요.\n✅ 선생님께 물어봤어요.\n✅ 친구한테 물어봤어요.\n\n🔑 묻다 · 물어보다 · 부탁하다 → 에게 / 한테 (kattalarga 께)\n\n📝 모르는 것이 있으면 저에게 물어보세요.\n— Bilmagan narsangiz bo‘lsa, mendan so‘rang.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-mistake-04",
+   "sort": 1003,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "mistake",
+   "body_ko": "안 vs 못",
+   "body_uz": "“Bormadim” va “borolmadim” — farqi katta!\n\n🔹 안 갔어요 = bormadim (xohlamadim)\n🔹 못 갔어요 = borolmadim (iloji bo‘lmadi)\n\n❌ 아파서 수업에 안 갔어요. (xohlamagandek eshitiladi)\n✅ 아파서 수업에 못 갔어요.\n\n⚠️ Ustozga uzr aytganda 안 emas, 못 deng. Yozma nutqda: 가지 못했습니다.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-mistake-05",
+   "sort": 1004,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "mistake",
+   "body_ko": "세 시 삼십 분",
+   "body_uz": "Soat aytganda ikki xil son ishlatiladi:\n\n❌ 삼 시 삼십 분 · 세 시 서른 분\n✅ 세 시 삼십 분\n\n🔑 시 (soat) → 하나, 둘, 셋… (한 시, 두 시, 세 시)\n🔑 분 (daqiqa) → 일, 이, 삼… (십 분, 이십 분)\n\n듣기 da vaqt juda ko‘p chiqadi. Hozir soat necha? Koreyscha yozing 👇",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-mistake-06",
+   "sort": 1005,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "mistake",
+   "body_ko": "입다 · 신다 · 쓰다 · 끼다",
+   "body_uz": "O‘zbekchada hammasi “kiymoq”. Koreyschada har biriga alohida fe’l:\n\n👕 옷을 입다 — kiyim\n👟 신발·양말을 신다 — oyoq kiyim, paypoq\n🧢 모자를 쓰다 — bosh kiyim\n👓 안경을 쓰다 / 끼다 — ko‘zoynak\n🧤 장갑을 끼다 — qo‘lqop\n\n❌ 신발을 입어요. → ✅ 신발을 신어요.\n\n🔁 Yechish esa hammasiga bitta: 벗다!",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-mistake-07",
+   "sort": 1006,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "mistake",
+   "body_ko": "할 줄 알다",
+   "body_uz": "“Koreyscha gapirishni bilaman” deganda:\n\n❌ 한국어 말하기를 알아요.\n✅ 한국어를 할 줄 알아요.\n\n🔑 알다 — ma’lumotni bilish: 그 사람을 알아요.\n🔑 -(으)ㄹ 줄 알다 — qila olish, o‘rgangan ko‘nikma\n\n📝 운전할 줄 알아요? — Mashina haydashni bilasizmi?\n📝 아직 김치를 만들 줄 몰라요. — Hali kimchi qilishni bilmayman.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-mistake-08",
+   "sort": 1007,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "mistake",
+   "body_ko": "우리 엄마",
+   "body_uz": "O‘zbekchada “mening onam”. Koreyslar esa boshqacha aytadi:\n\n🙁 제 엄마 → g‘alati eshitiladi\n✅ 우리 엄마 — onam\n✅ 우리 집 — uyim\n✅ 우리 학교 — maktabimiz / universitetim\n\n🔑 Oila, uy, maktab, mamlakat — 우리 (biz) bilan aytiladi, yolg‘iz gapirayotgan bo‘lsangiz ham.\n\n💡 Rasmiy yozuvda: 저희 어머니 — hurmat bilan.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-mistake-09",
+   "sort": 1008,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "mistake",
+   "body_ko": "쓰기 54 — -다 체",
+   "body_uz": "TOPIK II 쓰기 53–54 da oxiri -다 bilan yoziladi. Eng ko‘p xato:\n\n❌ 건강이 중요한다 → ✅ 중요하다\n❌ 물이 필요한다 → ✅ 필요하다\n❌ 사람들이 많이 먹다 → ✅ 먹는다\n❌ 매일 운동하다 → ✅ 운동한다\n\n🔑 Sifat (중요하다, 많다, 좋다) → o‘zgarmaydi: -다\n🔑 Fe’l (먹다, 하다, 가다) → -ㄴ다 / -는다\n\n💡 Avval so‘z sifatmi yoki fe’lmi — shuni aniqlang!",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-mistake-10",
+   "sort": 1009,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "mistake",
+   "body_ko": "안 되요? 안 돼요?",
+   "body_uz": "Koreyslarning o‘zi ham adashadigan imlo 😅\n\n❌ 안 되요 · 됬어요\n✅ 안 돼요 · 됐어요\n\n🔑 돼 = 되어. O‘rniga 되어 qo‘yib ko‘ring:\n• 안 되어요 → to‘g‘ri → 안 돼요 ✅\n• 되어면 → noto‘g‘ri → 되면 ✅\n\n📝 여기 앉아도 돼요? — Shu yerga o‘tirsam bo‘ladimi?\n📝 의사가 되고 싶어요. — Shifokor bo‘lmoqchiman.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-mistake-11",
+   "sort": 1010,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "mistake",
+   "body_ko": "어릴 때 · 갔을 때",
+   "body_uz": "“…ganda” deganda vaqtga e’tibor bering:\n\n❌ 어리는 때 → ✅ 어릴 때 (bolaligimda)\n❌ 한국에 갈 때 김치를 처음 먹었어요.\n✅ 한국에 갔을 때 김치를 처음 먹었어요.\n\n🔑 갈 때 — borayotganda (yo‘lda, hali yetmagan)\n🔑 갔을 때 — borganimda (yetib borgan)\n\n✍️ Gap tuzing: 처음 TOPIK을 봤을 때 … 👇",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-mistake-12",
+   "sort": 1011,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "topikinfo",
+   "body_ko": "TOPIK 급수와 점수",
+   "body_uz": "Necha ball — necha daraja? (qog‘oz imtihon, PBT) 📊\n\n📘 TOPIK I — 200 balldan\n• 1급 — 80 balldan\n• 2급 — 140 balldan\n\n📕 TOPIK II — 300 balldan\n• 3급 — 120 balldan\n• 4급 — 150 balldan\n• 5급 — 190 balldan\n• 6급 — 230 balldan\n\n⚠️ Kompyuterli imtihonda (IBT) ball jadvali boshqacha.\n\nSizning maqsadingiz qaysi daraja? 👇",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-01",
+   "sort": 1000,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "korea",
+   "body_ko": "112 · 119 · 1345",
+   "body_uz": "Koreyada shu 3 ta raqamni yodlab oling 📞\n\n🚓 112 — politsiya\n🚒 119 — o‘t o‘chirish va tez yordam\n🌐 1345 — chet elliklar uchun ma’lumot markazi (viza, ro‘yxatdan o‘tish)\n\n1345 — ish kunlari 09:00–22:00. 20 ta tilda, rus tili ham bor. Soat 18:00 dan keyin faqat koreys, ingliz va xitoy tilida.\n\n📌 Postni saqlab qo‘ying — kerak bo‘lganda qidirib o‘tirmaysiz.\n(Manba: Koreya Adliya vazirligi)",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-02",
+   "sort": 1001,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "study",
+   "body_ko": "D-4 · D-2",
+   "body_uz": "Koreyaga o‘qishga boradiganlar eng ko‘p so‘raydigan savol: D-4 va D-2 farqi nima? 🎓\n\n📗 D-4 — universitetlar qoshidagi til o‘rgatish markazida koreys tilini o‘rganish\n📕 D-2 — universitetda o‘qish: kasbiy ta’lim (전문학사), bakalavr (학사), magistratura (석사)\n\nKo‘pchilik avval D-4 bilan tilni o‘rganib, keyin D-2 ga o‘tadi. TOPIK darajangiz bo‘lsa, to‘g‘ridan-to‘g‘ri D-2 ga topshirish ham mumkin.\n\nTalablar har bir universitetda har xil.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-03",
+   "sort": 1002,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "topikinfo",
+   "body_ko": "TOPIK II 시간표",
+   "body_uz": "TOPIK II (qog‘oz imtihon) qanday o‘tadi? 🕐\n\n1️⃣ 1교시\n• 듣기 — 50 ta savol, 60 daqiqa\n• 쓰기 — 4 ta savol, 50 daqiqa\n\n2️⃣ 2교시\n• 읽기 — 50 ta savol, 70 daqiqa\n\nJami 180 daqiqa! Shuning uchun uyda ham bir o‘tirishda ishlab ko‘ring — bilim bilan birga chidam ham kerak 💪",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-04",
+   "sort": 1003,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "korea",
+   "body_ko": "교통 카드",
+   "body_uz": "Koreyada avtobus va metroda karta bilan yuriladi 🚇\n\n✅ 교통 카드 (masalan, T-money) ni 편의점 dan olib, pul solasiz\n✅ Chiqishda ham, tushishda ham kartani tekkizing!\n✅ Seul atrofida tushganda tekkizsangiz, 30 daqiqa ichida boshqa transportga o‘tish arzonga tushadi (환승)\n\n🗣 Kerakli gap: 충전해 주세요. — Kartaga pul solib bering.\n\n📚 타다 — chiqmoq · 내리다 — tushmoq · 갈아타다 — boshqasiga o‘tmoq",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-05",
+   "sort": 1004,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "study",
+   "body_ko": "한국 대학교 학기",
+   "body_uz": "Koreyada o‘quv yili qachon boshlanadi? 📅\n\n🌸 1학기 — mart\n🍂 2학기 — sentabr\n\nHujjat topshirish bir necha oy oldin tugaydi. Martda o‘qishni boshlamoqchi bo‘lsangiz, kuzda tayyor bo‘lishingiz kerak.\n\n📌 Rasmiy ma’lumot: studyinkorea.go.kr — Koreya hukumatining o‘qish sayti.\n\n📚 개강 — darslar boshlanishi · 종강 — darslar tugashi · 방학 — ta’til",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-06",
+   "sort": 1005,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "korea",
+   "body_ko": "쓰레기 분리수거",
+   "body_uz": "Koreyada axlatni aralashtirib tashlash mumkin emas! ♻️\n\n🗑 일반 쓰레기 — oddiy axlat, maxsus pullik paketda (종량제 봉투)\n🍚 음식물 쓰레기 — ovqat qoldig‘i, alohida\n♻️ 재활용 — plastik, qog‘oz, shisha, temir alohida-alohida\n\n종량제 봉투 ni yashaydigan tumaningizdagi 편의점 yoki do‘kondan olasiz. Qoidalar har bir tumanda biroz farq qiladi.\n\n💡 Yotoqxonaga borganda birinchi so‘raydigan savol: 쓰레기는 어디에 버려요?",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-07",
+   "sort": 1006,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "topikinfo",
+   "body_ko": "쓰기 배점",
+   "body_uz": "쓰기 100 ball qanday bo‘linadi? ✍️\n\n• 51 — 10 ball\n• 52 — 10 ball\n• 53 (grafik, 200–300 harf) — 30 ball\n• 54 (insho, 600–700 harf) — 50 ball\n\n💡 3급 uchun maslahat: 54 dan qo‘rqsangiz ham, bo‘sh qoldirmang. 51 va 52 ni to‘liq, 53 ni shablon bilan yozing — shuning o‘zi umumiy balingizni ancha ko‘taradi.\n\nKanalda dushanba, chorshanba, juma — 쓰기 mashqi bor. Birga yozamiz!",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-08",
+   "sort": 1007,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "korea",
+   "body_ko": "외국인등록증",
+   "body_uz": "Koreyaga borgach, birinchi katta ish — 외국인등록증 (chet ellik ID kartasi) 🪪\n\n⏰ 90 kundan ortiq yashaydiganlar kelgan kundan boshlab 90 kun ichida ro‘yxatdan o‘tishi shart\n🖥 Avval hikorea.go.kr saytida navbat olinadi (방문 예약)\n📄 Pasport, 3,5 × 4,5 rasm, yashash joyini tasdiqlovchi hujjat va viza turiga qarab boshqa hujjatlar\n\nBu karta bank, telefon raqam va shifoxonada ham kerak bo‘ladi.\n(Manba: Koreya Adliya vazirligi)",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-09",
+   "sort": 1008,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "korea",
+   "body_ko": "식당에서",
+   "body_uz": "Koreya oshxonasida hayron qolmang 🍚\n\n💧 물은 셀프 — suvni o‘zingiz olasiz\n🥢 Qoshiq va cho‘p ko‘pincha stol yonidagi tortmada\n🥬 반찬 (qo‘shimcha taomlar) — ko‘p joyda bepul, yana so‘rasangiz bo‘ladi\n👵 Kattalar boshlaganidan keyin ovqatlaniladi\n\n🗣 Kerakli gaplar:\n• 여기요, 반찬 좀 더 주세요. — Yana banchan bering.\n• 고기 들어가요? — Ichida go‘sht bormi?",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-10",
+   "sort": 1009,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "topikinfo",
+   "body_ko": "TOPIK II 바로 보기",
+   "body_uz": "“Avval TOPIK I topshirish shartmi?” — Yo‘q! 🙅\n\nDarajangiz yetsa, birdaniga TOPIK II topshirsangiz bo‘ladi.\n\n📘 TOPIK I → 1급, 2급\n📕 TOPIK II → 3급, 4급, 5급, 6급\n\n⚠️ Lekin TOPIK II da 120 baldan kam olsangiz, daraja berilmaydi (2급 ham emas).\n\n💡 Uyda bitta test ishlab ko‘ring: 120 dan oshsa — TOPIK II, bo‘lmasa avval mustahkamlab oling.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-11",
+   "sort": 1010,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "study",
+   "body_ko": "대학교 생활 단어",
+   "body_uz": "Koreyada talaba bo‘lganda har kuni eshitadigan so‘zlar 🎓\n\n• 수강 신청 — fan tanlash\n• 학점 — kredit, baho\n• 등록금 — kontrakt puli\n• 장학금 — grant\n• 휴학 — o‘qishni vaqtincha to‘xtatish\n• 조별 과제 — guruh bo‘lib qilinadigan vazifa\n• 학식 — talabalar oshxonasi ovqati (학생 식당)",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-12",
+   "sort": 1011,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "korea",
+   "body_ko": "신발을 벗어 주세요",
+   "body_uz": "Koreys uyiga mehmonga bordingiz. Birinchi nima qilasiz? 👟\n\nPoyabzalni yechasiz — xuddi bizdagidek! Koreyslar ham uyda poyabzalsiz yuradi, chunki pol issiq (온돌) va ko‘pincha polda o‘tiriladi.\n\n🎁 Quruq qo‘l bilan bormaslik ham o‘xshaydi: meva yoki shirinlik olib borish yaxshi.\n\n🗣 신발을 벗고 들어오세요. — Poyabzalni yechib kiring.\n🗣 실례합니다. — Uyga kirayotganda aytiladi.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-13",
+   "sort": 1012,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "topikinfo",
+   "body_ko": "모르는 문제도 찍기",
+   "body_uz": "TOPIK’da bilmagan savolni bo‘sh qoldirasizmi? ❌\n\n듣기 va 읽기 da noto‘g‘ri javob uchun ball ayirilmaydi. Shuning uchun bitta ham bo‘sh joy qolmasin!\n\n1️⃣ Aniq noto‘g‘ri 2 tasini o‘chiring\n2️⃣ Qolgan 2 tadan birini tanlang\n3️⃣ Oxirgi 5 daqiqani javob varaqasini tekshirishga qoldiring\n\n💡 찍다 = suratga olmoq, lekin talabalar tilida “taxminan belgilash” ham degani 😄",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-14",
+   "sort": 1013,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "korea",
+   "body_ko": "한국 나이 · 만 나이",
+   "body_uz": "Koreyada yoshingiz nechada? Endi oddiy! 🎂\n\nAvval koreyslar tug‘ilganda 1 yosh deb hisoblar, yangi yilda hamma bir yoshga ulg‘ayardi. 2023-yil iyundan rasmiy hujjatlarda xalqaro yosh (만 나이) ishlatiladi — xuddi bizdagidek.\n\nLekin kundalik suhbatda hali ham eski hisobni eshitib qolishingiz mumkin.\n\n🗣 몇 살이에요? — Necha yoshdasiz?\n🗣 Kattalarga: 나이가 어떻게 되세요?",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-15",
+   "sort": 1014,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "study",
+   "body_ko": "전문대 · 대학교 · 대학원",
+   "body_uz": "Koreyada qayerda o‘qish mumkin? 🏫\n\n🔧 전문대학 — 2–3 yil, kasbga yo‘naltirilgan (전문학사)\n🎓 대학교 — 4 yil, bakalavr (학사)\n📚 대학원 — magistratura (석사), doktorantura (박사)\n\n전문대학 dan keyin o‘qishni davom ettirib, bakalavr darajasini olish yo‘li ham bor (전공심화).\n\nQaysi biri mos — yoshingiz, diplomingiz va TOPIK darajangizga bog‘liq.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-16",
+   "sort": 1015,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "korea",
+   "body_ko": "설날 2027",
+   "body_uz": "Koreyslarning eng katta bayrami — 설날 (Oy taqvimi bo‘yicha Yangi yil) 🧧\n\n📅 2027-yilda — 7-fevral\n\n• 떡국 yeyiladi — “bir yosh ulg‘aydim” degani\n• Kattalarga ta’zim qilinadi — 세배\n• Bolalarga pul beriladi — 세뱃돈 (bizdagi hayitlikka o‘xshaydi!)\n\n⚠️ Bayram kunlari ko‘p do‘konlar yopiq, poyezd chiptalari tez tugaydi.\n\n🗣 새해 복 많이 받으세요!",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-17",
+   "sort": 1016,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "topikinfo",
+   "body_ko": "3급 계획",
+   "body_uz": "TOPIK 3급 uchun 120 ball kerak. Qanday yig‘iladi? 🧮\n\nBitta misol:\n🎧 듣기 50 (25 ta to‘g‘ri)\n📖 읽기 50 (25 ta to‘g‘ri)\n✍️ 쓰기 20 (51 va 52 + 53 dan ozgina)\n= 120 ✅\n\nYa’ni yarmini to‘g‘ri topsangiz ham 3급 mumkin! Har bir bo‘lim uchun alohida o‘tish bali yo‘q — umumiy ball muhim.\n\nSizda qaysi bo‘lim kuchli? 👇",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-18",
+   "sort": 1017,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "study",
+   "body_ko": "아르바이트 허가",
+   "body_uz": "Koreyada o‘qib yurib ishlasa bo‘ladimi? 💼\n\nBo‘ladi, lekin AVVAL ruxsat olinadi (시간제 취업 허가). Ruxsatsiz ishlash — jarima va viza bilan muammo.\n\nKim, qachondan va necha soat ishlashi viza turi, TOPIK darajasi va davomatga bog‘liq. Qoidalar o‘zgarib turadi, shuning uchun universitetning xalqaro bo‘limidan yoki 1345 dan so‘rang.\n\n💡 TOPIK darajasi yuqori bo‘lsa, imkoniyat ham ko‘proq. Xullas, avval til!",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-19",
+   "sort": 1018,
+   "status": "draft"
+  },
+  {
+   "kind": "tip",
+   "tag": "korea",
+   "body_ko": "편의점 1+1",
+   "body_uz": "Koreyada 편의점 — talabaning eng yaqin do‘sti 🏪\n\n• Ko‘plari 24 soat ishlaydi\n• 1+1 — bittasini olsangiz, bittasi bepul\n• 2+1 — ikkitasini olsangiz, uchinchisi bepul\n• Ichida ramyon pishirib, o‘tirib yesa bo‘ladi\n\n🗣 Kassada eshitasiz:\n• 봉투 필요하세요? — Paket kerakmi?\n• 영수증 드릴까요? — Chek beraymi?\n🗣 Javob: 네, 주세요. / 괜찮아요.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-info-20",
+   "sort": 1019,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "emoji",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "❄️ + 🧍 = ?  Koreyscha qaysi so‘z?",
+   "options": [
+    "얼음물",
+    "눈사람",
+    "겨울옷",
+    "눈물"
+   ],
+   "answer": "눈사람",
+   "note_uz": "눈 (qor) + 사람 (odam) = 눈사람 — qorbobo ⛄️",
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-01",
+   "sort": 1000,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "culture",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "Koreyada odamning ismini qaysi rangda yozish yoqimsiz hisoblanadi?",
+   "options": [
+    "🟢 Yashil",
+    "⚫️ Qora",
+    "🔵 Ko‘k",
+    "🔴 Qizil"
+   ],
+   "answer": "🔴 Qizil",
+   "note_uz": "Qizil rang bilan ism yozish eski irimga ko‘ra yomon belgi. Do‘stingiz ismini ko‘k yoki qora ruchkada yozing 🙂",
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-02",
+   "sort": 1001,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "balance",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "Qishda Koreya ko‘chasida nima olasiz?",
+   "options": [
+    "🍠 군고구마 (pishgan shirin kartoshka)",
+    "🐟 붕어빵 (baliq shaklidagi shirinlik)"
+   ],
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-03",
+   "sort": 1002,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "tongue",
+   "body_ko": null,
+   "body_uz": "3 marta tez-tez ayting! Adashmasdan aytsangiz — talaffuzingiz zo‘r 😎\n\n🎙 Izohlarda ovozli xabar qoldiring, eng tezini topamiz.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": "간장 공장 공장장은 강 공장장이고,\n된장 공장 공장장은 공 공장장이다.",
+   "meaning_uz": "Soya sousi zavodining direktori — janob Kang, 된장 zavodining direktori — janob Kong.",
+   "examples": [],
+   "asset_key": "r1-fun-04",
+   "sort": 1003,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "emoji",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "💧 + 🥩 = ?  Koreyscha qaysi so‘z?",
+   "options": [
+    "물김치",
+    "고깃집",
+    "불고기",
+    "물고기"
+   ],
+   "answer": "물고기",
+   "note_uz": "물 (suv) + 고기 (go‘sht) = 물고기 — baliq 🐟 (tirik baliq). Ovqatdagi baliq — 생선!",
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-05",
+   "sort": 1004,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "culture",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "Koreyalik o‘quvchi imtihon kuni qaysi taomdan qochadi?",
+   "options": [
+    "엿",
+    "미역국",
+    "찹쌀떡",
+    "초콜릿"
+   ],
+   "answer": "미역국",
+   "note_uz": "미역 (dengiz o‘ti) sirpanchiq → imtihondan “sirpanib tushadi”, ya’ni yiqiladi. 엿 va 찹쌀떡 yopishqoq → 시험에 붙다 (o‘tmoq)!",
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-06",
+   "sort": 1005,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "real",
+   "body_ko": null,
+   "body_uz": "📘 Darslikda: 감사합니다. — 천만에요.\n🗣 Hayotda koreyslar 천만에요 ni deyarli aytmaydi!\n\nBuning o‘rniga:\n• 아니에요. — Yo‘g‘-e, arzimaydi (eng ko‘p)\n• 별말씀을요. — Nima deyapsiz (hurmat bilan)\n• 뭘요. — Hechqisi yo‘q (yaqinlarga)\n\n💡 Keyingi safar rahmat aytishsa, 아니에요 😊 deb ko‘ring.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": "천만에요 → 아니에요",
+   "meaning_uz": "“Arzimaydi” — darslik va hayot",
+   "examples": [],
+   "asset_key": "r1-fun-07",
+   "sort": 1006,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "emoji",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "🌧 + 👕 = ?  Koreyscha qaysi so‘z?",
+   "options": [
+    "빗물",
+    "잠옷",
+    "비옷",
+    "속옷"
+   ],
+   "answer": "비옷",
+   "note_uz": "비 (yomg‘ir) + 옷 (kiyim) = 비옷 — yomg‘ir kiyimi ☔️ (우비 ham deyiladi)",
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-08",
+   "sort": 1007,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "culture",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "Koreyslar tug‘ilgan kunda qaysi sho‘rvani yeydi?",
+   "options": [
+    "콩나물국",
+    "된장국",
+    "미역국",
+    "떡국"
+   ],
+   "answer": "미역국",
+   "note_uz": "미역국 — tug‘ilgan kun sho‘rvasi. “미역국 먹었어?” deb so‘rashsa, tug‘ilgan kuningizni nishonladingmi degani 🎂",
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-09",
+   "sort": 1008,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "balance",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "Sovuq kunda kafeda nima buyurtma qilasiz?",
+   "options": [
+    "🧊 아이스 아메리카노 (얼죽아!)",
+    "☕️ 따뜻한 아메리카노"
+   ],
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-10",
+   "sort": 1009,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "tongue",
+   "body_ko": null,
+   "body_uz": "ㄱ va ㄹ mashqi 🦒 Avval sekin, keyin tez ayting.\n\n🎙 Izohlarda ovozli xabar qoldiring. Necha soniyada aytdingiz?",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": "내가 그린 기린 그림은 잘 그린 기린 그림이고,\n네가 그린 기린 그림은 잘 못 그린 기린 그림이다.",
+   "meaning_uz": "Men chizgan jirafa rasmi — yaxshi chizilgan, sen chizgani — yaxshi chizilmagan.",
+   "examples": [],
+   "asset_key": "r1-fun-11",
+   "sort": 1010,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "emoji",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "👁 + 💧 = ?  Koreyscha qaysi so‘z?",
+   "options": [
+    "눈물",
+    "빗물",
+    "눈사람",
+    "콧물"
+   ],
+   "answer": "눈물",
+   "note_uz": "눈 (ko‘z) + 물 (suv) = 눈물 — ko‘z yosh 😢. 눈 — ham “ko‘z”, ham “qor”!",
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-12",
+   "sort": 1011,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "culture",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "Koreyada yangi uyga ko‘chgan kuni an’anaviy ravishda nima yeyiladi?",
+   "options": [
+    "냉면",
+    "짜장면",
+    "삼계탕",
+    "송편"
+   ],
+   "answer": "짜장면",
+   "note_uz": "Ko‘chish kuni ovqat pishirishga vaqt yo‘q, 짜장면 tez yetkaziladi 🛵. 이사하는 날 = 짜장면!",
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-13",
+   "sort": 1012,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "real",
+   "body_ko": null,
+   "body_uz": "Bitta “ha”, lekin kayfiyati har xil:\n\n• 네 — oddiy. Chatda yolg‘iz yozilsa, biroz sovuq tuyulishi mumkin\n• 넵 — tezkor, faol: “Xo‘p bo‘ladi!” (ishxonada eng ko‘p)\n• 넹 — yumshoq, do‘stona\n• 넴 — hazil aralash, yaqinlarga\n\n⚠️ Professorga xabar yozganda: 네, 알겠습니다.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": "네 → 넵 · 넹 · 넴",
+   "meaning_uz": "Chatda “ha” deyishning 4 turi",
+   "examples": [],
+   "asset_key": "r1-fun-14",
+   "sort": 1013,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "emoji",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "🌸 + 🏠 = ?  Koreyscha qaysi so‘z?",
+   "options": [
+    "꽃집",
+    "옆집",
+    "꽃병",
+    "빵집"
+   ],
+   "answer": "꽃집",
+   "note_uz": "꽃 (gul) + 집 (uy) = 꽃집 — gul do‘koni 💐. Shu usulda: 빵집 (novvoyxona), 고깃집 (go‘sht oshxonasi)",
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-15",
+   "sort": 1014,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "culture",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "한글날 (Hangul kuni) qachon nishonlanadi?",
+   "options": [
+    "5-may",
+    "9-oktabr",
+    "15-avgust",
+    "1-mart"
+   ],
+   "answer": "9-oktabr",
+   "note_uz": "10월 9일 — 한글날. Koreya o‘z alifbosi kunini bayram qiladi va dam oladi! 🔤",
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-16",
+   "sort": 1015,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "balance",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "1 oy faqat bittasini mashq qilasiz. Qaysi biri?",
+   "options": [
+    "🎧 듣기",
+    "✍️ 쓰기"
+   ],
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-17",
+   "sort": 1016,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "tongue",
+   "body_ko": null,
+   "body_uz": "ㅂ va 받침 mashqi 🎓 법학 박사 → [버팍 빡싸] deb o‘qiladi!\n\n🎙 Izohlarda ovozli xabar qoldiring.",
+   "question": null,
+   "options": null,
+   "answer": null,
+   "note_uz": null,
+   "expr_ko": "저기 있는 저분은 박 법학 박사이고,\n여기 있는 이분은 백 법학 박사이다.",
+   "meaning_uz": "Anavi kishi — huquq doktori Pak, mana bu kishi — huquq doktori Pek.",
+   "examples": [],
+   "asset_key": "r1-fun-18",
+   "sort": 1017,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "emoji",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "😴 + 👕 = ?  Koreyscha qaysi so‘z?",
+   "options": [
+    "이불",
+    "비옷",
+    "잠옷",
+    "침대"
+   ],
+   "answer": "잠옷",
+   "note_uz": "잠 (uyqu) + 옷 (kiyim) = 잠옷 — pijama 🛌. 파자마 ham deyiladi.",
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-19",
+   "sort": 1018,
+   "status": "draft"
+  },
+  {
+   "kind": "fun",
+   "tag": "culture",
+   "body_ko": null,
+   "body_uz": null,
+   "question": "설날 da qaysi taomni yesa, “bir yosh ulg‘ayasan” deyishadi?",
+   "options": [
+    "미역국",
+    "떡국",
+    "비빔밥",
+    "냉면"
+   ],
+   "answer": "떡국",
+   "note_uz": "떡국 — oq guruch noni (떡) sho‘rvasi. 2027-yilda 설날 — 7-fevral 🧧",
+   "expr_ko": null,
+   "meaning_uz": null,
+   "examples": [],
+   "asset_key": "r1-fun-20",
+   "sort": 1019,
+   "status": "draft"
+  }
+ ],
+ "news": [
+  {
+   "url": "https://www.topik.go.kr/TWMAIN/TWMAIN0010.do",
+   "source_name": "TOPIK rasmiy sayti (topik.go.kr)",
+   "kind": "topik",
+   "cta": "class",
+   "title_ko": "108회 TOPIK 성적 12/10 발표, 109회는 12/22",
+   "summary_ko": "108회(10/18 시행) 성적은 12월 10일 오후 3시(한국) = 타슈켄트 오전 11시, 109회(11/15 시행)는 12월 22일 같은 시각에 발표. ★12/10에 올라가면 가장 좋아요.",
+   "title_uz": "108-TOPIK natijalari — 10-dekabr, soat 11:00 da!",
+   "body_uz": "📊 108-TOPIK (18-oktabrda bo‘lgan) natijalari 10-dekabr kuni Toshkent vaqti bilan soat 11:00 dan topik.go.kr saytida ko‘rinadi.\n\n109-TOPIK (15-noyabr) natijalari — 22-dekabr, soat 11:00.\n\nNecha daraja oldingiz? Saytga kirishda muammo bo‘lsa, bizga yozing 💪"
+  },
+  {
+   "url": "https://view.asiae.co.kr/article/2026100710495796119",
+   "source_name": "Asia Economy (아시아경제)",
+   "kind": "visa",
+   "cta": "consult",
+   "title_ko": "법무부: TOPIK 4급이면 유학비자 재정 증명 면제 추진",
+   "summary_ko": "10/7 법무부 발표 '유학생 비자제도 개선 과제'. TOPIK 4급(또는 사회통합프로그램 4단계)이면 비자 때 재정 능력 입증을 면제하는 방안을 추진. 아직 '추진' 단계라서 시행 여부는 공식 공지로 확인해야 한다고 썼어요.",
+   "title_uz": "TOPIK 4급 bo‘lsa, viza uchun pul ko‘rsatish shart bo‘lmasligi mumkin",
+   "body_uz": "🇰🇷 Koreya Adliya vazirligi talabalar vizasini o‘zgartirish rejasini e’lon qildi. Unga ko‘ra, TOPIK 4급 olgan talabalar viza olishda moliyaviy hujjatdan (bank shot) ozod qilinishi ko‘zda tutilgan.\n\n⚠️ Bu hozircha reja. Qachon va kimlarga ishlashi rasmiy e’londan keyin aniq bo‘ladi.\n\nXullas, TOPIK qanchalik yuqori bo‘lsa, shunchalik asqotadi 💪"
+  },
+  {
+   "url": "https://view.asiae.co.kr/article/2026120814041396080",
+   "source_name": "Asia Economy (아시아경제)",
+   "kind": "study",
+   "cta": "class",
+   "title_ko": "신라대 한국어 말하기 대회, 우즈벡 유학생 대상",
+   "summary_ko": "12/2 부산 신라대 제1회 한국어 말하기 대회. 8개국 21명이 신청했고 우즈베키스탄 출신 한중비즈니스학과 학생이 대상. 학생 이름은 글에 넣지 않았어요.",
+   "title_uz": "Pusandagi nutq tanlovida o‘zbekistonlik talaba bosh sovrinni oldi! 🏆",
+   "body_uz": "🎤 Silla universitetida (Pusan) koreys tilida nutq so‘zlash tanlovi bo‘lib o‘tdi. 8 davlatdan 21 nafar talaba ariza bergan, eng yaxshi nutq esa o‘zbekistonlik talabaniki bo‘ldi!\n\nMavzusi — notanish joyda boshlangan o‘z hikoyasi.\n\nSiz ham shu sahnada bo‘lishingiz mumkin. Bugundan boshlab koreyscha bitta gap ayting 🗣"
+  },
+  {
+   "url": "https://www.imaeil.com/page/view/2026082615115974304",
+   "source_name": "Maeil Shinmun (매일신문)",
+   "kind": "study",
+   "cta": "consult",
+   "title_ko": "한국 유학생 30만 7,464명, 우즈벡은 3위(20,876명)",
+   "summary_ko": "교육부 2026 교육기본통계(8/26 발표). 외국인 유학생 첫 30만 돌파, 전년보다 21.3% 증가. 베트남·중국에 이어 우즈베키스탄이 20,876명으로 3위.",
+   "title_uz": "Koreyada 20 876 nafar o‘zbek talaba — 3-o‘rindamiz!",
+   "body_uz": "📈 Koreyada o‘qiyotgan chet ellik talabalar birinchi marta 300 mingdan oshdi: 307 464 nafar (2026-yil).\n\nVyetnam va Xitoydan keyin uchinchi o‘rinda — O‘zbekiston, 20 876 nafar talaba 🇺🇿\n\nYa’ni Koreyada yolg‘iz qolmaysiz 🙂 Siz ham shu ro‘yxatga qo‘shilmoqchimisiz?"
+  },
+  {
+   "url": "https://www.ngonews.kr/news/articleView.html?idxno=244757",
+   "source_name": "Korea NGO News (한국NGO신문)",
+   "kind": "study",
+   "cta": "consult",
+   "title_ko": "타슈켄트 인하대 졸업생 339명 배출",
+   "summary_ko": "타슈켄트 인하대(IUT) 제9회 학위수여식(12/1 보도). 졸업 339명(학사 323·MBA 16), 2018년 이후 2,700여 명 이수.",
+   "title_uz": "Toshkentdagi Inha universitetini 339 nafar talaba bitirdi 🎓",
+   "body_uz": "Toshkent shahridagi Inha universitetida (IUT) 9-bitiruv marosimi bo‘ldi: 339 nafar bitiruvchi, shundan 224 nafari — kompyuter va axborot yo‘nalishi.\n\n2018-yildan beri 2 700 dan ortiq talaba shu yerda ta’lim oldi.\n\nKoreys ta’limi bizga tobora yaqinlashyapti. Sizga qaysi yo‘nalish qiziq? 👇"
+  },
+  {
+   "url": "https://www.hidomin.com/news/articleView.html?idxno=728460",
+   "source_name": "Gyeongbuk Domin Ilbo (경북도민일보)",
+   "kind": "study",
+   "cta": "consult",
+   "title_ko": "대구과학대 1+2 과정에 우즈벡 학생 108명 (초르톡 30명 포함)",
+   "summary_ko": "11/8 보도. 우즈벡 전문대 4곳 학생 108명이 현지에서 1년 교육 후 내년 하반기 대구과학대 입학 예정. 나망간주 초르톡 30명 포함. ※ 다른 학교 홍보가 될 수 있어요 — 싫으시면 [버리기] 하세요.",
+   "title_uz": "108 nafar o‘zbek talaba Koreya kollejiga tayyorlanmoqda",
+   "body_uz": "🏫 Tegu ilmiy-texnika kolleji (대구과학대) va O‘zbekistondagi 4 ta texnikum “1+2” dasturini boshladi: 1 yil O‘zbekistonda koreys tili va mutaxassislik asoslari, keyin 2 yil Koreyada.\n\nBirinchi guruhda 108 nafar talaba, shundan 30 nafari — Chortoqdan.\n\nHamma yo‘lning boshi bitta: koreys tili 📚"
+  }
+ ],
+ "old": {
+  "skip": [
+   17,
+   18,
+   19,
+   20,
+   24,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   109,
+   111,
+   123,
+   124
+  ],
+  "fix": {
+   "21": {
+    "options": [
+     "덕분에",
+     "대신에",
+     "바람에",
+     "채로"
+    ]
+   },
+   "22": {
+    "question": "[ ] 부분과 의미가 비슷한 것을 고르십시오.\n[늦잠을 자는 바람에] 수업에 늦었어요."
+   },
+   "30": {
+    "question": "[ ] 부분과 의미가 비슷한 것을 고르십시오.\n집에 [도착하자마자] 잠이 들었어요."
+   },
+   "113": {
+    "question": "[ ] 부분과 의미가 비슷한 것을 고르십시오.\n친구가 [도와준 덕분에] 이사를 빨리 끝냈어요."
+   },
+   "121": {
+    "question": "[ ] 부분과 의미가 비슷한 것을 고르십시오.\n주말에는 집에서 [쉴 생각이에요]."
+   }
+  },
+  "level": {
+   "3급": [
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122
+   ],
+   "2급": [
+    108,
+    110
+   ]
+  }
+ }
+}

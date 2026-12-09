@@ -126,6 +126,20 @@
 - 봇 자료 올리기: 분류 해시태그를 한국어로도 받음(#기출·#쓰기·#어휘·#문법·#유형별 …), 나머지 해시태그는 자료 설명에 남음. 파일 이름은 한글로(예: TOPIK_II_쓰기_51-52번_연습26개_STORY.pdf).
 - 참고: 구독 강제 도서관 봇은 ONLINE TOPIK이 아니라 @KOREAN_TOPIK_CHANNEL의 **@KOREAN_TOPIK_CHANNEL_BOT**. ONLINE TOPIK은 봇 대신 분리 채널(KUTUBXONA @onlinetopik_kutubxona, 도서 @Onlinetopikbook, 사전 @onlinetopiklugat, 말하기 @onlinetopikmaragi, 고급 @Onlinetopik2, 결과 @onlinetopiknatijalar) + 개인 DM @magisterkorea.
 
+## 채널 리부트 (2026-12-09, 대표 "새 기준 반영해서 리부트 · 갯수 합이 적어")
+- 계기: 저작권 점검(제미나이 조언 검토) + 하루 글 수가 적음. 구독 16명·퀴즈 투표 1~2명.
+- **콘텐츠 기준**: ① 지문·문제는 새로 씀 — 남의 교재를 '변형'하는 것도 2차적저작물이라 X, 유형만 참고 ② 공공 자료는 공공누리 1·3유형만(2·4유형은 영리와 '간접' 관련돼도 X, 우리 채널은 수업·상담으로 이어짐) ③ 글마다 급수 표시, **3급 목표** ④ 새 퀴즈는 '왜 다른 답이 틀렸는지' 해설 ⑤ 보기 2개가 답이 될 수 있는지 꼭 확인 ⑥ 우즈벡어는 현지인(자홍) 확인.
+- **기출 원문 = 꺼 둠**(settings past_on, 기본 off). NIIED 문의 메일은 대표가 "광고 효과가 나타난 뒤" 보내기로 함. 허락 나오면 [⚙️ 자동]에서 켬 → 목 14시.
+- **편성 8칸(타슈켄트)**: 08 아침 퀴즈 · 10 표현 카드🔔(화·금 투표) · 12 소식🔔(없으면 정보 글) · 14 월수금 쓰기/화 듣기/목토 읽기 지문/일 재미 · 16 월수금 오답노트/나머지 문법·어휘 · 18 3급 퀴즈+오답 해설🔔(일 = 주간 정답) · 20 질문·자료·모집·상담🔔 · 21 재미. 하루 4~5개 → 새 글 8~9개(해설 포함 메시지 8~12개). 🔔만 알림 소리, 나머지는 disable_notification.
+- 새 cron `early`(03 UTC)·`teatime`(11 UTC)·`night`(16 UTC). 시간대 중복 방지 = `oncePerDay`(settings slot:<이름>).
+- **SQL 없이 콘텐츠 넣기**: `content/r1.json` → 배포 뒤 첫 cron에서 `src/lib/contentsync.ts`가 창고에 한 번 넣음(settings content:r1). 다음 묶음 = `tools/content/r2/`에서 써서 `content/r2.json` 만들고 BATCHES에 추가, sort 번호는 r1(아침 1000~ · 저녁 2000~ · 읽기 3000~ · 듣기 4000~)과 겹치지 않게 +100부터, asset_key는 r2-….
+- channel_posts.sort로 시간대 구분(~1999 아침 · 2000번대 저녁 · 3000번대 읽기 · 4000번대 듣기). daily_cards tip의 tag: grammar·word·tip(학습) / mistake(오답노트) / topikinfo·korea·study(정보). fun tag 추가: emoji·culture(퀴즈, answer = 정답 보기 글자, note_uz = 해설) · tongue(발음).
+- 예전 창고 정리: 1급 수준·중복·답이 2개로 보이는 문제 17개 '안 올림', 밑줄이 없던 문제는 [ ]로 표시.
+- **듣기**: 대본은 자체 작성, 목소리는 대표·혜승. 봇에 `/rec` → 대본 → 음성 메시지(다른 사람 음성 전달도 됨) → 화 14시. 상태는 settings voice:<key>·listen:<key>. `src/lib/listening.ts`.
+- 소식: API 키가 없어 자동 수집은 여전히 쉼. 묶음에 소식 초안을 넣어 주면 대표가 승인 → 하루 1개. r1 = 6개.
+- 버튼이 있으면 댓글 칸이 숨겨짐 → 오답노트·정보 글은 버튼 없이, 유학(study) 글만 상담 버튼.
+- 시험 방법: 가짜 텔레그램 + PGlite로 migration·seed를 그대로 돌려 28일을 시간대별로 실행(오류 0, 글자 수 제한 통과).
+
 ## 공개 홈페이지 — 교육청 원격학원 등록용 (2026-12-05, 대표)
 - 계기: 교육청 인가(원격교습 학원 등록)에 홈페이지 필요. `/` = 공개 홈페이지, 예전 로그인 첫 화면은 **`/login`** 으로 옮김(로그인 안 된 학생은 /login으로 보냄, 위젯 실패 = /login?e=1). 미니앱(`/app`)·봇·관리 화면은 그대로.
 - 페이지: `/`(소개·수업 흐름·교습과정 요약) · `/about`(설립 목적·원격교습 운영 환경·학원 정보) · `/courses`(교습과정·교습비 표·납부·출석 규칙·**환불 기준 = 학원법 시행령 별표4**, #refund) · `/teachers`(강사 인적사항) · `/privacy` · `/terms`. 코드 `src/app/(site)/`, 스타일은 `.s` 안에서만(`site.css`, 앱 globals.css와 안 섞임 — `.top` 같은 앱 클래스 이름 쓰지 말 것).

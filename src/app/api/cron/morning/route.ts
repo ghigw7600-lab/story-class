@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { syncContent } from "@/lib/contentsync";
 import { syncLibrary } from "@/lib/libsync";
 import { postNextCard } from "@/lib/cards";
 import { runExamCampaign } from "@/lib/exams";
@@ -13,6 +14,7 @@ export const maxDuration = 60;
 
 export async function GET(req: Request) {
   if (!cronOk(req)) return NextResponse.json({ ok: false, error: "CRON_SECRET이 없거나 맞지 않아요" }, { status: 401 });
+  const content = await syncContent(new URL(req.url).origin); // 저장소의 새 콘텐츠 → 창고 (한 번만)
   const out = [await postNextCard("expression")];
   const day = new Date(Date.now() + 5 * 3600_000).getUTCDay(); // 타슈켄트(UTC+5) 요일
   if (day === 2 || day === 5) out.push(await postNextCard("poll"));
@@ -28,5 +30,5 @@ export async function GET(req: Request) {
     })));
   }
   const library = await syncLibrary().catch((e) => `자료실 연결 오류: ${String(e).slice(0, 80)}`); // 채널 글 → 자료실 (2026-12-03)
-  return NextResponse.json({ ok: true, result: out, exam, stock: stockMsg, library });
+  return NextResponse.json({ ok: true, content, result: out, exam, stock: stockMsg, library });
 }

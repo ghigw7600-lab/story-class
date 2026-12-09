@@ -176,7 +176,7 @@ export async function postNews(n: NewsItem): Promise<{ ok: boolean; error?: stri
 
 // 예약 실행: 승인된 소식 중 가장 오래된 것 1개
 export async function postNextApproved(): Promise<string> {
-  const { data } = await db().from("news_items").select(NEWS_COLS).eq("status", "approved").order("created_at").limit(1).maybeSingle();
+  const { data } = await db().from("news_items").select(NEWS_COLS).eq("status", "approved").order("created_at").order("id").limit(1).maybeSingle();
   if (!data) return "승인된 소식이 없어요";
   const r = await postNews(data as NewsItem);
   await logEvent(null, "news", String(data.id), r.ok ? "소식 올림" : `소식 올리기 실패: ${r.error}`);
