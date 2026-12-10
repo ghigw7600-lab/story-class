@@ -92,7 +92,7 @@ export default async function LessonsAdmin({ searchParams }: { searchParams: Pro
           <button className="btn primary">올리기 (검수 전으로)</button>
         </form>
 
-        <h2>학생 질문 받는 곳</h2>
+        <h2 id="contact">학생 질문 받는 곳</h2>
         <p className="muted">봇이 대신 전달하지 않아요. 학생은 <b>반 그룹방</b>에서 묻고, 그룹에서 묻기 어려운 건 <b>원장님 개인 계정</b>으로 바로 1:1로 보내요. 봇의 [❓ 질문하기]·매일 수업 글·수업 화면에 이 두 버튼이 나와요.</p>
         <form action={setContact} className="card row">
           <span className="grow">원장님 개인 텔레그램 아이디</span>

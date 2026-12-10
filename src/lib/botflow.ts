@@ -8,7 +8,7 @@ import { isOwnerId } from "./env";
 import { CHANNEL } from "./channel";
 import { CONSULT_BOT } from "./news";
 import { EXAM_COLS, uzDate, tashkentToday, type ExamEvent } from "./exams";
-import { askReply } from "./questions";
+import { askReply, directContact } from "./questions";
 import { isActiveStudent } from "./daily";
 
 // @storykorean_bot 대화 흐름 (2026-11-23) — 경쟁 채널(@KOREAN_TOPIK_CHANNEL 도서관 봇) 방식:
@@ -30,11 +30,11 @@ const KR_DATE = (d: string) => { const [, m, day] = d.split("-").map(Number); re
 
 const T = {
   uz: {
-    askQ: "❓ Savol berish",
+    askQ: "❓ Savol berish", room: "📘 Dars xonasi",
     materials: "📚 Materiallar", reg: "📝 Ro‘yxatdan o‘tish yordami", schedule: "📅 TOPIK jadvali", classes: "🎓 Onlayn darslar", consult: "💬 Konsultatsiya",
-    gate: "Assalomu alaykum! 🇰🇷 STORY Korean botiga xush kelibsiz.\n\nBotdan to‘liq foydalanish uchun avval kanalimizga a’zo bo‘ling, keyin [✅ Tasdiqlash] tugmasini bosing 👇",
+    gate: "Assalomu alaykum! 🇰🇷 Story TOPIK botiga xush kelibsiz.\n\nBotdan to‘liq foydalanish uchun avval kanalimizga a’zo bo‘ling, keyin [✅ Tasdiqlash] tugmasini bosing 👇",
     confirm: "✅ Tasdiqlash", subOk: "✅ Rahmat! A’zolik tasdiqlandi", subNo: "❗ Avval kanalga a’zo bo‘ling",
-    hello: "Xush kelibsiz! 🎉 Kerakli bo‘limni tanlang 👇\n\n📚 Materiallar — TOPIK testlar, yozish, so‘zlar\n📝 Ro‘yxatdan o‘tish yordami — TOPIK’ga qanday yozilish\n📅 TOPIK jadvali — O‘zbekistondagi imtihonlar\n🎓 Onlayn darslar — STORY Korean guruhlari\n💬 Konsultatsiya — Koreyada o‘qish bo‘yicha",
+    hello: "Xush kelibsiz! 🎉 Kerakli bo‘limni tanlang 👇\n\n📘 Dars xonasi — har kungi darslar va o‘quvchi sahifasi\n❓ Savol berish — guruh yoki direktor bilan bog‘lanish\n📚 Materiallar — TOPIK testlar, yozish, so‘zlar\n📝 Ro‘yxatdan o‘tish yordami — TOPIK’ga qanday yozilish\n📅 TOPIK jadvali — imtihon sanalari\n🎓 Onlayn darslar — Story TOPIK kursi\n💬 Konsultatsiya — Koreyada o‘qish bo‘yicha",
     pick: "Kerakli bo‘limni tanlang 👇",
     catsTitle: "📚 Materiallar — bo‘limni tanlang 👇", catsEmpty: "📚 Materiallar tez orada qo‘shiladi. Kanalimizni kuzatib boring!",
     back: "⬅️ Orqaga", notFound: "Bu material topilmadi 🙁", open: "🔗 Ochish",
@@ -48,7 +48,7 @@ const T = {
     regSoon: "🗓 Ro‘yxatdan o‘tish sanasi e’lon qilinishi bilan kanalda xabar beramiz.",
     schTitle: "📅 O‘zbekistonda TOPIK imtihonlari", result: "natija", schGuess: "⏳ — taxminiy sana. Rasmiy e’lon chiqishi bilan yangilaymiz.",
     schEmpty: "📅 Yaqin imtihon sanalari hali e’lon qilinmagan. Kanalimizni kuzatib boring!",
-    classesText: "🎓 STORY Korean onlayn darslari — guruhlar, jadval va ro‘yxatdan o‘tish 👇", classesBtn: "📚 Darslarni ko‘rish",
+    classesText: "🎓 Story TOPIK — koreys tili markazidagi 2-darajadan TOPIK II 3-darajagacha.\n\n🕖 Har kuni 19:00 (Koreya vaqti): 15 daqiqalik dars + 10 ta savol + 5 ta so‘z\n💳 Standard ₩99,000 · Premium ₩180,000 (oyiga)\n\nBatafsil ma’lumot va yozilish 👇", classesBtn: "📘 Batafsil va yozilish", levelBtn: "🧪 Darajamni bilish (bepul)", applyBtn: "📝 Kursga yozilish",
     closedText: "🎓 Hozircha qabul yopiq.\n\nBirinchi BEPUL guruhimiz — Koreyadagi hayot, madaniyat va jonli koreys tili (TOPIK 2-daraja va undan yuqori). Navbatga yoziling — qabul ochilganda birinchi bo‘lib xabar beramiz 👇",
     qLevel: "1/2 · TOPIK darajangiz qanday?", lvNone: "Yo‘q", lv4: "4+",
     qWant: "2/2 · Sizga qaysi dars kerak?", wCulture: "🇰🇷 Koreyada hayot · madaniyat · jonli til", wTopik: "📝 TOPIK tayyorgarlik", wBoth: "Ikkalasi ham",
@@ -58,11 +58,11 @@ const T = {
     date: uzDate,
   },
   ko: {
-    askQ: "❓ 질문하기",
+    askQ: "❓ 질문하기", room: "📘 강의실",
     materials: "📚 자료실", reg: "📝 접수 도우미", schedule: "📅 시험 일정", classes: "🎓 온라인 수업", consult: "💬 유학 상담",
-    gate: "안녕하세요! 🇰🇷 STORY Korean 봇이에요.\n\n봇을 쓰려면 먼저 채널에 가입한 뒤 [✅ 확인] 버튼을 눌러 주세요 👇",
+    gate: "안녕하세요! 🇰🇷 Story TOPIK 봇이에요.\n\n봇을 쓰려면 먼저 채널에 가입한 뒤 [✅ 확인] 버튼을 눌러 주세요 👇",
     confirm: "✅ 확인", subOk: "✅ 채널 가입이 확인됐어요", subNo: "❗ 먼저 채널에 가입해 주세요",
-    hello: "환영해요! 🎉 메뉴를 골라 주세요 👇\n\n📚 자료실 — TOPIK 기출·쓰기·단어 자료\n📝 접수 도우미 — TOPIK 접수 방법 4단계\n📅 시험 일정 — 우즈벡 시험 날짜\n🎓 온라인 수업 — STORY Korean 반\n💬 유학 상담 — STORY CONSULTING 연결",
+    hello: "환영해요! 🎉 메뉴를 골라 주세요 👇\n\n📘 강의실 — 매일 수업 · 내 학습 화면\n❓ 질문하기 — 반 그룹방 · 원장 1:1\n📚 자료실 — TOPIK 기출·쓰기·단어 자료\n📝 접수 도우미 — TOPIK 접수 방법\n📅 시험 일정 — 시험 날짜\n🎓 온라인 수업 — Story TOPIK 과정\n💬 유학 상담 — STORY CONSULTING 연결",
     pick: "메뉴를 골라 주세요 👇",
     catsTitle: "📚 자료실 — 분류를 골라 주세요 👇", catsEmpty: "📚 아직 자료가 없어요. 봇에게 파일을 보내면서 캡션에 #tests 같은 분류를 쓰면 저장돼요.",
     back: "⬅️ 뒤로", notFound: "자료를 찾지 못했어요 🙁", open: "🔗 열기",
@@ -76,7 +76,7 @@ const T = {
     regSoon: "🗓 접수 날짜는 공지가 나오면 채널에 알려요.",
     schTitle: "📅 우즈베키스탄 TOPIK 시험 일정", result: "성적 발표", schGuess: "⏳ — 예상 날짜예요. 공식 공지가 나오면 바뀌어요.",
     schEmpty: "📅 가까운 시험 날짜가 아직 없어요. 관리 화면 [📅 시험]에서 넣어 주세요.",
-    classesText: "🎓 STORY Korean 온라인 수업 — 반·시간표·신청 👇", classesBtn: "📚 수업 보기",
+    classesText: "🎓 Story TOPIK — 어학당 2급 → TOPIK II 3급 과정\n\n🕖 매일 저녁 7시(한국 시간): 강의 15분 + 문제 10개 + 단어 5개\n💳 Standard ₩99,000 · Premium ₩180,000 (월)\n\n자세히 보고 신청하기 👇", classesBtn: "📘 자세히 보기", levelBtn: "🧪 내 수준 테스트 (무료)", applyBtn: "📝 수강 신청",
     closedText: "🎓 지금은 신청 받는 반이 없어요. (학생에게는 대기 명단 안내 + 질문 2개가 나가요)\n\n첫 무료반 — 한국 생활·문화·실전 한국어 (TOPIK 2급 이상). 대기 명단에 올리면 신청이 열릴 때 먼저 알려요 👇",
     qLevel: "1/2 · TOPIK 급수는?", lvNone: "없음", lv4: "4급+",
     qWant: "2/2 · 어떤 수업을 원해요?", wCulture: "🇰🇷 한국 생활·문화·실전 한국어", wTopik: "📝 TOPIK 준비", wBoth: "둘 다",
@@ -89,8 +89,9 @@ const T = {
 type Tx = typeof T.uz;
 
 const channelUrl = () => `https://t.me/${CHANNEL.replace(/^@/, "")}`;
-const menuKeyboard = (t: Tx) => ({
-  keyboard: [[{ text: t.askQ }, { text: t.materials }], [{ text: t.reg }, { text: t.schedule }], [{ text: t.classes }, { text: t.consult }]],
+const SITE_URL = "https://class.storydesk.co.kr";
+const menuKeyboard = (t: Tx, origin = "") => ({
+  keyboard: [[{ text: t.room, web_app: { url: `${origin || SITE_URL}/app?to=/class` } }], [{ text: t.askQ }, { text: t.materials }], [{ text: t.reg }, { text: t.schedule }], [{ text: t.classes }, { text: t.consult }]],
   resize_keyboard: true, is_persistent: true,
 });
 // 메뉴 버튼은 어느 말로 눌러도 알아듣게
@@ -138,8 +139,8 @@ async function askToSubscribe(chatId: number, t: Tx) {
   });
 }
 
-async function sendMenu(chatId: number, t: Tx, hello = true, ownerTip = "") {
-  await tgCall("sendMessage", { chat_id: chatId, text: (hello ? t.hello : t.pick) + ownerTip, reply_markup: menuKeyboard(t) });
+async function sendMenu(chatId: number, t: Tx, hello = true, ownerTip = "", origin = "") {
+  await tgCall("sendMessage", { chat_id: chatId, text: (hello ? t.hello : t.pick) + ownerTip, reply_markup: menuKeyboard(t, origin) });
 }
 
 // ───────── 각 메뉴 ─────────
@@ -225,11 +226,42 @@ async function handleSource(chatId: number, from: From, source: string | null, l
   if (source.startsWith("lib_")) return sendItem(chatId, Number(source.slice(4)), l);
   if (source === "classes") return sendClasses(chatId, from, l, origin);
   if (source === "wait") return startWait(chatId, from, l);
+  if (source === "schedule") return sendSchedule(chatId, l);
+  // 채널 메뉴 → 수준 테스트 결과 (lv_0 ~ lv_4) — 관심 학생으로 기록 + 원장 알림 (2026-12-11)
+  const lv = source.match(/^lv_([0-4])$/);
+  if (lv) return levelResult(chatId, from, Number(lv[1]), l, origin);
   // 반 그룹의 [▶️ Darsni boshlash] → 1:1방에서 미니앱 버튼 (그룹엔 미니앱 버튼을 못 닮)
   if (source.startsWith("lesson_")) {
     const id = Number(source.slice(7));
     if (id) await tgCall("sendMessage", { chat_id: chatId, text: l === "ko" ? "📘 오늘 수업 👇" : "📘 Bugungi dars 👇", reply_markup: { inline_keyboard: [[{ text: "▶️ Darsni boshlash", web_app: { url: `${origin}/app?to=/lesson/${id}` } }]] } });
   }
+}
+
+// ───────── 🧪 수준 테스트 결과 ─────────
+const LV_UZ = ["1-darajaga tayyorgarlik", "TOPIK 1-daraja", "TOPIK 2-daraja", "TOPIK 3-daraja", "TOPIK 4-daraja va undan yuqori"];
+const LV_KO = ["1급 준비 단계", "TOPIK 1급", "TOPIK 2급", "TOPIK 3급", "TOPIK 4급 이상"];
+async function levelResult(chatId: number, from: From, n: number, l: L, origin: string) {
+  const { data } = await db().from("bot_users").select("waitlist_at").eq("tg_id", from.id).maybeSingle();
+  await db().from("bot_users").update({ topik_level: String(n), ...(data?.waitlist_at ? {} : { waitlist_at: new Date().toISOString(), lead_stage: "new" }) }).eq("tg_id", from.id);
+  await logEvent(from.id, "bot", "level", LV_KO[n]);
+  await notifyOwners(`🧪 수준 테스트 결과: ${from.first_name ?? ""}${from.username ? ` @${from.username}` : ""} → ${LV_KO[n]}
+관심 학생 목록에 올렸어요.`);
+  const fit = n === 2 || n === 3;
+  const text = l === "ko"
+    ? `🧪 테스트 결과: ${LV_KO[n]}
+
+${fit ? "Story TOPIK 과정(2급 → 3급)에 잘 맞는 수준이에요." : n < 2 ? "기초를 다진 뒤 Story TOPIK 과정으로 이어 가면 좋아요." : "쓰기·고급 읽기 위주로 준비하면 좋아요."}
+원장님이 곧 연락드려요. 궁금한 건 바로 물어보세요 👇`
+    : `🧪 Natijangiz: ${LV_UZ[n]}
+
+${fit ? "Story TOPIK dasturi (2-darajadan 3-darajagacha) aynan siz uchun." : n < 2 ? "Avval asoslarni mustahkamlab, keyin Story TOPIK dasturiga o‘tsangiz bo‘ladi." : "Yozish va murakkab o‘qishga e’tibor bering."}
+Direktor tez orada siz bilan bog‘lanadi. Savolingiz bo‘lsa, hoziroq yozing 👇`;
+  const dm = await directContact();
+  const base = origin || SITE_URL;
+  await tgCall("sendMessage", { chat_id: chatId, text, reply_markup: { inline_keyboard: [
+    [{ text: l === "ko" ? "📘 Story TOPIK 과정 보기" : "📘 Story TOPIK dasturi", web_app: { url: l === "ko" ? `${base}/?home=1` : `${base}/uz?home=1` } }],
+    ...(dm ? [[{ text: l === "ko" ? "👤 원장님께 바로 묻기" : "👤 Direktorga yozish", url: `https://t.me/${dm}` }]] : []),
+  ] } });
 }
 
 // ───────── 🎓 수업: 신청 받는 반이 있으면 미니앱, 없으면 대기 명단 (2026-12-03) ─────────
@@ -245,11 +277,15 @@ async function sendClasses(chatId: number, from: From, l: L, origin: string) {
     await tgCall("sendMessage", { chat_id: chatId, text: l === "ko" ? "📘 강의실 — 오늘 수업 · 오답노트 · 내 정보 👇" : "📘 Dars xonasi — bugungi dars, xatolar va mening sahifam 👇", reply_markup: { inline_keyboard: [[{ text: l === "ko" ? "📘 강의실 열기" : "📘 Dars xonasini ochish", web_app: { url: `${origin}/app?to=/class` } }]] } });
     return;
   }
-  if (await hasOpenClass()) {
-    await tgCall("sendMessage", { chat_id: chatId, text: t.classesText, reply_markup: { inline_keyboard: [[{ text: t.classesBtn, web_app: { url: `${origin}/app` } }]] } });
-    return;
-  }
-  await tgCall("sendMessage", { chat_id: chatId, text: t.closedText, reply_markup: { inline_keyboard: [[{ text: "🔔 Navbatga yozilish (bepul)", callback_data: "wait" }]] } });
+  const base = origin || SITE_URL;
+  const site = l === "ko" ? `${base}/?home=1` : `${base}/uz?home=1`;
+  const level = l === "ko" ? `${base}/level` : `${base}/uz/level`;
+  const open = await hasOpenClass();
+  await tgCall("sendMessage", { chat_id: chatId, text: t.classesText, link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: [
+    [{ text: t.classesBtn, web_app: { url: site } }],
+    [{ text: t.levelBtn, web_app: { url: level } }],
+    open ? [{ text: t.applyBtn, web_app: { url: `${base}/app?to=/home` } }] : [{ text: "🔔 Navbatga yozilish (bepul)", callback_data: "wait" }],
+  ] } });
 }
 
 // ───────── 대기 명단: 등록 → 급수 → 원하는 수업 (버튼 두 번) → 대표 알림 ─────────
@@ -341,7 +377,7 @@ export async function onMessage(m: Msg, origin: string) {
     await remember(from, { lang: text === "/uz" ? "view:uz" : "view:ko" });
     const l: L = text === "/uz" ? "uz" : "ko";
     await tgCall("sendMessage", { chat_id: m.chat.id, text: l === "uz" ? "👀 학생 화면(우즈벡어)으로 바꿨어요. 한국어로 돌아가려면 /ko" : "🇰🇷 한국어로 바꿨어요. 학생 화면을 보려면 /uz" });
-    await sendMenu(m.chat.id, T[l]);
+    await sendMenu(m.chat.id, T[l], true, "", origin);
     return;
   }
 
@@ -354,7 +390,7 @@ export async function onMessage(m: Msg, origin: string) {
     const sub = await isSubscribed(from.id);
     await remember(from, { source, subscribed: sub });
     if (!sub) { await askToSubscribe(m.chat.id, t); return; }
-    await sendMenu(m.chat.id, t, true, ownerTip);
+    await sendMenu(m.chat.id, t, true, ownerTip, origin);
     await handleSource(m.chat.id, from, source, l, origin);
     return;
   }
@@ -378,7 +414,7 @@ export async function onMessage(m: Msg, origin: string) {
     await tgCall("sendMessage", { chat_id: m.chat.id, ...r });
     return;
   }
-  await sendMenu(m.chat.id, t, false, ownerTip);
+  await sendMenu(m.chat.id, t, false, ownerTip, origin);
 }
 
 export async function onCallback(c: Cb, origin = "") {
@@ -391,7 +427,7 @@ export async function onCallback(c: Cb, origin = "") {
     await remember(c.from, { subscribed: sub });
     await tgCall("answerCallbackQuery", { callback_query_id: c.id, text: sub ? t.subOk : t.subNo, show_alert: !sub });
     if (sub) {
-      await sendMenu(chatId, t);
+      await sendMenu(chatId, t, true, "", origin);
       await logEvent(c.from.id, "bot", "subscribe", "구독 확인");
       // 채널 버튼(자료 받기·대기 명단)으로 왔다가 구독부터 한 경우 → 원래 하려던 것 이어서
       const { data } = await db().from("bot_users").select("source").eq("tg_id", c.from.id).maybeSingle();

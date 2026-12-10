@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { requireMe } from "@/lib/session";
 import { isActiveStudent, kstToday, KIND_KO, KIND_UZ } from "@/lib/daily";
@@ -47,6 +48,8 @@ export default async function ClassRoom({ searchParams }: { searchParams: Promis
     <div className="pg-h"><h1>{t.h}</h1><p>{t.sub}</p></div>
   );
 
+  // 수강 전 학생은 강의실 대신 홈(과정 소개 → 수강 신청)으로 (2026-12-11 대표)
+  if (!active) redirect(L === "uz" ? "/uz?home=1" : "/?home=1");
   if (!active) {
     return (
       <>

@@ -6,6 +6,7 @@ import { hhmm, zoned } from "@/lib/time";
 import { warnings, classCounts, STATUS_KO } from "@/lib/classes";
 import AdminTop from "./AdminTop";
 import { confirmPayment, approveFree } from "./actions";
+import { kstToday } from "@/lib/daily";
 
 // 관리 홈 = 오늘 할 일만 (반 표·반 만들기는 '📚 반' 탭으로 옮김, 2026-12-03)
 const MSG: Record<string, string> = { confirmed: "입금 확인 — 학생에게 봇으로 알렸어요.", approved: "승인 — 학생에게 봇으로 알렸어요." };
@@ -22,6 +23,14 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
     classCounts(),
     sb.from("bot_users").select("tg_id", { count: "exact", head: true }).not("waitlist_at", "is", null).eq("lead_stage", "new"),
   ]);
+  // 매일 수업: 오늘~7일 뒤 중 아직 승인 안 된 것 · 오늘 것 상태 (19:00 KST 자동 업로드)
+  const today = kstToday();
+  const week = new Date(Date.parse(today + "T00:00:00Z") + 7 * 86400_000).toISOString().slice(0, 10);
+  const { data: dl } = await sb.from("daily_lessons").select("publish_date,status,title_ko").gte("publish_date", today).lte("publish_date", week).order("publish_date");
+  const days = (dl ?? []) as { publish_date: string; status: string; title_ko: string }[];
+  const drafts = days.filter((d) => d.status === "draft");
+  const todayD = days.find((d) => d.publish_date === today);
+  const TODAY_ST: Record<string, string> = { draft: "승인 전 ⚠", approved: "승인됨 · 19시 올라감", posted: "올림 ✅", skipped: "건너뜀" };
   const cls = (classes ?? []) as ClassRow[];
   const cmap = new Map(cls.map((c) => [c.id, c]));
   const pending = ((pend ?? []) as Pending[]).filter((p) => cmap.has(p.class_id));
@@ -45,7 +54,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         <h1>오늘 할 일</h1>
         <div className="row" style={{ alignItems: "stretch" }}>
           <div className="card grow"><div className="muted">승인·입금 확인 대기</div><b style={{ fontSize: 24 }}>{pending.length}명</b></div>
-          <div className="card grow"><div className="muted">오늘 수업</div><b style={{ fontSize: 24 }}>{todayLessons.length}개</b><div className="muted">{todayLessons.map((c) => `${c.name} ${hhmm(c.start_time)}`).join(" · ") || "없음"}</div></div>
+          <Link href="/admin/lessons" className="card grow ccard"><div className="muted">승인할 매일 수업 (7일 안)</div><b style={{ fontSize: 24 }}>{drafts.length}개</b><div className="muted">오늘: {todayD ? TODAY_ST[todayD.status] : "수업 없음 ⚠"}</div></Link>
           <div className="card grow"><div className="muted">손볼 반</div><b style={{ fontSize: 24 }}>{fix.length}개</b></div>
           <Link href="/admin/leads" className="card grow ccard"><div className="muted">새 관심 학생</div><b style={{ fontSize: 24 }}>{newLeads ?? 0}명</b></Link>
         </div>

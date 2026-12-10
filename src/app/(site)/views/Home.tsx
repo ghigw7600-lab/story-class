@@ -173,13 +173,13 @@ export default async function Home({ lang }: { lang: Lang }) {
               <h3>Standard</h3>
               <p className="s-price"><b><V v={fee(std.fee)} need="교습비" /></b><span>{t.perMonth}</span></p>
               <ul>{t.stdList.map((x) => <li key={x}><Check /><span>{x}</span></li>)}</ul>
-              <a className="s-btn primary" href={botLink("plan_std")}>{t.pickStd}</a>
+              <a className="s-btn primary" href="/home?plan=std">{t.pickStd}</a>
             </article>
             <article className="s-plan">
               <h3>Premium</h3>
               <p className="s-price"><b><V v={fee(pre.fee)} need="교습비" /></b><span>{t.perMonth}</span></p>
               <ul>{t.preList.map((x) => <li key={x}><Check /><span>{x}</span></li>)}</ul>
-              <a className="s-btn" href={botLink("plan_pre")}>{t.pickPre}</a>
+              <a className="s-btn" href="/home?plan=pre">{t.pickPre}</a>
             </article>
           </div>
           <h3 className="s-h3">{t.howH}</h3>

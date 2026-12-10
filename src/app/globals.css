@@ -63,6 +63,17 @@ table.grid th { background: #eef0f3; font-weight: 600; }
   .atop-tab .i { font-size: 16px; }
 }
 
+/* 2026-12-11: 관리 · 학생 화면 · 홈페이지 전환 + 묶음 안 화면 */
+.atop-row { gap: 12px; }
+.atop-sw { display: flex; gap: 2px; margin-left: auto; background: #ffffff1a; border-radius: 999px; padding: 2px; }
+.atop-sw a { color: #ffffffd0 !important; text-decoration: none; font-size: 13px; font-weight: 600; padding: 0 12px; min-height: 36px; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
+.atop-sw a[aria-current="page"] { background: #fff; color: var(--navy) !important; }
+.atop-sub { display: flex; gap: 6px; overflow-x: auto; padding: 0 12px 10px; scrollbar-width: none; }
+.atop-sub::-webkit-scrollbar { display: none; }
+.atop-sub a { flex: none; color: #ffffffd0 !important; text-decoration: none; font-size: 14px; font-weight: 600; padding: 0 14px; min-height: 40px; display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid #ffffff40; white-space: nowrap; }
+.atop-sub a.on { background: #fff; color: var(--navy) !important; border-color: #fff; }
+@media (max-width: 520px) { .atop-brand span { display: none; } .atop-sw a { padding: 0 10px; } }
+
 /* 반 관리 (2026-12-03) */
 h3.step { font-size: 15px; margin: 18px 0 8px; color: var(--navy); }
 h3.step:first-of-type { margin-top: 0; }

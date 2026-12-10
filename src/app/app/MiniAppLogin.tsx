@@ -8,12 +8,12 @@ export default function MiniAppLogin({ to }: { to: string }) {
   const [err, setErr] = useState("");
   async function go() {
     const wa = (window as unknown as { Telegram?: { WebApp?: TgWebApp } }).Telegram?.WebApp;
-    if (!wa?.initData) { setErr("Telegram ichida oching · Откройте в Telegram (텔레그램 봇에서 열어 주세요)"); return; }
+    if (!wa?.initData) { location.replace(to || "/class"); return; } // 키보드 버튼 등 initData가 없으면 기존 로그인(쿠키)으로
     wa.ready(); wa.expand();
     const r = await fetch("/api/auth/tg", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ initData: wa.initData }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) { setErr(j.error ?? "Xatolik · Ошибка"); return; }
-    location.replace(to || "/class"); // 원장도 강의실로 (머리의 [관리]로 관리 화면)
+    location.replace(to || (j.role === "owner" ? "/admin" : "/class"));
   }
   return (
     <div className="wrap" style={{ textAlign: "center", paddingTop: 64 }}>
