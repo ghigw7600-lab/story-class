@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireOwner } from "@/lib/session";
 import { db } from "@/lib/db";
 import { CLASS_COLS, type ClassRow } from "@/lib/types";
-import { hhmm, zoned } from "@/lib/time";
+import { zoned } from "@/lib/time";
 import { warnings, classCounts, STATUS_KO } from "@/lib/classes";
 import AdminTop from "./AdminTop";
 import { confirmPayment, approveFree } from "./actions";
@@ -30,7 +30,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   const days = (dl ?? []) as { publish_date: string; status: string; title_ko: string }[];
   const drafts = days.filter((d) => d.status === "draft");
   const todayD = days.find((d) => d.publish_date === today);
-  const TODAY_ST: Record<string, string> = { draft: "승인 전 ⚠", approved: "승인됨 · 19시 올라감", posted: "올림 ✅", skipped: "건너뜀" };
+  const TODAY_ST: Record<string, string> = { draft: "승인 전", approved: "승인됨 · 19시에 올라가요", posted: "올렸어요", skipped: "건너뜀" };
   const cls = (classes ?? []) as ClassRow[];
   const cmap = new Map(cls.map((c) => [c.id, c]));
   const pending = ((pend ?? []) as Pending[]).filter((p) => cmap.has(p.class_id));
@@ -43,7 +43,6 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
     if (data?.signedUrl) links.set(p.id, data.signedUrl);
   }));
   const todayTk = zoned("Asia/Tashkent").date;
-  const todayLessons = cls.filter((c) => c.status === "running" && c.days.includes(zoned(c.tz).weekday));
   const fix = cls.map((c) => { const n = count(c.id); return { c, w: warnings(c, n.active + n.pending, todayTk) }; }).filter((x) => x.w.length && x.c.status !== "draft");
 
   return (
@@ -51,15 +50,18 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       <AdminTop />
       <div className="wrap wide">
         {m && MSG[m] && <div className="notice ok">{MSG[m]}</div>}
-        <h1>오늘 할 일</h1>
-        <div className="row" style={{ alignItems: "stretch" }}>
-          <div className="card grow"><div className="muted">승인·입금 확인 대기</div><b style={{ fontSize: 24 }}>{pending.length}명</b></div>
-          <Link href="/admin/lessons" className="card grow ccard"><div className="muted">승인할 매일 수업 (7일 안)</div><b style={{ fontSize: 24 }}>{drafts.length}개</b><div className="muted">오늘: {todayD ? TODAY_ST[todayD.status] : "수업 없음 ⚠"}</div></Link>
-          <div className="card grow"><div className="muted">손볼 반</div><b style={{ fontSize: 24 }}>{fix.length}개</b></div>
-          <Link href="/admin/leads" className="card grow ccard"><div className="muted">새 관심 학생</div><b style={{ fontSize: 24 }}>{newLeads ?? 0}명</b></Link>
+        <div className="adm-hello">
+          <h1>오늘 할 일</h1>
+          <p>{today} · 처리할 것만 모았어요. 칸을 누르면 그 화면으로 가요.</p>
+        </div>
+        <div className="kpis">
+          <a href="#pay" className={`kpi${pending.length ? " warn" : ""}`}><span className="k">입금·승인 확인 대기</span><span className="v">{pending.length}<small>명</small></span><span className="s">{pending.length ? "아래에서 바로 확인" : "없어요"}</span></a>
+          <Link href="/admin/lessons" className={`kpi${drafts.length || !todayD || todayD.status === "draft" ? " warn" : ""}`}><span className="k">승인할 매일 수업 (7일 안)</span><span className="v">{drafts.length}<small>개</small></span><span className="s">오늘: {todayD ? TODAY_ST[todayD.status] : "수업 없음"}</span></Link>
+          <Link href="/admin/leads" className="kpi"><span className="k">새 관심 학생</span><span className="v">{newLeads ?? 0}<small>명</small></span><span className="s">수준 테스트 · 대기 명단</span></Link>
+          <Link href="/admin/classes" className={`kpi${fix.length ? " warn" : ""}`}><span className="k">손볼 반</span><span className="v">{fix.length}<small>개</small></span><span className="s">{cls.filter((c) => c.status === "open").length}개 반 신청 받는 중</span></Link>
         </div>
 
-        <h2>승인·입금 확인 대기</h2>
+        <h2 id="pay">입금·승인 확인 대기</h2>
         {!pending.length && <p className="muted">없어요.</p>}
         {pending.map((p) => {
           const who = pmap.get(p.tg_id);

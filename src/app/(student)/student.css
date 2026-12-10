@@ -189,3 +189,29 @@ a.it:hover { border-color: var(--primary-normal); }
 .st [id] { scroll-margin-top: 88px; }
 .dl-admin { margin-bottom: var(--sp-16); font-size: var(--t-14); }
 .st .lock-cta { margin-top: var(--sp-16); }
+
+/* 예전 부품(.card .btn .input .notice .badge)을 쓰는 화면(수강신청 /home · 수업 /lesson)도 새 디자인으로 (2026-12-11) */
+.st .card { background: var(--bg-normal); border: 1px solid var(--line-normal); border-radius: var(--r-card); padding: var(--sp-24); margin-bottom: var(--sp-12); }
+@media (max-width: 640px) { .st .card { padding: var(--sp-16); } }
+.st .wrap > h1 { font-size: var(--t-32); font-weight: 700; margin: 0 0 var(--sp-24); }
+.st .wrap > h2 { font-size: var(--t-20); font-weight: 700; margin: var(--sp-48) 0 var(--sp-16); }
+@media (max-width: 640px) { .st .wrap > h1 { font-size: var(--t-24); } }
+.st .muted { color: var(--label-assist); font-size: var(--t-14); }
+.st .btn { height: auto; min-height: 48px; padding: 0 var(--sp-24); border-radius: var(--r-control); border: 1px solid var(--line-normal); background: var(--bg-normal); color: var(--label-normal);
+  font: inherit; font-size: var(--t-16); font-weight: 700; transition: background-color .15s ease, border-color .15s ease; }
+.st .btn:hover { border-color: var(--label-assist); }
+.st .btn.primary { background: var(--primary-normal); border-color: var(--primary-normal); color: #fff; }
+.st .btn.primary:hover { background: var(--primary-strong); }
+.st .btn.big { min-height: 52px; width: 100%; margin-top: var(--sp-8); }
+.st .btn.small { min-height: 40px; font-size: var(--t-14); padding: 0 var(--sp-16); }
+.st .input { height: 48px; padding: 0 var(--sp-16); border: 1px solid var(--line-normal); border-radius: var(--r-control); font: inherit; font-size: var(--t-16); background: var(--bg-normal); }
+.st .input:focus { border-color: var(--primary-normal); outline: none; box-shadow: 0 0 0 3px var(--primary-weak); }
+.st label { font-size: var(--t-14); color: var(--label-alt); margin-bottom: var(--sp-16); }
+.st .notice { border-radius: var(--r-control); padding: var(--sp-12) var(--sp-16); font-size: var(--t-16); margin: 0 0 var(--sp-16); background: var(--amber-95); color: var(--amber-30); }
+.st .notice.ok { background: var(--green-95); color: var(--green-30); }
+.st .notice.err { background: var(--red-95); color: var(--red-30); }
+.st .badge { padding: 2px var(--sp-8); border-radius: 6px; font-size: var(--t-13); font-weight: 700; background: var(--bg-alt); color: var(--label-alt); }
+.st .badge.ok { background: var(--green-95); color: var(--green-30); }
+.st .badge.check { background: var(--amber-95); color: var(--amber-30); }
+.st .badge.bad { background: var(--red-95); color: var(--red-30); }
+.st .row { gap: var(--sp-8); }
