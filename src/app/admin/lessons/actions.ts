@@ -29,6 +29,7 @@ export async function importLesson(f: FormData) {
   // 음성 올리기 → 강의 챕터 audio 를 저장소 주소로
   const lesson = pack.lesson ?? null;
   const audios = f.getAll("audio").filter((x): x is File => x instanceof File && x.size > 0).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
+  if (lesson && !audios.length) back("e=" + encodeURIComponent(`강의 음성 mp3 ${lesson.chapters.length}개를 함께 골라 주세요`));
   if (lesson && audios.length) {
     if (audios.length !== lesson.chapters.length) back("e=" + encodeURIComponent(`음성 ${audios.length}개 · 챕터 ${lesson.chapters.length}개 — 개수가 달라요`));
     const sb = db().storage.from("lessons");
