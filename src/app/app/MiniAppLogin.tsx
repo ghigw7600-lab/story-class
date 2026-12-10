@@ -13,7 +13,7 @@ export default function MiniAppLogin({ to }: { to: string }) {
     const r = await fetch("/api/auth/tg", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ initData: wa.initData }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) { setErr(j.error ?? "Xatolik · Ошибка"); return; }
-    location.replace(to || (j.role === "owner" ? "/admin" : "/class"));
+    location.replace(to || "/class"); // 원장도 강의실로 (머리의 [관리]로 관리 화면)
   }
   return (
     <div className="wrap" style={{ textAlign: "center", paddingTop: 64 }}>

@@ -9,6 +9,7 @@ import { CHANNEL } from "./channel";
 import { CONSULT_BOT } from "./news";
 import { EXAM_COLS, uzDate, tashkentToday, type ExamEvent } from "./exams";
 import { askReply } from "./questions";
+import { isActiveStudent } from "./daily";
 
 // @storykorean_bot 대화 흐름 (2026-11-23) — 경쟁 채널(@KOREAN_TOPIK_CHANNEL 도서관 봇) 방식:
 //  /start → 채널 구독 확인(안 했으면 [가입]·[확인] 버튼) → 아래 메뉴
@@ -239,6 +240,11 @@ async function hasOpenClass(): Promise<boolean> {
 }
 async function sendClasses(chatId: number, from: From, l: L, origin: string) {
   const t = T[l];
+  // 수강 중인 학생(과 원장 미리보기)은 바로 강의실 (2026-12-10)
+  if (isOwnerId(from.id) || (await isActiveStudent(from.id))) {
+    await tgCall("sendMessage", { chat_id: chatId, text: l === "ko" ? "📘 강의실 — 오늘 수업 · 오답노트 · 내 정보 👇" : "📘 Dars xonasi — bugungi dars, xatolar va mening sahifam 👇", reply_markup: { inline_keyboard: [[{ text: l === "ko" ? "📘 강의실 열기" : "📘 Dars xonasini ochish", web_app: { url: `${origin}/app?to=/class` } }]] } });
+    return;
+  }
   if (await hasOpenClass()) {
     await tgCall("sendMessage", { chat_id: chatId, text: t.classesText, reply_markup: { inline_keyboard: [[{ text: t.classesBtn, web_app: { url: `${origin}/app` } }]] } });
     return;
