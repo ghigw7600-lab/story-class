@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireMe } from "@/lib/session";
+import { sLang } from "@/lib/student";
 import { getDaily, isActiveStudent, KIND_KO, KIND_UZ } from "@/lib/daily";
-import LessonPlayer from "@/components/LessonPlayer";
+import Watch from "./Watch";
 import Quiz from "./Quiz";
 import { classGroupLinks, directContact } from "@/lib/questions";
 import "./lesson.css";
@@ -17,17 +18,15 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
   const d = await getDaily(Number(id));
   if (!d) notFound();
   const owner = me.role === "owner";
-  const lang = owner ? "ko" : "uz";
+  const lang = sLang(me);
   const T = lang === "ko"
-    ? { locked: "수강 중인 학생만 볼 수 있어요.", lockedP: "입금이 확인되면 열려요.", home: "내 화면으로", draft: "검수 전 미리보기 (학생에게는 아직 안 보여요)", words: "오늘의 단어 5개", quiz: "문제", ask: "모르는 게 있으면 반 그룹방에 물어보세요. 그룹에서 묻기 어려우면 원장님께 1:1로.", dm: "원장님께 1:1로", noLesson: "이 날은 강의 없이 문제만 있어요." }
-    : { locked: "Bu dars faqat o‘quvchilar uchun.", lockedP: "To‘lov tasdiqlangandan keyin ochiladi.", home: "Mening sahifam", draft: "", words: "Bugungi 5 ta so‘z", quiz: "Savollar", ask: "Tushunmagan joyingiz bo‘lsa — guruhingizda so‘rang. Guruhda noqulay bo‘lsa, direktorga shaxsan yozing.", dm: "Direktorga shaxsan yozish", noLesson: "Bu kunda faqat savollar bor." };
+    ? { locked: "수강 중인 학생만 볼 수 있어요.", lockedP: "입금이 확인되면 열려요.", home: "강의실로", draft: "검수 전 미리보기 (학생에게는 아직 안 보여요)", words: "오늘의 단어 5개", quiz: "문제", ask: "모르는 게 있으면 반 그룹방에 물어보세요. 그룹에서 묻기 어려우면 원장님께 1:1로.", dm: "원장님께 1:1로", noLesson: "이 날은 강의 없이 문제만 있어요." }
+    : { locked: "Bu dars faqat o‘quvchilar uchun.", lockedP: "To‘lov tasdiqlangandan keyin ochiladi.", home: "Dars xonasiga", draft: "", words: "Bugungi 5 ta so‘z", quiz: "Savollar", ask: "Tushunmagan joyingiz bo‘lsa — guruhingizda so‘rang. Guruhda noqulay bo‘lsa, direktorga shaxsan yozing.", dm: "Direktorga shaxsan yozish", noLesson: "Bu kunda faqat savollar bor." };
 
   const open = owner || (d.status === "posted" && (await isActiveStudent(me.tg_id)));
-  const head = (
-    <div className="top"><b>Story TOPIK</b><span className="grow" />{owner ? <Link href="/admin/lessons">관리</Link> : <Link href="/home">{T.home}</Link>}</div>
-  );
+  const head = owner ? <p className="dl-admin"><Link href="/admin/lessons">← 수업 관리</Link></p> : null;
   if (!open) {
-    return (<>{head}<div className="wrap"><div className="card"><p><b>{T.locked}</b></p><p className="muted">{T.lockedP}</p></div></div></>);
+    return (<div className="panel empty"><h3>{T.locked}</h3><p>{T.lockedP}</p><Link className="st-btn" href="/class">{T.home}</Link></div>);
   }
 
   const [groups, dm] = await Promise.all([classGroupLinks(me.tg_id), directContact()]);
@@ -39,7 +38,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
         <h1 lang="ko">{d.title_ko}</h1>
         {d.title_uz && lang === "uz" ? <p className="dl-sub">{d.title_uz}</p> : null}
 
-        {d.lesson ? <LessonPlayer lesson={d.lesson} lang={lang} /> : <p className="muted">{T.noLesson}</p>}
+        {d.lesson ? <Watch id={d.id} lesson={d.lesson} lang={lang} /> : <p className="muted">{T.noLesson}</p>}
 
         {d.words.length ? (
           <section aria-labelledby="w">

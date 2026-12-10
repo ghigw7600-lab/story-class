@@ -1,11 +1,10 @@
-import Link from "next/link";
 import { requireMe } from "@/lib/session";
 import { db } from "@/lib/db";
 import { t } from "@/lib/i18n";
 import { CLASS_COLS, type ClassRow, type Enrollment } from "@/lib/types";
 import { DAY_UZ, hhmm } from "@/lib/time";
 import JoinButton from "@/components/JoinButton";
-import { saveProfile, setLang, applyClass, uploadProof } from "./actions";
+import { saveProfile, applyClass, uploadProof } from "./actions";
 
 const MSG: Record<string, { uz: string; ru: string; kind?: "ok" | "err" }> = {
   applied: { uz: "Ariza qabul qilindi. Endi to'lov chekini yuboring.", ru: "Заявка принята. Теперь отправьте чек.", kind: "ok" },
@@ -31,13 +30,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ m
   const { m } = await searchParams;
   const msg = m ? MSG[m] : null;
 
-  const head = (
-    <div className="top">
-      <b>STORY Korean</b><span className="grow" />
-      {me.role === "owner" && <Link href="/admin">관리</Link>}
-      <form action={setLang}><input type="hidden" name="lang" value={L === "uz" ? "ru" : "uz"} /><button className="btn small" style={{ background: "transparent", borderColor: "#fff6" }}>{L === "uz" ? "RU" : "UZ"}</button></form>
-    </div>
-  );
+  const head = null; // 머리·탭은 (student)/layout
 
   // 처음 들어온 학생: 여권 이름부터
   if (!me.passport_name) {

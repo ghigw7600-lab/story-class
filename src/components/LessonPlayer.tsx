@@ -30,14 +30,17 @@ const T = {
 const fmt = (s: number) => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export default function LessonPlayer({ lesson: L, lang, endTitle, endSub, endCta, note, onEnd }: {
+export default function LessonPlayer({ lesson: L, lang, endTitle, endSub, endCta, note, onEnd, onProgress }: {
   lesson: Lesson; lang: Lang;
   endTitle?: string; endSub?: string; endCta?: { href: string; label: string };
   note?: string; // 플레이어 아래 한 줄 (음성 안내 등)
   onEnd?: () => void;
+  onProgress?: (sec: number) => void; // 들은 위치(초)를 가끔 알려 줌 — 서버 진도 저장용
 }) {
   const t = T[lang];
   const root = useRef<HTMLDivElement>(null);
+  const cb = useRef({ onEnd, onProgress });
+  cb.current = { onEnd, onProgress };
 
   useEffect(() => {
     const box = root.current!;
@@ -45,7 +48,7 @@ export default function LessonPlayer({ lesson: L, lang, endTitle, endSub, endCta
     const lines = q("lines"), laser = q("laser"), board = q("board");
     const audio = new Audio(); audio.preload = "auto"; audio.preservesPitch = true;
     const speeds = [1, 1.25, 0.75];
-    let ch = 0, idx = 0, sp = 0, raf = 0, lastSave = 0, laserT = 0;
+    let ch = 0, idx = 0, sp = 0, raf = 0, lastSave = 0, laserT = 0, lastSend = 0, maxG = 0;
     let curSub: Extract<LessonEvent, { type: "subtitle" }> | null = null;
     const quizDone = new Set<string>();
     const starts: number[] = []; let total = 0;
@@ -127,6 +130,8 @@ export default function LessonPlayer({ lesson: L, lang, endTitle, endSub, endCta
       while (idx < ev.length && ev[idx].t <= now) { const e = ev[idx++]; apply(e, true); if (e.type === "quiz" && box.dataset.state === "quiz") break; }
       karaoke(now); paintBar(starts[ch] + now);
       if (Date.now() - lastSave > 2000) { lastSave = Date.now(); try { localStorage.setItem(key, JSON.stringify({ g: starts[ch] + now })); } catch {} }
+      maxG = Math.max(maxG, starts[ch] + now);
+      if (Date.now() - lastSend > 15000) { lastSend = Date.now(); cb.current.onProgress?.(Math.round(maxG)); }
       if (!audio.paused) raf = requestAnimationFrame(tick);
     }
     function paintBar(g: number) {
@@ -156,13 +161,13 @@ export default function LessonPlayer({ lesson: L, lang, endTitle, endSub, endCta
       try { audio.playbackRate = speeds[sp]; await audio.play(); state("playing"); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
       catch (err) { if ((err as Error).name !== "AbortError") state("error"); }
     }
-    function pause() { audio.pause(); if (box.dataset.state === "playing") state("paused"); }
+    function pause() { audio.pause(); if (box.dataset.state === "playing") state("paused"); if (maxG > 0) cb.current.onProgress?.(Math.round(maxG)); }
     audio.addEventListener("waiting", () => { if (!audio.paused) state("loading"); });
     audio.addEventListener("playing", () => state("playing"));
     audio.addEventListener("error", () => { if (audio.getAttribute("src")) state("error"); });
     audio.addEventListener("ended", () => {
       if (ch < L.chapters.length - 1) { load(ch + 1); rebuild(0); window.setTimeout(play, 500); }
-      else { state("ended"); try { localStorage.removeItem(key); } catch {} paintBar(total); onEnd?.(); }
+      else { state("ended"); try { localStorage.removeItem(key); } catch {} paintBar(total); cb.current.onEnd?.(); }
     });
 
     // 수업 중 문제: 음성을 멈추고 답을 기다린다
@@ -204,7 +209,7 @@ export default function LessonPlayer({ lesson: L, lang, endTitle, endSub, endCta
     state("idle");
 
     return () => { cancelAnimationFrame(raf); clearTimeout(laserT); audio.pause(); audio.removeAttribute("src"); audio.load(); };
-  }, [L, lang, t, onEnd]);
+  }, [L, lang, t]);
 
   return (
     <div className="lp" ref={root} data-state="idle">

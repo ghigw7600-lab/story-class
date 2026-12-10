@@ -17,7 +17,7 @@ const TABS: { href: string; icon: string; label: string; plain?: boolean }[] = [
   { href: "/admin/exams", icon: "📅", label: "시험" },
   { href: "/admin/library", icon: "📦", label: "자료" },
   { href: "/api/bot/setup", icon: "🤖", label: "봇 연결", plain: true },
-  { href: "/home", icon: "👀", label: "학생 화면" },
+  { href: "/class", icon: "👀", label: "학생 화면" },
 ];
 
 export default function AdminTop() {

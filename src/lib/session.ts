@@ -10,6 +10,7 @@ import { tgName, type TgUser } from "./tg";
 // 로그인 = 텔레그램 번호를 서명해서 쿠키에 넣음 (비밀번호 없음). 30일 유지.
 const COOKIE = "sc_session";
 const MAX_AGE = 30 * 24 * 60 * 60;
+const STUDENT = "st_in";
 const sign = (v: string) => createHmac("sha256", SESSION_SECRET).update(v).digest("base64url");
 
 export type Person = {
@@ -37,11 +38,15 @@ export async function startSession(u: TgUser) {
     httpOnly: true, secure: true, path: "/", maxAge: MAX_AGE,
     sameSite: "none", partitioned: true, // 텔레그램 웹(web.telegram.org)은 미니앱을 iframe으로 열어서 필요
   });
+  // 학생 표시: 이 브라우저로 홈('/', '/uz')에 오면 강의실로 바로 보냄 (middleware). 원장은 안 붙임
+  if (!owner) (await cookies()).set(STUDENT, "1", { httpOnly: true, secure: true, path: "/", maxAge: MAX_AGE, sameSite: "lax" });
   if (!old) await logEvent(u.id, "login", String(u.id), "처음 로그인");
 }
 
 export async function endSession() {
-  (await cookies()).set(COOKIE, "", { path: "/", maxAge: 0, secure: true, sameSite: "none", partitioned: true });
+  const jar = await cookies();
+  jar.set(COOKIE, "", { path: "/", maxAge: 0, secure: true, sameSite: "none", partitioned: true });
+  jar.set(STUDENT, "", { path: "/", maxAge: 0, secure: true, sameSite: "lax" });
 }
 
 function sessionId(raw?: string): number | null {
@@ -70,6 +75,6 @@ export async function requireMe() {
 
 export async function requireOwner() {
   const me = await requireMe();
-  if (me.role !== "owner") redirect("/home");
+  if (me.role !== "owner") redirect("/class");
   return me;
 }
