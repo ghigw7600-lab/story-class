@@ -8,6 +8,7 @@ import { isOwnerId } from "./env";
 import { CHANNEL } from "./channel";
 import { CONSULT_BOT } from "./news";
 import { EXAM_COLS, uzDate, tashkentToday, type ExamEvent } from "./exams";
+import { saveQuestion } from "./questions";
 
 // @storykorean_bot 대화 흐름 (2026-11-23) — 경쟁 채널(@KOREAN_TOPIK_CHANNEL 도서관 봇) 방식:
 //  /start → 채널 구독 확인(안 했으면 [가입]·[확인] 버튼) → 아래 메뉴
@@ -28,6 +29,7 @@ const KR_DATE = (d: string) => { const [, m, day] = d.split("-").map(Number); re
 
 const T = {
   uz: {
+    askQ: "❓ Savol berish", askHelp: "❓ Savolingizni shu yerga yozing — matn, rasm yoki ovozli xabar bo‘lishi mumkin.\n\nSavol faqat direktorga boradi, boshqa o‘quvchilar ko‘rmaydi. Javob shu chatga keladi.",
     materials: "📚 Materiallar", reg: "📝 Ro‘yxatdan o‘tish yordami", schedule: "📅 TOPIK jadvali", classes: "🎓 Onlayn darslar", consult: "💬 Konsultatsiya",
     gate: "Assalomu alaykum! 🇰🇷 STORY Korean botiga xush kelibsiz.\n\nBotdan to‘liq foydalanish uchun avval kanalimizga a’zo bo‘ling, keyin [✅ Tasdiqlash] tugmasini bosing 👇",
     confirm: "✅ Tasdiqlash", subOk: "✅ Rahmat! A’zolik tasdiqlandi", subNo: "❗ Avval kanalga a’zo bo‘ling",
@@ -55,6 +57,7 @@ const T = {
     date: uzDate,
   },
   ko: {
+    askQ: "❓ 질문하기", askHelp: "❓ 질문을 여기에 써 주세요 — 글, 사진, 음성 메시지 모두 돼요.\n\n질문은 원장님에게만 가고 다른 학생에게는 보이지 않아요. 답은 이 대화방으로 와요.",
     materials: "📚 자료실", reg: "📝 접수 도우미", schedule: "📅 시험 일정", classes: "🎓 온라인 수업", consult: "💬 유학 상담",
     gate: "안녕하세요! 🇰🇷 STORY Korean 봇이에요.\n\n봇을 쓰려면 먼저 채널에 가입한 뒤 [✅ 확인] 버튼을 눌러 주세요 👇",
     confirm: "✅ 확인", subOk: "✅ 채널 가입이 확인됐어요", subNo: "❗ 먼저 채널에 가입해 주세요",
@@ -86,11 +89,11 @@ type Tx = typeof T.uz;
 
 const channelUrl = () => `https://t.me/${CHANNEL.replace(/^@/, "")}`;
 const menuKeyboard = (t: Tx) => ({
-  keyboard: [[{ text: t.materials }, { text: t.reg }], [{ text: t.schedule }, { text: t.classes }], [{ text: t.consult }]],
+  keyboard: [[{ text: t.askQ }, { text: t.materials }], [{ text: t.reg }, { text: t.schedule }], [{ text: t.classes }, { text: t.consult }]],
   resize_keyboard: true, is_persistent: true,
 });
 // 메뉴 버튼은 어느 말로 눌러도 알아듣게
-const isBtn = (text: string, key: "materials" | "reg" | "schedule" | "classes" | "consult") => text === T.uz[key] || text === T.ko[key];
+const isBtn = (text: string, key: "askQ" | "materials" | "reg" | "schedule" | "classes" | "consult") => text === T.uz[key] || text === T.ko[key];
 
 type From = { id: number; first_name?: string; username?: string; language_code?: string };
 type FileRef = { file_id: string; file_name?: string; title?: string };
@@ -358,6 +361,9 @@ export async function onMessage(m: Msg, origin: string) {
     await tgCall("sendMessage", { chat_id: m.chat.id, text: t.consultText, reply_markup: { inline_keyboard: [[{ text: "🎓 STORY CONSULTING", url: `https://t.me/${CONSULT_BOT}?start=korean_bot` }]] } });
     return;
   }
+  if (isBtn(text, "askQ")) { await tgCall("sendMessage", { chat_id: m.chat.id, text: t.askHelp }); return; }
+  // 학생이 메뉴 밖에 쓴 글·사진·음성 = 질문 (2026-12-10) → 매니저 봇 [답하기]. 대표 글은 제외.
+  if (!owner && !text.startsWith("/") && (await saveQuestion(m, l))) return;
   await sendMenu(m.chat.id, t, false, ownerTip);
 }
 
