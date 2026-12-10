@@ -60,5 +60,8 @@ grant all on daily_lessons, lesson_progress, student_questions to service_role;
 grant all on all sequences in schema public to service_role;
 revoke all on daily_lessons, lesson_progress, student_questions from anon, authenticated;
 
+-- ④ 반별 비공개 텔레그램 그룹 (매일 수업이 여기에도 올라감 — 메인 그룹 아님). 봇을 그 그룹 관리자로 넣고 번호를 관리 화면에 적음
+alter table classes add column if not exists group_chat_id bigint;
+
 -- 강의 음성 보관함 (공개 읽기 — 주소가 길고 추측 불가. 유료 보호가 필요해지면 2차에서 서명 링크로)
 insert into storage.buckets (id, name, public) values ('lessons', 'lessons', true) on conflict (id) do nothing;

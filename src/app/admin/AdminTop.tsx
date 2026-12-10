@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 // 대표 화면 위쪽: 1줄 = 이름·로그아웃 / 2줄 = 아이콘 탭 (휴대폰에서 한 줄로 보이고, 좁으면 옆으로 밀어 봄)
 const TABS: { href: string; icon: string; label: string; plain?: boolean }[] = [
   { href: "/admin", icon: "🏠", label: "홈" },
+  { href: "/admin/lessons", icon: "📘", label: "수업" },
   { href: "/admin/classes", icon: "📚", label: "반" },
   { href: "/admin/leads", icon: "🙋", label: "관심 학생" },
   { href: "/admin/auto", icon: "⚙️", label: "자동" },
@@ -25,7 +26,7 @@ export default function AdminTop() {
   return (
     <header className="atop">
       <div className="atop-row">
-        <Link href="/admin" className="atop-brand">STORY Korean <span>· 관리</span></Link>
+        <Link href="/admin" className="atop-brand">Story TOPIK <span>· 관리</span></Link>
         <form action="/api/auth/logout" method="post"><button className="atop-out">로그아웃</button></form>
       </div>
       <nav className="atop-tabs">

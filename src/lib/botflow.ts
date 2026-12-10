@@ -224,6 +224,11 @@ async function handleSource(chatId: number, from: From, source: string | null, l
   if (source.startsWith("lib_")) return sendItem(chatId, Number(source.slice(4)), l);
   if (source === "classes") return sendClasses(chatId, from, l, origin);
   if (source === "wait") return startWait(chatId, from, l);
+  // 반 그룹의 [▶️ Darsni boshlash] → 1:1방에서 미니앱 버튼 (그룹엔 미니앱 버튼을 못 닮)
+  if (source.startsWith("lesson_")) {
+    const id = Number(source.slice(7));
+    if (id) await tgCall("sendMessage", { chat_id: chatId, text: l === "ko" ? "📘 오늘 수업 👇" : "📘 Bugungi dars 👇", reply_markup: { inline_keyboard: [[{ text: "▶️ Darsni boshlash", web_app: { url: `${origin}/app?to=/lesson/${id}` } }]] } });
+  }
 }
 
 // ───────── 🎓 수업: 신청 받는 반이 있으면 미니앱, 없으면 대기 명단 (2026-12-03) ─────────

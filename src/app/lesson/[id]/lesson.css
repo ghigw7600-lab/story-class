@@ -1,0 +1,25 @@
+/* 매일 수업 화면 (2026-12-10) */
+.dl h1 { font-size: 20px; margin: 4px 0; }
+.dl h2 { font-size: 17px; margin: 28px 0 10px; }
+.dl-eye { font-size: 13px; color: var(--mute); margin: 8px 0 0; }
+.dl-sub { color: var(--mute); margin: 0 0 16px; }
+.dl .lp { margin-top: 16px; }
+.dl-words { margin: 0; display: grid; gap: 8px; }
+.dl-words div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.dl-words dt { font-size: 17px; font-weight: 700; }
+.dl-words dd { margin: 4px 0 0; }
+.dl-words .ex { display: block; font-size: 14px; color: var(--mute); margin-top: 4px; }
+.dq ol { list-style: none; margin: 0; padding: 0; }
+.dq-q { font-weight: 600; margin: 0 0 10px; }
+.dq-ch { display: grid; gap: 8px; }
+.dq-b { min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: #fff; font-size: 15px; color: var(--ink); }
+.dq-b:disabled { opacity: 1; }
+.dq-b.ok { border-color: #2f8a4c; background: var(--ok); color: var(--ok-ink); font-weight: 700; }
+.dq-b.no { border-color: #b33; background: var(--bad); }
+.dq-fb { margin: 10px 0 0; font-weight: 600; }
+.dq-fb.ok { color: var(--ok-ink); }
+.dq-fb.no { color: #7a1c1c; }
+.dq-why { display: block; font-weight: 400; color: var(--ink); margin-top: 4px; }
+.dq-sum { font-weight: 700; margin: 12px 0; }
+.dl-ask { margin: 24px 0 40px; padding: 12px 16px; background: #fff; border-left: 3px solid var(--navy); border-radius: 4px; }
+.top a { display: inline-flex; align-items: center; min-height: 44px; }
