@@ -1,0 +1,278 @@
+"use client";
+import { useEffect, useRef } from "react";
+import type { Lesson, LessonEvent } from "@/lib/lesson";
+import "./lesson-player.css";
+
+// AI 판서 강의 플레이어 (2026-12-10, 시안 index.html 에서 옮김)
+// 원칙: 화면 변화는 오직 audio.currentTime 으로만 결정한다(타이머 추측 없음).
+// 클래스 이름은 lp- 로 시작 — 앱(globals.css)의 .btn 같은 이름과 섞이지 않게.
+
+type Lang = "ko" | "uz";
+const T = {
+  ko: {
+    reviewed: "원장 검수", start: "수업 시작", resume: "멈춘 곳부터 이어보기", loading: "수업 불러오는 중…",
+    error: "음성을 불러오지 못했어요. 인터넷을 확인하고 다시 시도하세요.", retry: "다시 시도", quiz: "문제",
+    end: "수업 끝", replay: "다시 보기", hint: "한국어 문장과 우즈벡어 설명이 여기에 나옵니다.",
+    play: "재생", pause: "일시정지", back: "10초 뒤로", fwd: "10초 앞으로", speed: "속도", track: "수업 시간",
+    right: "정답!", wrong: "아쉬워요. 문장 끝을 다시 보세요.",
+    meta: (s: number, c: number) => (s >= 90 ? `${Math.round(s / 60)}분` : `${s}초`) + ` · 챕터 ${c}개`,
+  },
+  uz: {
+    reviewed: "Direktor tekshirgan", start: "Darsni boshlash", resume: "Toʻxtagan joydan davom etish", loading: "Dars yuklanmoqda…",
+    error: "Ovoz yuklanmadi. Internetni tekshirib, qayta urinib koʻring.", retry: "Qayta urinish", quiz: "Savol",
+    end: "Dars tugadi", replay: "Qayta koʻrish", hint: "Koreyscha gap va oʻzbekcha izoh shu yerda chiqadi.",
+    play: "Boshlash", pause: "Pauza", back: "10 soniya orqaga", fwd: "10 soniya oldinga", speed: "Tezlik", track: "Dars vaqti",
+    right: "Toʻgʻri!", wrong: "Afsus. Gap oxiriga yana bir qarang.",
+    meta: (s: number, c: number) => (s >= 90 ? `${Math.round(s / 60)} daqiqa` : `${s} soniya`) + ` · ${c} bob`,
+  },
+};
+
+const fmt = (s: number) => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+export default function LessonPlayer({ lesson: L, lang, endTitle, endSub, endCta, note, onEnd }: {
+  lesson: Lesson; lang: Lang;
+  endTitle?: string; endSub?: string; endCta?: { href: string; label: string };
+  note?: string; // 플레이어 아래 한 줄 (음성 안내 등)
+  onEnd?: () => void;
+}) {
+  const t = T[lang];
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const box = root.current!;
+    const q = <E extends HTMLElement = HTMLElement>(c: string) => box.querySelector<E>(`[data-r="${c}"]`)!;
+    const lines = q("lines"), laser = q("laser"), board = q("board");
+    const audio = new Audio(); audio.preload = "auto"; audio.preservesPitch = true;
+    const speeds = [1, 1.25, 0.75];
+    let ch = 0, idx = 0, sp = 0, raf = 0, lastSave = 0, laserT = 0;
+    let curSub: Extract<LessonEvent, { type: "subtitle" }> | null = null;
+    const quizDone = new Set<string>();
+    const starts: number[] = []; let total = 0;
+    L.chapters.forEach((c) => { starts.push(total); total += c.duration; });
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const key = "st-pos-" + L.id;
+    const state = (s: string) => {
+      box.dataset.state = s; const pl = s === "playing";
+      q("play").setAttribute("aria-label", pl ? t.pause : t.play);
+    };
+
+    // 챕터 목록과 진행바 눈금
+    const chs = q("chs"), ticks = q("ticks"); chs.innerHTML = ""; ticks.innerHTML = "";
+    L.chapters.forEach((c, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<button type="button"><span class="n">${i + 1}</span><span class="t">${esc(c.title[lang])}</span><span class="d">${fmt(c.duration)}</span></button>`;
+      li.querySelector("button")!.addEventListener("click", () => { seek(starts[i]); play(); });
+      chs.appendChild(li);
+      if (i) { const k = document.createElement("div"); k.className = "tick"; k.style.left = (starts[i] / total * 100) + "%"; ticks.appendChild(k); }
+    });
+    q("tAll").textContent = fmt(total);
+    q("track").setAttribute("aria-valuemax", String(Math.round(total)));
+    q("startMeta").textContent = t.meta(Math.round(total), L.chapters.length);
+
+    // 판서 한 줄: 나중에 표시될 대상 글자를 미리 span 으로 감싼다
+    function writeLine(e: Extract<LessonEvent, { type: "write" }>, animate: boolean) {
+      const targets = L.chapters[ch].events
+        .filter((x): x is Extract<LessonEvent, { line: string }> => "line" in x && x.line === e.id && !!x.target)
+        .map((x) => x.target).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => b.length - a.length);
+      let html = "", i = 0; const text = e.text;
+      while (i < text.length) {
+        const hit = targets.find((x) => text.startsWith(x, i));
+        if (hit) { html += `<span class="m" data-t="${esc(hit)}">${esc(hit)}</span>`; i += hit.length; }
+        else { html += esc(text[i]); i++; }
+      }
+      const d = document.createElement("div");
+      d.className = "ln " + e.style + (animate && !reduce ? "" : " now"); d.dataset.id = e.id; d.innerHTML = html;
+      lines.appendChild(d);
+    }
+    const findMark = (e: { line: string; target: string }) =>
+      lines.querySelector<HTMLElement>(`.ln[data-id="${CSS.escape(e.line)}"] .m[data-t="${CSS.escape(e.target)}"]`);
+    function apply(e: LessonEvent, animate: boolean) {
+      switch (e.type) {
+        case "clear": lines.innerHTML = ""; laser.classList.remove("on"); break;
+        case "write": writeLine(e, animate); break;
+        case "subtitle": curSub = e; renderSub(); break;
+        case "laser": {
+          if (!animate) break; const m = findMark(e); if (!m) break;
+          const b = board.getBoundingClientRect(), r = m.getBoundingClientRect();
+          laser.style.left = (r.left - b.left + r.width / 2) + "px"; laser.style.top = (r.bottom - b.top + 6) + "px";
+          laser.classList.add("on"); clearTimeout(laserT); laserT = window.setTimeout(() => laser.classList.remove("on"), 1400); break;
+        }
+        case "quiz": if (animate && !quizDone.has(ch + ":" + e.t)) openQuiz(e); break;
+        default: { const m = findMark(e); if (m) m.classList.add(e.type); }
+      }
+    }
+    function renderSub() {
+      q("hint").hidden = !!curSub;
+      if (!curSub) { q("subKo").textContent = ""; q("subUz").textContent = ""; return; }
+      const s = curSub.ko; let html = "", pos = 0;
+      curSub.words.forEach(([tt, c, n]) => { html += esc(s.slice(pos, c)) + `<span class="w" data-t="${tt}">${esc(s.substr(c, n))}</span>`; pos = c + n; });
+      q("subKo").innerHTML = html + esc(s.slice(pos));
+      q("subUz").textContent = curSub.uz;
+    }
+    function karaoke(now: number) {
+      const ws = q("subKo").querySelectorAll<HTMLElement>(".w"); let cur = -1;
+      ws.forEach((w, i) => { const on = +w.dataset.t! <= now; w.classList.toggle("on", on); if (on) cur = i; });
+      ws.forEach((w, i) => w.classList.toggle("cur", i === cur && now < +w.dataset.t! + 0.9));
+    }
+    // 현재 위치까지의 장면을 애니메이션 없이 다시 그린다 (되감기·이어보기·챕터 이동)
+    function rebuild(now: number) {
+      lines.innerHTML = ""; curSub = null; idx = 0;
+      const ev = L.chapters[ch].events;
+      while (idx < ev.length && ev[idx].t <= now) { apply(ev[idx], false); idx++; }
+      renderSub(); karaoke(now);
+    }
+    function tick() {
+      const now = audio.currentTime, ev = L.chapters[ch].events;
+      while (idx < ev.length && ev[idx].t <= now) { const e = ev[idx++]; apply(e, true); if (e.type === "quiz" && box.dataset.state === "quiz") break; }
+      karaoke(now); paintBar(starts[ch] + now);
+      if (Date.now() - lastSave > 2000) { lastSave = Date.now(); try { localStorage.setItem(key, JSON.stringify({ g: starts[ch] + now })); } catch {} }
+      if (!audio.paused) raf = requestAnimationFrame(tick);
+    }
+    function paintBar(g: number) {
+      const p = Math.min(1, g / total) * 100;
+      q("fill").style.width = p + "%"; q("knob").style.left = p + "%";
+      q("tNow").textContent = fmt(g); q("track").setAttribute("aria-valuenow", String(Math.round(g)));
+      chs.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-current", String(i === ch)));
+    }
+    function load(i: number) {
+      if (ch === i && audio.getAttribute("src")) return;
+      ch = i; audio.src = L.chapters[i].audio;
+      if (L.chapters[i + 1]) { const pre = new Audio(); pre.preload = "auto"; pre.src = L.chapters[i + 1].audio; }
+    }
+    function seek(g: number) {
+      g = Math.max(0, Math.min(total - 0.05, g));
+      let i = starts.length - 1; while (i > 0 && starts[i] > g) i--;
+      const local = g - starts[i];
+      load(i);
+      const go = () => { audio.currentTime = local; rebuild(local); paintBar(g); };
+      if (audio.readyState >= 1) go(); else audio.addEventListener("loadedmetadata", go, { once: true });
+      if (audio.paused && box.dataset.state === "ended") state("paused");
+    }
+    async function play() {
+      if (!audio.getAttribute("src")) { load(0); rebuild(0); }
+      if (box.dataset.state === "ended") seek(0);
+      state("loading");
+      try { audio.playbackRate = speeds[sp]; await audio.play(); state("playing"); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+      catch (err) { if ((err as Error).name !== "AbortError") state("error"); }
+    }
+    function pause() { audio.pause(); if (box.dataset.state === "playing") state("paused"); }
+    audio.addEventListener("waiting", () => { if (!audio.paused) state("loading"); });
+    audio.addEventListener("playing", () => state("playing"));
+    audio.addEventListener("error", () => { if (audio.getAttribute("src")) state("error"); });
+    audio.addEventListener("ended", () => {
+      if (ch < L.chapters.length - 1) { load(ch + 1); rebuild(0); window.setTimeout(play, 500); }
+      else { state("ended"); try { localStorage.removeItem(key); } catch {} paintBar(total); onEnd?.(); }
+    });
+
+    // 수업 중 문제: 음성을 멈추고 답을 기다린다
+    function openQuiz(e: Extract<LessonEvent, { type: "quiz" }>) {
+      audio.pause(); state("quiz");
+      const cb = q("choices"); cb.innerHTML = ""; q("quizFb").textContent = "";
+      q("quizQ").textContent = e.q ?? "";
+      e.choices.forEach((c, i) => {
+        const b = document.createElement("button"); b.type = "button"; b.textContent = c; b.lang = "ko";
+        b.addEventListener("click", () => {
+          if (i === e.answer) { b.classList.add("ok"); q("quizFb").textContent = t.right; quizDone.add(ch + ":" + e.t); window.setTimeout(play, 900); }
+          else { b.classList.add("no"); q("quizFb").textContent = t.wrong; }
+        });
+        cb.appendChild(b);
+      });
+      cb.querySelector("button")?.focus();
+    }
+
+    // 조작
+    const on = (r: string, f: () => void) => q(r).addEventListener("click", f);
+    on("play", () => (audio.paused ? play() : pause()));
+    on("bigPlay", play);
+    on("retry", () => { const g = starts[ch] + audio.currentTime; audio.removeAttribute("src"); load(ch); seek(g); play(); });
+    on("replay", () => { quizDone.clear(); seek(0); play(); });
+    on("back", () => seek(starts[ch] + audio.currentTime - 10));
+    on("fwd", () => seek(starts[ch] + audio.currentTime + 10));
+    on("speed", () => { sp = (sp + 1) % speeds.length; audio.playbackRate = speeds[sp]; q("speed").textContent = speeds[sp] + "×"; });
+    const tr = q("track");
+    const fromX = (x: number) => { const r = tr.getBoundingClientRect(); return (x - r.left) / r.width * total; };
+    tr.addEventListener("pointerdown", (e) => { tr.setPointerCapture(e.pointerId); seek(fromX(e.clientX)); });
+    tr.addEventListener("pointermove", (e) => { if (tr.hasPointerCapture(e.pointerId)) seek(fromX(e.clientX)); });
+    tr.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") seek(starts[ch] + audio.currentTime - 5);
+      if (e.key === "ArrowRight") seek(starts[ch] + audio.currentTime + 5);
+    });
+    let saved: { g: number } | null = null;
+    try { saved = JSON.parse(localStorage.getItem(key) || "null"); } catch {}
+    if (saved && saved.g > 2) { const r = q("resume"); r.hidden = false; const g = saved.g; r.addEventListener("click", () => { seek(g); play(); }); }
+    state("idle");
+
+    return () => { cancelAnimationFrame(raf); clearTimeout(laserT); audio.pause(); audio.removeAttribute("src"); audio.load(); };
+  }, [L, lang, t, onEnd]);
+
+  return (
+    <div className="lp" ref={root} data-state="idle">
+      <div className="lp-top">
+        <div className="ttl" lang="ko">{L.title.ko}<small lang={lang}>{lang === "uz" ? L.title.uz : L.level}</small></div>
+        <span className="lp-badge">{t.reviewed}</span>
+      </div>
+      <div className="lp-board" data-r="board">
+        <div className="lines" data-r="lines" lang="ko" />
+        <div className="laser" data-r="laser" aria-hidden="true" />
+        <div className="ov ov-start">
+          <button className="big" data-r="bigPlay" type="button" aria-label={t.play}>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          </button>
+          <h3>{t.start}</h3>
+          <p className="meta" data-r="startMeta" />
+          <button className="lp-btn line" data-r="resume" type="button" hidden>{t.resume}</button>
+        </div>
+        <div className="ov ov-load" role="status">
+          <div className="sk" /><div className="sk s2" />
+          <p className="meta">{t.loading}</p>
+        </div>
+        <div className="ov ov-err" role="alert">
+          <p>{t.error}</p>
+          <button className="lp-btn line" data-r="retry" type="button">{t.retry}</button>
+        </div>
+        <div className="ov ov-quiz" role="dialog" aria-label={t.quiz}>
+          <p className="meta">{t.quiz}</p>
+          <p className="quiz-q" data-r="quizQ" lang="ko" />
+          <div className="choices" data-r="choices" />
+          <p className="quiz-fb" data-r="quizFb" aria-live="polite" />
+        </div>
+        <div className="ov ov-end">
+          <img src="/brand/logo-v.png" width="480" height="367" alt="Story TOPIK" />
+          <h3>{endTitle ?? t.end}</h3>
+          {endSub ? <p className="meta">{endSub}</p> : null}
+          <div className="row">
+            {endCta ? <a className="lp-btn solid" href={endCta.href}>{endCta.label}</a> : null}
+            <button className="lp-btn line" data-r="replay" type="button">{t.replay}</button>
+          </div>
+        </div>
+      </div>
+      <div className="lp-subs">
+        <p className="hint" data-r="hint">{t.hint}</p>
+        <p className="ko" data-r="subKo" lang="ko" />
+        <p className="uz" data-r="subUz" lang="uz" />
+      </div>
+      <div className="lp-bar">
+        <div className="track" data-r="track" role="slider" tabIndex={0} aria-label={t.track} aria-valuemin={0} aria-valuemax={0} aria-valuenow={0}>
+          <div className="rail" /><div className="fill" data-r="fill" /><div data-r="ticks" /><div className="knob" data-r="knob" />
+        </div>
+        <div className="times"><span data-r="tNow">0:00</span><span data-r="tAll">0:00</span></div>
+      </div>
+      <div className="lp-ctrl">
+        <button className="ib" data-r="back" type="button" aria-label={t.back}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>10
+        </button>
+        <button className="ib main" data-r="play" type="button" aria-label={t.play}>
+          <svg className="ic-play" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          <svg className="ic-pause" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg>
+        </button>
+        <button className="ib" data-r="fwd" type="button" aria-label={t.fwd}>
+          10<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>
+        </button>
+        <button className="ib speed" data-r="speed" type="button" aria-label={t.speed}>1×</button>
+      </div>
+      <ol className="lp-chs" data-r="chs" />
+      {note ? <p className="lp-note">{note}</p> : null}
+    </div>
+  );
+}

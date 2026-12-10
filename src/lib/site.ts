@@ -6,15 +6,15 @@ export const SITE = {
   ready: false,
   academyName: "", // 학원 명칭 — 학원법상 '학원'이 들어가야 함 (예: 스토리코리안 원격학원) · 미정
   academyNameUz: "", // 우즈벡어 화면용 학원 이름 (예: STORY Korean onlayn o‘quv markazi) · 미정
-  brand: "STORY Korean",
+  brand: "Story TOPIK", // 2026-12-10 STORY Korean → Story TOPIK
   bizName: "스토리", // 사업자 상호 (유학원 사업자에 학원업 업종 추가)
   bizBrand: "STORY CONSULTING",
   owner: "최유진", // 대표자 = 학원 설립·운영자
   bizNo: "232-12-43199",
   regNo: "", // 학원 등록번호 — 등록 전엔 비워 두면 '등록 신청 중'으로 보임
-  address: "", // 학원(사무실) 주소 · 미정
+  address: "경기도 파주시 야당동 1052, 510호", // 학원(사무실) 주소 — 동료 사이트 표기 기준, 대표 확인 필요
   phone: "", // 대표 전화 · 미정
-  email: "", // 문의 이메일 · 미정
+  email: "storytopik@gmail.com", // 문의 이메일
   privacyOfficer: "", // 개인정보 보호책임자 이름 · 미정
   office: "경기도파주교육지원청", // 관할 교육지원청 (주소에 따라 바뀜)
   telegramChannel: "storytopik",
@@ -42,18 +42,34 @@ export type Course = {
   fee: number | null; // 교습비(원), null = 미정
 };
 
-// 교습과정 — 첫 과정은 유료반 1개 (2026-12-05 대표: 주 3회 · 1회 50분, 변동 가능 · 금액 미정)
-// 교육청에 등록한 내용과 똑같이 맞출 것
+// 교습과정 — 2026-12-10 대표: AI 판서 강의(매일 19:00 KST 업로드) · 가격 동결 Standard 99,000 / Premium 180,000(월)
+// 교육청에 등록한 내용과 똑같이 맞출 것 (등록 전 대표 확인 필요)
 export const COURSES: Course[] = [
   {
-    name: { ko: "", uz: "" },
-    target: { ko: "", uz: "" },
-    content: { ko: "", uz: "" },
-    weeks: null,
-    perWeek: 3,
-    minutes: 50,
+    name: { ko: "TOPIK II 3급 완성 · Standard", uz: "TOPIK II 3-daraja · Standard" },
+    target: { ko: "국내 어학당 2급 이상 학생", uz: "Koreyadagi til markazlarida 2-darajadan yuqori o‘quvchilar" },
+    content: {
+      ko: "매일 AI 판서 강의(약 15분) + 문제 10개 + 단어 5개, 토요일 주간 평가, 주 1회 한국인 강사 문제풀이",
+      uz: "Har kuni AI doska darsi (taxm. 15 daqiqa) + 10 ta savol + 5 ta so‘z, shanba kuni haftalik test, haftada 1 marta koreys o‘qituvchi bilan savollar tahlili",
+    },
+    weeks: 4,
+    perWeek: 6,
+    minutes: 30,
     capacity: null,
-    fee: null,
+    fee: 99000,
+  },
+  {
+    name: { ko: "TOPIK II 3급 완성 · Premium", uz: "TOPIK II 3-daraja · Premium" },
+    target: { ko: "국내 어학당 2급 이상 학생", uz: "Koreyadagi til markazlarida 2-darajadan yuqori o‘quvchilar" },
+    content: {
+      ko: "Standard 전부 + 쓰기(51~54번) 매주 1:1 첨삭 + 개인 학습 계획",
+      uz: "Standard tarifdagi hamma narsa + yozish (51–54) har hafta 1:1 tekshiruv + shaxsiy o‘quv reja",
+    },
+    weeks: 4,
+    perWeek: 6,
+    minutes: 30,
+    capacity: null,
+    fee: 180000,
   },
 ];
 

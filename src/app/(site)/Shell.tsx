@@ -28,12 +28,11 @@ export default function Shell({ lang, children }: { lang: Lang; children: React.
       <a className="skip" href="#main">{t.skip}</a>
       <header className="s-head">
         <div className="s-in">
-          <Link href={home} className="s-logo">
-            <b>{SITE.brand}</b>
-            <span>{name || "TOPIK Online"}</span>
+          <Link href={home} className="s-logo" aria-label={`${SITE.brand} — ${lang === "uz" ? "bosh sahifa" : "처음으로"}`}>
+            <img src="/brand/logo-h.svg" width="124" height="32" alt={SITE.brand} />
           </Link>
           <Nav lang={lang} />
-          <a className="s-btn primary sm s-login" href={botLink()}>{t.cta}</a>
+          <a className="s-btn sm s-login" href={botLink("start")}>{t.cta}</a>
         </div>
       </header>
 
@@ -41,6 +40,7 @@ export default function Shell({ lang, children }: { lang: Lang; children: React.
 
       <footer className="s-foot">
         <div className="s-in">
+          <img className="s-foot-logo" src="/brand/logo-v.png" width="480" height="367" alt={SITE.brand} />
           <div className="s-foot-top">
             <span className="name"><V v={name} need="학원 이름" /></span>
             <div className="links">
