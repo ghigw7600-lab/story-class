@@ -23,3 +23,6 @@
 .dq-sum { font-weight: 700; margin: 12px 0; }
 .dl-ask { margin: 24px 0 40px; padding: 12px 16px; background: #fff; border-left: 3px solid var(--navy); border-radius: 4px; }
 .top a { display: inline-flex; align-items: center; min-height: 44px; }
+.dl-ask p { margin: 0; }
+.dl-ask-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.dl-ask-btns .btn { min-height: 44px; }

@@ -4,7 +4,8 @@ import { db } from "@/lib/db";
 import { DAILY_COLS, KIND_KO, kstToday, type DailyLesson } from "@/lib/daily";
 import { lessonSeconds } from "@/lib/lesson";
 import AdminTop from "../AdminTop";
-import { approveLesson, unapproveLesson, skipLesson, importLesson, postNow, setGroup } from "./actions";
+import { approveLesson, unapproveLesson, skipLesson, importLesson, postNow, setGroup, setContact } from "./actions";
+import { directContact } from "@/lib/questions";
 
 // 📘 매일 수업 — 원장 검수 (2026-12-10)
 // 전 주 금요일: 제작 도구로 만든 5일치를 올림 → 각 날 [미리보기]로 강의·문제·단어 확인 → [✔ 승인] → 그날 19:00 KST 자동 업로드
@@ -18,7 +19,7 @@ const WD = ["일", "월", "화", "수", "목", "금", "토"];
 const dayKo = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))} (${WD[new Date(`${d}T00:00:00Z`).getUTCDay()]})`;
 const MSG: Record<string, string> = {
   imported: "올렸어요 — 미리보기로 확인한 뒤 [✔ 승인]을 눌러 주세요.", approved: "승인했어요 — 그날 저녁 7시(한국)에 자동으로 올라가요.",
-  draft: "승인을 취소했어요.", skipped: "이 날은 건너뛰어요.", group: "반 그룹 번호를 저장했어요.",
+  draft: "승인을 취소했어요.", skipped: "이 날은 건너뛰어요.", group: "반 그룹방을 저장했어요.", contact: "질문 받는 개인 계정을 저장했어요.",
 };
 
 export default async function LessonsAdmin({ searchParams }: { searchParams: Promise<{ m?: string; e?: string; raw?: string }> }) {
@@ -26,9 +27,10 @@ export default async function LessonsAdmin({ searchParams }: { searchParams: Pro
   const { m, e, raw } = await searchParams;
   const today = kstToday();
   const sb = db();
-  const [{ data, error }, { data: classes }] = await Promise.all([
+  const [{ data, error }, { data: classes }, contact] = await Promise.all([
     sb.from("daily_lessons").select(DAILY_COLS).gte("publish_date", new Date(Date.now() - 7 * 86400_000).toISOString().slice(0, 10)).order("publish_date").limit(30),
-    sb.from("classes").select("id, name, status, group_chat_id").in("status", ["open", "running"]).order("created_at"),
+    sb.from("classes").select("id, name, status, group_chat_id, group_link").in("status", ["open", "running"]).order("created_at"),
+    directContact(),
   ]);
   const list = (data ?? []) as DailyLesson[];
   const todays = list.find((d) => d.publish_date === today);
@@ -90,14 +92,23 @@ export default async function LessonsAdmin({ searchParams }: { searchParams: Pro
           <button className="btn primary">올리기 (검수 전으로)</button>
         </form>
 
-        <h2>반 비공개 그룹</h2>
-        <p className="muted">수업은 메인 그룹이 아니라 반별 비공개 그룹에도 올라가요. 그룹에 봇(@storykorean_bot)을 관리자로 넣고, 그룹 번호(-100으로 시작)를 적어 주세요.</p>
+        <h2>학생 질문 받는 곳</h2>
+        <p className="muted">봇이 대신 전달하지 않아요. 학생은 <b>반 그룹방</b>에서 묻고, 그룹에서 묻기 어려운 건 <b>원장님 개인 계정</b>으로 바로 1:1로 보내요. 봇의 [❓ 질문하기]·매일 수업 글·수업 화면에 이 두 버튼이 나와요.</p>
+        <form action={setContact} className="card row">
+          <span className="grow">원장님 개인 텔레그램 아이디</span>
+          <input className="input" name="direct_contact" defaultValue={contact} placeholder="@아이디" style={{ maxWidth: 220 }} />
+          <button className="btn">저장</button>
+        </form>
+
+        <h2>반 비공개 그룹방</h2>
+        <p className="muted">매일 수업은 메인 그룹이 아니라 반별 비공개 그룹방에도 올라가요. 그룹에 봇(@storykorean_bot)을 관리자로 넣고 그룹 번호(-100으로 시작)를, 학생이 들어올 초대 링크(https://t.me/+…)를 적어 주세요.</p>
         {(classes ?? []).length === 0 && <p className="muted">모집 중·수업 중인 반이 없어요.</p>}
         {(classes ?? []).map((c) => (
           <form key={c.id} action={setGroup} className="card row">
             <input type="hidden" name="class_id" value={c.id} />
             <b className="grow">{c.name}</b>
-            <input className="input" name="group_chat_id" defaultValue={c.group_chat_id ?? ""} placeholder="-1001234567890" style={{ maxWidth: 200 }} inputMode="numeric" />
+            <input className="input" name="group_chat_id" defaultValue={c.group_chat_id ?? ""} placeholder="-1001234567890" style={{ maxWidth: 180 }} inputMode="numeric" aria-label="그룹 번호" />
+            <input className="input" name="group_link" defaultValue={c.group_link ?? ""} placeholder="https://t.me/+초대링크" style={{ maxWidth: 240 }} aria-label="초대 링크" />
             <button className="btn">저장</button>
           </form>
         ))}

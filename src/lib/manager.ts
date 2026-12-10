@@ -8,7 +8,6 @@ import { getSetting, setSetting } from "./settings";
 import { NEWS_COLS, postNews, type NewsItem } from "./news";
 import { connectIg, igStatus } from "./instagram";
 import { MAX_TG_DOWNLOAD, VIDEO_COLS, processVideo, type Video } from "./videos";
-import { answerQuestion, closeQuestion, getQuestion, openQuestions, questionCard } from "./questions";
 
 // STORY 매니저 봇 (2026-12-09, 대표 "매니저 역할의 봇을 따로") — 대표 전용 관제실.
 //  ① 소식 초안 승인: 매일 Claude 예약 작업이 모은 초안(content/news) → 카드 → [승인] [버리기] [고치기] [지금 올리기]
@@ -201,12 +200,6 @@ async function onWaitText(chat: number, uid: number, wait: string, text: string)
     await send(chat, c.text, c.kb);
     return true;
   }
-  if (kind === "q") {
-    const r = await answerQuestion(id, text.slice(0, 3500), uid);
-    await send(chat, r.text);
-    if (r.q) { const c = questionCard(r.q); await send(chat, c.text, c.kb); }
-    return true;
-  }
   if (kind === "video") {
     const v = await getVideo(id);
     if (!v || v.status !== "draft") { await send(chat, "이미 확정한 영상이라 설명글을 못 바꿔요."); return true; }
@@ -228,7 +221,6 @@ async function status(chat: number, origin: string) {
   await send(chat, [
     "🤖 STORY 매니저",
     "",
-    `❓ 답 기다리는 학생 질문: ${(await openQuestions(50)).list.length}개 → /questions`,
     `📰 확인 기다리는 소식: ${drafts ?? 0}개 → /drafts`,
     `🎬 예약·처리 중인 영상: ${vids ?? "?"}개 → /videos`,
     `📸 인스타: ${ig}`,
@@ -250,33 +242,6 @@ async function listVideos(chat: number) {
   if (error) { await send(chat, "영상 표가 아직 없어요 — Supabase에 0013_manager.sql을 실행해 주세요."); return; }
   if (!data?.length) { await send(chat, "🎬 예약된 영상이 없어요. 영상을 이 대화방에 보내 주세요."); return; }
   for (const v of data as Video[]) { const c = videoCard(v); await send(chat, c.text, c.kb); }
-}
-
-// ───────── 학생 질문 (봇 1:1방에서 받은 것) ─────────
-async function onQuestionCb(chat: number, mid: number, uid: number, id: number, act: string, cbId: string) {
-  if (act === "ans") {
-    const q = await getQuestion(id);
-    if (!q || q.status !== "open") { await mgrCall("answerCallbackQuery", { callback_query_id: cbId, text: "이미 답했거나 닫은 질문이에요", show_alert: true }); return; }
-    await setSetting(`mgr_wait:${uid}`, `q:${id}`);
-    await mgrCall("answerCallbackQuery", { callback_query_id: cbId });
-    await send(chat, `✍️ 질문 #${id}에 보낼 답을 이 대화방에 써 주세요. 학생 1:1 대화방으로 그대로 가요.
-(우즈벡어·한국어 모두 괜찮아요 · 그만두려면 /cancel)`);
-    return;
-  }
-  if (act === "x") {
-    const q = await closeQuestion(id);
-    await mgrCall("answerCallbackQuery", { callback_query_id: cbId, text: q ? "닫았어요 (학생에게 알림 없음)" : "이미 처리된 질문이에요" });
-    if (q) { const c = questionCard(q); await edit(chat, mid, c.text, c.kb); }
-    return;
-  }
-  await mgrCall("answerCallbackQuery", { callback_query_id: cbId });
-}
-
-async function listQuestions(chat: number) {
-  const { list, error } = await openQuestions();
-  if (error) { await send(chat, "질문 표가 아직 없어요 — Supabase에 0014_storytopik.sql을 실행해 주세요."); return; }
-  if (!list.length) { await send(chat, "❓ 답을 기다리는 학생 질문이 없어요."); return; }
-  for (const q of list) { const c = questionCard(q); await send(chat, c.text, c.kb); }
 }
 
 // ───────── 들어온 메시지·버튼 ─────────
@@ -302,7 +267,6 @@ export async function onManagerMessage(m: MMsg, origin: string) {
   if (text === "/cancel") { await setSetting(`mgr_wait:${uid}`, "-"); await send(m.chat.id, "취소했어요."); return; }
   if (text === "/drafts") return listDrafts(m.chat.id);
   if (text === "/videos") return listVideos(m.chat.id);
-  if (text === "/questions") return listQuestions(m.chat.id);
   if (text.startsWith("/start") || text === "/help") return status(m.chat.id, origin);
 
   const wait = await getSetting(`mgr_wait:${uid}`);
@@ -315,7 +279,6 @@ export async function onManagerCallback(c: MCb) {
   const [kind, idStr, act, arg] = (c.data ?? "").split(":");
   const id = Number(idStr);
   if (kind === "n") return onNews(c.message.chat.id, c.message.message_id, c.from.id, id, act, c.id);
-  if (kind === "q") return onQuestionCb(c.message.chat.id, c.message.message_id, c.from.id, id, act, c.id);
   if (kind === "v") return onVideoCb(c.message.chat.id, c.message.message_id, c.from.id, id, act, arg, c.id);
   await mgrCall("answerCallbackQuery", { callback_query_id: c.id });
 }

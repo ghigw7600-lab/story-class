@@ -3,6 +3,7 @@ import { db, logEvent } from "./db";
 import { tgCall } from "./tg";
 import { BOT_USERNAME } from "./env";
 import type { Lesson } from "./lesson";
+import { directContact } from "./questions";
 
 // 매일 수업 묶음 (2026-12-10) — 강의 + 문제 10 + 단어 5
 // 흐름: 전 주 금요일에 한 주치를 만들어 [관리 → 📘 수업]에서 원장 검수(승인) → 그날 19:00 KST 자동 업로드
@@ -46,7 +47,7 @@ function postText(d: DailyLesson) {
     `${d.lesson ? "🎧 Doska darsi · " : ""}📝 ${d.questions.length} ta savol · 📚 ${d.words.length} ta so‘z`,
     ...(words ? ["", "📚 Bugungi so‘zlar:", words] : []),
     "",
-    "❓ Tushunmagan joyingiz bo‘lsa — botga yozing, direktor javob beradi.",
+    "❓ Tushunmagan joyingiz bo‘lsa — guruhda so‘rang yoki direktorga shaxsan yozing.",
   ].join("\n").slice(0, 4000);
 }
 
@@ -67,8 +68,10 @@ export async function postDaily(origin: string, date = kstToday()): Promise<stri
   const open = `${origin}/app?to=/lesson/${d.id}`;
   const bot = BOT_USERNAME || "storykorean_bot";
   // 1:1방은 미니앱 버튼, 그룹은 미니앱 버튼을 못 달아서 봇으로 가는 링크
-  const kbPrivate = { inline_keyboard: [[{ text: "▶️ Darsni boshlash", web_app: { url: open } }]] };
-  const kbGroup = { inline_keyboard: [[{ text: "▶️ Darsni boshlash", url: `https://t.me/${bot}?start=lesson_${d.id}` }]] };
+  const me = await directContact();
+  const dm = me ? [[{ text: "👤 Direktorga yozish", url: `https://t.me/${me}` }]] : [];
+  const kbPrivate = { inline_keyboard: [[{ text: "▶️ Darsni boshlash", web_app: { url: open } }], ...dm] };
+  const kbGroup = { inline_keyboard: [[{ text: "▶️ Darsni boshlash", url: `https://t.me/${bot}?start=lesson_${d.id}` }], ...dm] };
 
   const { data: en } = await sb.from("enrollments").select("tg_id").eq("status", "active");
   const students = [...new Set((en ?? []).map((r) => Number(r.tg_id)))];

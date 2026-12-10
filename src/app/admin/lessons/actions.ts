@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { db, logEvent } from "@/lib/db";
 import { requireOwner } from "@/lib/session";
 import { origin } from "@/lib/origin";
+import { setSetting } from "@/lib/settings";
 import { postDaily, KIND_BY_DAY, type Question, type WordItem } from "@/lib/daily";
 import type { Lesson } from "@/lib/lesson";
 
@@ -76,7 +77,19 @@ export async function setGroup(f: FormData) {
   await requireOwner();
   const id = str(f, "class_id");
   const g = str(f, "group_chat_id");
+  const link = str(f, "group_link");
   if (g && !/^-\d{5,20}$/.test(g)) back("e=" + encodeURIComponent("그룹 번호는 -100으로 시작하는 숫자예요"));
-  await db().from("classes").update({ group_chat_id: g ? Number(g) : null }).eq("id", id);
+  if (link && !/^https:\/\/t\.me\/\S+$/.test(link)) back("e=" + encodeURIComponent("초대 링크는 https://t.me/ 로 시작해요"));
+  await db().from("classes").update({ group_chat_id: g ? Number(g) : null, group_link: link || null }).eq("id", id);
   back("m=group");
+}
+
+// 학생이 1:1로 질문할 원장 개인 텔레그램 아이디 (봇이 대신 전달하지 않음)
+export async function setContact(f: FormData) {
+  const me = await requireOwner();
+  const u = str(f, "direct_contact").replace(/^@/, "").replace(/^https:\/\/t\.me\//, "");
+  if (u && !/^[A-Za-z0-9_]{5,32}$/.test(u)) back("e=" + encodeURIComponent("텔레그램 아이디는 영문·숫자·_ 5~32자예요"));
+  await setSetting("direct_contact", u);
+  await logEvent(me.tg_id, "settings", "direct_contact", u || "(비움)");
+  back("m=contact");
 }
