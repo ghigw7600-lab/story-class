@@ -8,7 +8,8 @@ import type { Person } from "./session";
 // 우즈벡어 문구는 현지인 확인 필요.
 
 export type SLang = "ko" | "uz";
-export const sLang = (me: Person): SLang => (me.role === "owner" || me.lang === "ko" ? "ko" : "uz");
+// 원장도 마이페이지 [언어]로 우즈벡어 학생 화면을 볼 수 있음 (원장 기본값 ko)
+export const sLang = (me: Person): SLang => (me.lang === "ko" ? "ko" : "uz");
 
 export type Progress = { lesson_id: number; watched_sec: number; finished: boolean; score: number | null; answers: number[] | null; updated_at: string };
 
