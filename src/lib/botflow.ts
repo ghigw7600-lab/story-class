@@ -10,6 +10,7 @@ import { CONSULT_BOT } from "./news";
 import { EXAM_COLS, uzDate, tashkentToday, type ExamEvent } from "./exams";
 import { askReply, directContact } from "./questions";
 import { isActiveStudent } from "./daily";
+import { CAMPAIGNS, campaignCard, cancelCampaign, runCampaigns, startCampaign } from "./reelcamp";
 
 // @storykorean_bot 대화 흐름 (2026-11-23) — 경쟁 채널(@KOREAN_TOPIK_CHANNEL 도서관 봇) 방식:
 //  /start → 채널 구독 확인(안 했으면 [가입]·[확인] 버튼) → 아래 메뉴
@@ -104,7 +105,7 @@ export type Msg = {
   document?: FileRef; audio?: FileRef; video?: FileRef; photo?: FileRef[]; voice?: FileRef;
   forward_origin?: { type: string; chat?: { id: number; title?: string; username?: string } };
 };
-export type Cb = { id: string; from: From; data?: string; message?: { chat: { id: number } } };
+export type Cb = { id: string; from: From; data?: string; message?: { message_id?: number; chat: { id: number } } };
 
 // ───────── 어떤 말로 보여 줄지 ─────────
 // 대표: 기본 한국어, /uz 하면 학생 화면(우즈벡어) — bot_users.lang 에 'view:uz' 로 기억
@@ -371,6 +372,11 @@ export async function onMessage(m: Msg, origin: string) {
   const text = (m.text ?? "").trim();
   const rec = owner ? text.match(/^(?:\/rec|녹음)(?:\s+(\d+))?$/) : null;
   if (rec) return sendScript(m.chat.id, rec[1] ? Number(rec[1]) : undefined);
+  // 대표: 릴스 캠페인 (/reel 또는 "릴스 올렸어") — reelcamp.ts
+  if (owner && (text === "/reel" || (text.length < 30 && /릴스/.test(text)))) {
+    for (const c of CAMPAIGNS) { const k = await campaignCard(c.id); await tgCall("sendMessage", { chat_id: m.chat.id, text: k.text, ...(k.kb ? { reply_markup: k.kb } : {}) }); }
+    return;
+  }
 
   // 대표 전용: 학생 화면(우즈벡어) ↔ 한국어
   if (owner && (text === "/uz" || text === "/ko")) {
@@ -422,6 +428,18 @@ export async function onCallback(c: Cb, origin = "") {
   const data = c.data ?? "";
   const l = await langOf(c.from);
   const t = T[l];
+  // 대표: 릴스 캠페인 버튼 camp:<id>:<go|r|x>
+  if (data.startsWith("camp:") && isOwnerId(c.from.id)) {
+    const [, id, act] = data.split(":");
+    let note = "";
+    if (act === "go") { const r = await startCampaign(id, c.from.id); note = typeof r === "string" ? r : "시작했어요. PDF를 지금 채널에 올려요."; }
+    else if (act === "x") { await cancelCampaign(id, c.from.id); note = "남은 단계를 취소했어요"; }
+    await tgCall("answerCallbackQuery", { callback_query_id: c.id, text: note });
+    if (act === "go") await runCampaigns(origin).catch(() => null);
+    const k = await campaignCard(id);
+    if (c.message?.message_id) await tgCall("editMessageText", { chat_id: chatId, message_id: c.message.message_id, text: k.text, ...(k.kb ? { reply_markup: k.kb } : {}) });
+    return;
+  }
   if (data === "sub") {
     const sub = await isSubscribed(c.from.id);
     await remember(c.from, { subscribed: sub });

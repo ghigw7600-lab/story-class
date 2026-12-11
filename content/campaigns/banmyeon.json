@@ -1,0 +1,53 @@
+{
+  "id": "banmyeon",
+  "title_ko": "Grammatika 01 · -(으)ㄴ/는 반면에 (릴스 캠페인)",
+  "pdf": {
+    "path": "/campaign/StoryTOPIK_Grammatika01_banmyeone.pdf",
+    "library_title": "📗 Grammatika 01 · -(으)ㄴ/는 반면에 (PDF)",
+    "caption": "📗 Grammatika 01 · -(으)ㄴ/는 반면에 · 3-daraja\n\nReelsda ko‘rgan grammatikamizning to‘liq PDF darsligi 👇\n• Ma’nosi va yasalishi (sifat / fe’l)\n• Misollar — o‘zbekcha tarjimasi bilan\n• Lug‘at · 4 xil mashq · namuna javoblar\n\nYuklab oling, mashqlarni yechib ko‘ring. Tushunmagan joyingiz bo‘lsa, izohda yozing 💬\n\n#문법 #PDF"
+  },
+  "answer": {
+    "text": "✅ Reelsdagi savolning javobi — B\n\n이 가방은 예쁜 반면에 무거워요.\n(Bu sumka chiroyli, lekin og‘ir.)\n\n예쁘다 — sifat. Sifatdan keyin -(으)ㄴ 반면에 keladi → 예쁜 반면에\nFe’ldan keyin esa -는 반면에 → 먹는 반면에, 잘하는 반면에\n\n“예쁘는 반면에” — xato ❌\n\nSiz to‘g‘ri topdingizmi? Izohda yozing 👇\n\n#문법"
+  },
+  "quizzes": [
+    {
+      "level": "3급",
+      "source": "STORY 연습문제 · 문법 -(으)ㄴ/는 반면에",
+      "question": "( )에 들어갈 가장 알맞은 것을 고르십시오.\n우리 반 학생들은 대부분 듣기를 ( ) 쓰기는 어려워해요.",
+      "options": ["잘하는 반면에", "잘해서", "잘하려고", "잘하면"],
+      "correct": 0,
+      "explain_short": "Tinglash (yaxshi) ↔ yozish (qiyin) — qarama-qarshi. 잘하다 — fe’l → 잘하는 반면에.",
+      "explain_full": "① 잘하는 반면에 ✅ — tinglash yaxshi, yozish qiyin: ikkita qarama-qarshi tomon.\n② 잘해서 ❌ — sabab bo‘lib qoladi: “tinglashni yaxshi bilgani uchun yozish qiyin” — mantiqsiz.\n③ 잘하려고 ❌ — maqsad (…ish uchun) — ma’no to‘g‘ri kelmaydi.\n④ 잘하면 ❌ — shart (…sa) — bu gap bor faktni aytyapti, shart emas."
+    },
+    {
+      "level": "3급",
+      "source": "STORY 연습문제 · 문법 -(으)ㄴ/는 반면에",
+      "question": "[ ] 부분과 의미가 비슷한 것을 고르십시오.\n이 동네는 [조용한 반면에] 가게가 별로 없다.",
+      "options": ["조용해서", "조용하지만", "조용하도록", "조용하더니"],
+      "correct": 1,
+      "explain_short": "-(으)ㄴ/는 반면에 ≈ -지만 (lekin). Ikkalasi ham qarama-qarshilikni bildiradi.",
+      "explain_full": "① 조용해서 ❌ — sabab: “tinch bo‘lgani uchun do‘kon yo‘q” degan ma’no chiqadi.\n② 조용하지만 ✅ — -지만 ham qarama-qarshilik: ma’nosi eng yaqin.\n③ 조용하도록 ❌ — maqsad / daraja (…sin deb) — boshqa ma’no.\n④ 조용하더니 ❌ — -더니 o‘zingiz ko‘rgan o‘zgarishni aytganda ishlatiladi."
+    },
+    {
+      "level": "3급",
+      "source": "STORY 연습문제 · 문법 -(으)ㄴ/는 반면에",
+      "question": "다음 중 맞는 문장을 고르십시오.",
+      "options": ["이 가방은 예쁘는 반면에 무거워요.", "그 영화는 재미있은 반면에 너무 길어요.", "한국어는 문법이 어려운 반면에 글자는 쉬워요.", "날씨가 좋은 반면에 산책을 합시다."],
+      "correct": 2,
+      "explain_short": "어렵다 → 어려운 (ㅂ o‘zgaradi). Grammatika qiyin ↔ harflar oson — qarama-qarshi.",
+      "explain_full": "① 예쁘는 ❌ — 예쁘다 sifat → 예쁜 반면에.\n② 재미있은 ❌ — 있다/없다 bilan tugasa → 재미있는 반면에.\n③ 어려운 반면에 ✅ — 어렵다 → 어려운 (ㅂ → 우). Grammatika ↔ harflar: qarama-qarshi.\n④ ❌ — bu yerda qarama-qarshilik yo‘q, oxirida -ㅂ시다 (taklif) ham kelmaydi."
+    },
+    {
+      "level": "3급",
+      "source": "STORY 연습문제 · 문법 -(으)ㄴ/는 반면에",
+      "question": "( )에 들어갈 말로 가장 알맞은 것을 고르십시오.\n제 고향은 물가가 싼 반면에 ( ).",
+      "options": ["월급도 적어요", "물건값이 저렴해요", "생활비가 적게 들어요", "시장이 많아요"],
+      "correct": 0,
+      "explain_short": "Narxlar arzon (yaxshi tomoni) ↔ maosh kam (yomon tomoni). 반면에 dan keyin teskari tomon keladi.",
+      "explain_full": "① 월급도 적어요 ✅ — arzon (+) ↔ maosh kam (−): qarama-qarshi.\n② 물건값이 저렴해요 ❌ — “narxlar arzon”ni yana takrorlayapti.\n③ 생활비가 적게 들어요 ❌ — bu ham yaxshi tomon, qarama-qarshilik yo‘q.\n④ 시장이 많아요 ❌ — oldingi gap bilan qarama-qarshi bog‘lanmaydi."
+    }
+  ],
+  "preview": {
+    "text": "👀 Keyingi hafta · Grammatika 02\n\n-(으)ㄴ/는 대신(에)\n“…, lekin buning evaziga …” / “… o‘rniga …”\n\n이 카페는 커피가 비싼 대신에 조용해요.\n— Bu kafeda qahva qimmat, lekin buning evaziga jim-jit.\n\n-(으)ㄴ/는 반면에 bilan farqi nima? 🤔\nKeyingi hafta Reels + PDF bilan tushuntiramiz. Kanalni kuzatib boring!\n\n#문법"
+  }
+}
