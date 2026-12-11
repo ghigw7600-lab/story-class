@@ -1,0 +1,16 @@
+/* 대표 장치: 12주 노선도 (2급역 → 3급역). 선은 로고 파랑, 종점만 빨강, '지금 여기'만 노랑 */
+.metro { margin: 0; --line: #0047A0; }
+.metro ol { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; align-items: center; position: relative; height: 32px; }
+.metro ol::before { content: ""; position: absolute; left: 4px; right: 8px; top: 50%; height: 8px; margin-top: -4px; border-radius: 4px; background: var(--line); }
+.metro li { position: relative; display: grid; place-items: center; width: 12px; }
+.metro .dot { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--line); box-sizing: border-box; }
+.metro li.done .dot { background: var(--line); }
+.metro li.here .dot { width: 20px; height: 20px; border: 4px solid #1D1D1F; background: #F2B705; }
+.metro li.end { width: 20px; }
+.metro li.end .dot { width: 20px; height: 20px; border: 4px solid #CD2E3A; }
+.metro figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 14px; color: #3F4356; }
+.metro figcaption b { font-size: 16px; color: #1D1D1F; white-space: nowrap; }
+.metro figcaption b.to { color: #B3202B; }
+.metro figcaption span { text-align: center; }
+.metro .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+

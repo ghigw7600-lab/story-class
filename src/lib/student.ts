@@ -60,19 +60,33 @@ export function daysLeft(endsOn: string | null) {
   return Math.round(ms / 86400_000);
 }
 
+/** 몇 주차인지 (시작일 기준, 1~12). 시작 전이면 0 */
+export function weekNo(startsOn: string | null) {
+  if (!startsOn) return 0;
+  const days = Math.floor((Date.parse(kstToday() + "T00:00:00Z") - Date.parse(startsOn + "T00:00:00Z")) / 86400_000);
+  return days < 0 ? 0 : Math.min(12, Math.floor(days / 7) + 1);
+}
+
+/** 이번 주 월~토 날짜 (한국 날짜) */
+export function thisWeek() {
+  const t = new Date(kstToday() + "T00:00:00Z");
+  const dow = t.getUTCDay() || 7; // 월=1 … 일=7
+  return Array.from({ length: 6 }, (_, i) => new Date(t.getTime() + (i + 1 - dow) * 86400_000).toISOString().slice(0, 10));
+}
+
 export const fmtMin = (sec: number) => `${Math.max(1, Math.round(sec / 60))}`;
 
 // 공통 문구
 export const S = {
   ko: {
-    tabs: { class: "강의실", test: "모의고사", review: "오답노트", my: "마이페이지" },
+    tabs: { class: "강의실", test: "시험", review: "복습", my: "내 정보" },
     skip: "본문 바로가기", admin: "관리",
     kind: { lesson: "강의", live: "문제풀이", test: "주간 평가" },
     state: { done: "완료", doing: "학습 중", new: "새 수업" },
     min: "분", score: "점수", words: "단어", questions: "문제",
   },
   uz: {
-    tabs: { class: "Dars xonasi", test: "Sinov test", review: "Xatolar", my: "Mening sahifam" },
+    tabs: { class: "Dars xonasi", test: "Test", review: "Takrorlash", my: "Profil" },
     skip: "Asosiy qismga o‘tish", admin: "Boshqaruv",
     kind: { lesson: "Dars", live: "Masala yechish", test: "Haftalik test" },
     state: { done: "Tugatildi", doing: "Davom etmoqda", new: "Yangi dars" },

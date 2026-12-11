@@ -274,7 +274,7 @@ async function sendClasses(chatId: number, from: From, l: L, origin: string) {
   const t = T[l];
   // 수강 중인 학생(과 원장 미리보기)은 바로 강의실 (2026-12-10)
   if (isOwnerId(from.id) || (await isActiveStudent(from.id))) {
-    await tgCall("sendMessage", { chat_id: chatId, text: l === "ko" ? "📘 강의실 — 오늘 수업 · 오답노트 · 내 정보 👇" : "📘 Dars xonasi — bugungi dars, xatolar va mening sahifam 👇", reply_markup: { inline_keyboard: [[{ text: l === "ko" ? "📘 강의실 열기" : "📘 Dars xonasini ochish", web_app: { url: `${origin}/app?to=/class` } }]] } });
+    await tgCall("sendMessage", { chat_id: chatId, text: l === "ko" ? "📘 강의실 — 오늘 수업 · 복습 · 내 정보 👇" : "📘 Dars xonasi — bugungi dars, takrorlash va profil 👇", reply_markup: { inline_keyboard: [[{ text: l === "ko" ? "📘 강의실 열기" : "📘 Dars xonasini ochish", web_app: { url: `${origin}/app?to=/class` } }]] } });
     return;
   }
   const base = origin || SITE_URL;

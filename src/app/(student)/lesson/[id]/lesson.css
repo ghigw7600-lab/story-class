@@ -1,28 +1,63 @@
-/* 매일 수업 화면 (2026-12-10) */
-.dl h1 { font-size: 20px; margin: 4px 0; }
-.dl h2 { font-size: 17px; margin: 28px 0 10px; }
-.dl-eye { font-size: 13px; color: var(--mute); margin: 8px 0 0; }
-.dl-sub { color: var(--mute); margin: 0 0 16px; }
-.dl .lp { margin-top: 16px; }
-.dl-words { margin: 0; display: grid; gap: 8px; }
-.dl-words div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
-.dl-words dt { font-size: 17px; font-weight: 700; }
-.dl-words dd { margin: 4px 0 0; }
-.dl-words .ex { display: block; font-size: 14px; color: var(--mute); margin-top: 4px; }
-.dq ol { list-style: none; margin: 0; padding: 0; }
-.dq-q { font-weight: 600; margin: 0 0 10px; }
-.dq-ch { display: grid; gap: 8px; }
-.dq-b { min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: #fff; font-size: 15px; color: var(--ink); }
-.dq-b:disabled { opacity: 1; }
-.dq-b.ok { border-color: #2f8a4c; background: var(--ok); color: var(--ok-ink); font-weight: 700; }
-.dq-b.no { border-color: #b33; background: var(--bad); }
-.dq-fb { margin: 10px 0 0; font-weight: 600; }
-.dq-fb.ok { color: var(--ok-ink); }
-.dq-fb.no { color: #7a1c1c; }
-.dq-why { display: block; font-weight: 400; color: var(--ink); margin-top: 4px; }
-.dq-sum { font-weight: 700; margin: 12px 0; }
-.dl-ask { margin: 24px 0 40px; padding: 12px 16px; background: #fff; border-left: 3px solid var(--navy); border-radius: 4px; }
-.top a { display: inline-flex; align-items: center; min-height: 44px; }
-.dl-ask p { margin: 0; }
-.dl-ask-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.dl-ask-btns .btn { min-height: 44px; }
+/* 매일 수업 화면 (2026-12-11 개편) — student.css 토큰(.st 안) 사용 */
+.dl-back { margin-bottom: var(--sp-8); font-size: var(--t-14); }
+.dl-back a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+.dl-eye { font-size: var(--t-14); color: var(--label-assist); }
+.st .wrap.dl > h1 { font-size: var(--t-28); font-weight: 700; margin: var(--sp-4) 0 0; }
+.dl-sub { color: var(--label-alt); margin-top: var(--sp-4); }
+.dl .lp { margin-top: var(--sp-24); }
+.dl .panel.empty .dl-lock, .dl-lock { font-size: var(--t-20); font-weight: 700; }
+
+/* 수업 순서 ① 강의 ② 문제 ③ 단어 */
+.dl-steps { margin-top: var(--sp-24); }
+.dl-steps ol { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--sp-8); flex-wrap: wrap; }
+.dl-steps a { display: inline-flex; align-items: center; gap: var(--sp-8); min-height: 44px; padding: 0 var(--sp-16) 0 var(--sp-8); border-radius: var(--r-control);
+  border: 1px solid var(--line-normal); background: var(--bg-normal); color: var(--label-alt) !important; text-decoration: none; font-size: var(--t-14); font-weight: 600; transition: border-color .15s ease; }
+.dl-steps a:hover { border-color: var(--label-assist); }
+.dl-steps .n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--bg-alt); color: var(--label-normal); font-size: var(--t-14); }
+.dl-steps .done .n { background: var(--primary-normal); color: #fff; }
+
+.dl-sec { margin-top: var(--sp-48); }
+.dl-sec > h2 { margin-bottom: var(--sp-16); }
+
+/* 단어 */
+.dl-words { margin: 0; display: grid; }
+.dl-words > div { padding: var(--sp-12) 0; }
+.dl-words > div + div { border-top: 1px solid var(--line-normal); }
+.dl-words dt { font-size: var(--t-20); font-weight: 700; }
+.dl-words dd { margin: var(--sp-4) 0 0; color: var(--label-alt); }
+.dl-words .ex { display: block; font-size: var(--t-14); color: var(--label-assist); margin-top: var(--sp-4); }
+
+/* 문제 (한 번에 한 문제) */
+.dq-top { display: flex; align-items: center; gap: var(--sp-12); font-size: var(--t-14); color: var(--label-assist); font-weight: 600; }
+.dq-top .bar { flex: 1; }
+.dq-q { font-size: var(--t-20); font-weight: 600; line-height: 1.5; margin-top: var(--sp-16); }
+.dq-q:focus { outline: none; }
+.dq-ch { display: grid; gap: var(--sp-8); margin-top: var(--sp-16); }
+.dq-b { display: flex; align-items: flex-start; gap: var(--sp-12); min-height: 48px; padding: var(--sp-12) var(--sp-16); text-align: left; border-radius: var(--r-control);
+  border: 1px solid var(--line-normal); background: var(--bg-normal); font: inherit; font-size: var(--t-16); color: var(--label-normal); cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.dq-b:hover:not(:disabled) { border-color: var(--primary-normal); background: var(--primary-weak); }
+.dq-b:disabled { cursor: default; opacity: 1; }
+.dq-k { flex: none; width: 24px; font-weight: 700; color: var(--label-assist); }
+.dq-b.ok { border-color: var(--green-30); background: var(--green-95); color: var(--green-30); font-weight: 600; }
+.dq-b.no { border-color: var(--red-30); background: var(--red-95); color: var(--red-30); }
+.dq-b.ok .dq-k, .dq-b.no .dq-k { color: inherit; }
+.dq-fb { margin-top: var(--sp-16); font-weight: 700; }
+.dq-fb.ok { color: var(--green-30); }
+.dq-fb.no { color: var(--red-30); }
+.dq-why { display: block; font-weight: 400; color: var(--label-alt); margin-top: var(--sp-4); }
+.dq-next { margin-top: var(--sp-24); width: 100%; }
+@media (min-width: 641px) { .dq-next { width: auto; } }
+
+/* 결과 */
+.dq-res-h { font-size: var(--t-14); color: var(--label-assist); font-weight: 600; }
+.dq-score { margin-top: var(--sp-8); line-height: 1; }
+.dq-score b { font-size: var(--t-40); font-weight: 700; letter-spacing: -0.02em; }
+.dq-score span { font-size: var(--t-20); color: var(--label-assist); font-weight: 600; }
+.dq-res-p { margin-top: var(--sp-12); color: var(--label-alt); }
+.dq-res .btns { align-items: center; }
+.dq-text { min-height: 44px; padding: 0 var(--sp-8); background: none; border: 0; font: inherit; font-size: var(--t-16); font-weight: 600; color: var(--primary-normal); cursor: pointer; }
+
+/* 질문하기 */
+.dl-ask { padding-bottom: var(--sp-16); }
+.dl-ask p { color: var(--label-alt); }
+.dl-ask .btns { margin-top: var(--sp-16); }

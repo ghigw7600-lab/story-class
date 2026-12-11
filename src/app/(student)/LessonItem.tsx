@@ -2,7 +2,7 @@ import Link from "next/link";
 import { KIND_KO, KIND_UZ, type DailyLesson } from "@/lib/daily";
 import { lessonState, fmtMin, S, type Progress, type SLang } from "@/lib/student";
 
-// 수업 카드 한 장 (강의실 목록 · 모의고사의 주간 평가). 카드 전체가 링크. 잠김이면 링크 없음.
+// 수업 카드 한 장 (강의실 놓친 수업 · 시험의 주간 평가). 카드 전체가 링크. 잠김이면 링크 없음.
 export default function LessonItem({ d, p, L, locked }: { d: DailyLesson; p?: Progress; L: SLang; locked?: boolean }) {
   const t = S[L];
   const { state, pct, dur, score } = lessonState(d, p);

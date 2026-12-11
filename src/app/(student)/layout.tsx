@@ -4,7 +4,7 @@ import { myClass, sLang, S } from "@/lib/student";
 import StudentNav from "./StudentNav";
 import "./student.css";
 
-// 학생 화면 틀 (2026-12-10): PC는 위쪽 탭, 휴대폰은 아래 고정 탭 — 강의실 · 모의고사 · 오답노트 · 마이페이지
+// 학생 화면 틀 (2026-12-10): PC는 위쪽 탭, 휴대폰은 아래 고정 탭 — 강의실 · 시험 · 복습 · 내 정보
 export default async function StudentLayout({ children }: { children: React.ReactNode }) {
   const me = await getMe();
   const L = me ? sLang(me) : "uz";

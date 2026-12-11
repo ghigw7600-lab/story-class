@@ -176,6 +176,7 @@
 .s-top h1 { font-size: var(--t-28); font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; white-space: pre-line; text-wrap: balance; }
 .s-top .lead { color: var(--label-alt); margin-top: var(--sp-12); max-width: 34em; }
 @media (max-width: 640px) { .s-top { padding-top: var(--sp-24); } .s-top .lead { font-size: var(--t-14); } }
+.s-top-metro { margin-top: var(--sp-8); }
 .s-top-level { margin-top: var(--sp-8); }
 .s-top .s-link { display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 768px) { .s-top { padding: var(--sp-48) 0 var(--sp-96); } .s-top h1 { font-size: var(--t-40); } }
@@ -185,22 +186,6 @@
   .s-top-player { grid-column: 2; grid-row: 1 / span 2; }
   .s-top-line { grid-column: 1; grid-row: 2; }
 }
-
-/* 대표 장치: 12주 노선도 (2급역 → 3급역). 선은 로고 파랑, 종점만 빨강, '지금 여기'만 노랑 */
-.s-metro { margin: var(--sp-8) 0 0; --line: var(--primary-normal); }
-.s-metro ol { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; align-items: center; position: relative; height: 32px; }
-.s-metro ol::before { content: ""; position: absolute; left: 4px; right: 8px; top: 50%; height: 8px; margin-top: -4px; border-radius: 4px; background: var(--line); }
-.s-metro li { position: relative; display: grid; place-items: center; width: 12px; }
-.s-metro .dot { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--line); box-sizing: border-box; }
-.s-metro li.done .dot { background: var(--line); }
-.s-metro li.here .dot { width: 20px; height: 20px; border: 4px solid var(--label-normal); background: #F2B705; }
-.s-metro li.end { width: 20px; }
-.s-metro li.end .dot { width: 20px; height: 20px; border: 4px solid #CD2E3A; }
-.s-metro figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-8); margin-top: var(--sp-8); font-size: var(--t-14); color: var(--label-alt); }
-.s-metro figcaption b { font-size: var(--t-16); color: var(--label-normal); white-space: nowrap; }
-.s-metro figcaption b.to { color: #B3202B; }
-.s-metro figcaption span { text-align: center; }
-.s-metro .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* 하루 수업: 순서가 의미 있는 3단계 → 가로 줄 하나로 잇기 */
 .s-day { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-24); }

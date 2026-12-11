@@ -6,7 +6,7 @@ import type { Lesson } from "@/lib/lesson";
 import sample from "../../../../public/lessons/topik1-g01/lesson.json";
 import V from "../V";
 import { day } from "./fmt";
-import MetroLine from "./MetroLine";
+import MetroLine from "@/components/MetroLine";
 
 // Story TOPIK 첫 화면 (2026-12-11 개편) — 방향: '2급역 → 3급역 노선도'를 위트 한 스푼으로, 나머지는 차분한 교육 사이트.
 // 기준 문서: PRODUCT.md · .impeccable/surfaces/src-app-site-views-home-tsx.md
@@ -133,7 +133,7 @@ export default async function Home({ lang }: { lang: Lang }) {
             />
           </div>
           <div className="s-top-line">
-            <MetroLine from={t.line.from} to={t.line.to} label={t.line.label} here={t.line.here} />
+            <MetroLine className="s-top-metro" from={t.line.from} to={t.line.to} label={t.line.label} here={t.line.here} />
             <p className="s-top-level"><Link className="s-link" href={`${p}/level`}>{t.level}</Link></p>
           </div>
         </div>
