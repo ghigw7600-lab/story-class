@@ -11,6 +11,6 @@ export async function GET(req: Request) {
   if (!cronOk(req)) return NextResponse.json({ ok: false, error: "CRON_SECRET이 없거나 맞지 않아요" }, { status: 401 });
   const result = await postDaily(new URL(req.url).origin);
   // 검수 전이라 못 올렸으면 대표에게 알림
-  if (result.some((r) => r.includes("검수"))) await mgrNotify(`📘 ${result.join("\n")}\n관리 화면 [📘 수업]에서 승인하면 바로 올릴 수 있어요.`);
+  if (result.some((r) => r.includes("검수"))) await mgrNotify(`📘 ${result.join("\n")}\n관리 화면 수업 › 매일 수업에서 승인하면 바로 올릴 수 있어요.`);
   return NextResponse.json({ ok: true, result });
 }

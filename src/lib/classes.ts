@@ -43,7 +43,6 @@ export function warnings(c: ClassRow, students: number, today: string): string[]
   if (c.status === "closed" || c.status === "cancelled") return [];
   const w: string[] = [];
   if (!c.teacher_tg) w.push("강사 없음");
-  if (!c.zoom_url) w.push("Zoom 없음");
   if (!c.days.length || !c.start_time) w.push("요일·시간 없음");
   if (c.status === "open" && c.enroll_end && c.enroll_end < today) w.push("신청 마감일 지남");
   if ((c.status === "open" || c.status === "waitlist") && c.starts_on && c.min_students && students < c.min_students) {

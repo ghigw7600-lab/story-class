@@ -123,7 +123,8 @@
 .kpi .v.warn { color: #b54708; }
 .q-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 40px 0 16px; }
 .q-head h2 { margin: 0; }
-.adm h2 .n, .seg .n { font-weight: 500; color: var(--label-assist); margin-left: 4px; }
+.adm h2 .n, .seg .n, .next-fold .n { font-weight: 500; color: var(--label-assist); margin-left: 8px; }
+.adm h2 .n { font-size: 16px; }
 .queue { list-style: none; margin: 0; padding: 0; background: var(--bg-normal); border: 1px solid var(--line-normal); border-radius: var(--r-card); overflow: hidden; }
 .queue li + li { border-top: 1px solid var(--line-normal); }
 .queue a { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 16px; min-height: 56px; padding: 12px 24px; color: var(--label-normal) !important; text-decoration: none; transition: background-color .15s ease; }
@@ -159,6 +160,20 @@
 .set-name { flex-basis: 100%; }
 .adm .set-more { margin-top: 32px; }
 .adm p.chip { display: inline-block; margin: 0 8px 8px 0; }
+
+/* 자동 운영: 켜고 끄는 상태 목록 · 접는 미리보기 */
+.set-list { list-style: none; margin: 0; padding: 0; background: var(--bg-normal); border: 1px solid var(--line-normal); border-radius: var(--r-card); }
+.set-list li { display: flex; align-items: center; gap: 16px; padding: 16px 24px; }
+.set-list li + li { border-top: 1px solid var(--line-normal); }
+.set-list .muted { margin: 4px 0 0; }
+@media (max-width: 640px) { .set-list li { flex-wrap: wrap; padding: 16px; } }
+.adm .st-note { margin-top: 8px; }
+.now-btns { flex-wrap: wrap; }
+.next-fold { margin-top: 8px; background: var(--bg-normal); border: 1px solid var(--line-normal); border-radius: var(--r-card); padding: 0 24px; }
+.next-fold > summary { font-weight: 700; cursor: pointer; }
+.next-fold[open] { padding-bottom: 16px; }
+.next-fold .card { border: 0; border-top: 1px solid var(--line-normal); border-radius: 0; padding: 16px 0; margin: 0; background: none; }
+@media (max-width: 640px) { .next-fold { padding: 0 16px; } }
 
 /* ── 숫자 칸 ── */
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }

@@ -23,7 +23,11 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
   const { m } = await searchParams;
   const sb = db();
   const today = kstToday();
-  const week = new Date(Date.parse(today + "T00:00:00Z") + 7 * 86400_000).toISOString().slice(0, 10);
+  const week = new Date(Date.parse(today + "T00:00:00Z") + 9 * 86400_000).toISOString().slice(0, 10);
+  // 다음 주 월~토 (수업은 전 주 금요일에 만들어 검수 — CLAUDE.md)
+  const dow = new Date(today + "T00:00:00Z").getUTCDay() || 7;
+  const nMon = new Date(Date.parse(today + "T00:00:00Z") + (8 - dow) * 86400_000).toISOString().slice(0, 10);
+  const nSat = new Date(Date.parse(nMon + "T00:00:00Z") + 5 * 86400_000).toISOString().slice(0, 10);
   const [{ data: classes }, { data: pend }, count, { data: leads, count: leadN }, { data: dl }] = await Promise.all([
     sb.from("classes").select(CLASS_COLS).not("status", "in", "(closed,cancelled)"),
     sb.from("enrollments").select("id,tg_id,status,class_id").in("status", ["applied", "proof"]).order("created_at"),
@@ -39,7 +43,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
   const { data: ppl } = ids.length ? await sb.from("people").select("tg_id,passport_name,tg_name").in("tg_id", ids) : { data: [] };
   const pname = new Map(((ppl ?? []) as { tg_id: number; passport_name: string | null; tg_name: string | null }[]).map((p) => [p.tg_id, p.passport_name || p.tg_name || String(p.tg_id)]));
   const days = (dl ?? []) as { id: number; publish_date: string; status: string; title_ko: string; kind: string }[];
-  const drafts = days.filter((d) => d.status === "draft");
+  const drafts = days.filter((d) => d.status === "draft" && d.publish_date <= new Date(Date.parse(today + "T00:00:00Z") + 7 * 86400_000).toISOString().slice(0, 10));
   const todayD = days.find((d) => d.publish_date === today);
   const tk = zoned("Asia/Tashkent").date;
   const fix = cls.map((c) => { const n = count(c.id); return { c, w: warnings(c, n.active + n.pending, tk) }; }).filter((x) => x.w.length && x.c.status !== "draft");
@@ -47,6 +51,8 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
   // 처리할 일: 급한 순 — 오늘 수업 검수 → 입금 확인 → 다른 날 수업 검수 → 반 → 관심 학생
   const tasks: Task[] = [];
   if (todayD?.status === "draft") tasks.push({ href: "/admin/lessons", kind: "수업 검수", text: `오늘 ${dayKo(today)} ${todayD.title_ko}`, meta: "19:00 전에 승인" });
+  const nextN = days.filter((d) => d.publish_date >= nMon && d.publish_date <= nSat).length;
+  if (dow >= 4 && nextN < 6) tasks.push({ href: "/admin/lessons", kind: "수업 만들기", text: `다음 주 ${dayKo(nMon)}~${dayKo(nSat)} 수업 ${nextN}/6개`, meta: dow === 5 ? "오늘(금) 만들 차례" : dow === 4 ? "내일(금) 만들 차례" : dow === 6 ? "늦어도 내일까지" : "내일 첫 수업 — 오늘 꼭" });
   for (const p of pending) {
     const c = cmap.get(p.class_id)!;
     const free = c.kind === "free";
