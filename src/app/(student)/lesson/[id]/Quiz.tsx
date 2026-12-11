@@ -6,7 +6,8 @@ import { saveScore } from "./actions";
 
 // 문제 — 한 번에 한 문제 (2026-12-11 개편). 고르면 바로 정답·이유 → [다음 문제] → 끝나면 점수 저장·요약.
 // 이미 다 푼 수업은 요약부터 보여 주고 [다시 풀기]를 둔다.
-export default function Quiz({ lessonId, questions, lang, prev }: { lessonId: number; questions: Question[]; lang: "uz" | "ko"; prev?: number[] | null }) {
+// next = 결과 화면의 다음 단계 버튼 (문제 먼저 → 강의, 2026-12-11 대표)
+export default function Quiz({ lessonId, questions, lang, prev, next }: { lessonId: number; questions: Question[]; lang: "uz" | "ko"; prev?: number[] | null; next?: { href: string; label: string } }) {
   const N = questions.length;
   const solved = !!prev && prev.length >= N && prev.slice(0, N).every((p) => p >= 0);
   const [picks, setPicks] = useState<number[]>(() => (solved ? prev!.slice(0, N) : questions.map(() => -1)));
@@ -46,7 +47,8 @@ export default function Quiz({ lessonId, questions, lang, prev }: { lessonId: nu
         <p className="dq-score"><b>{s}</b><span> / {N}</span></p>
         <p className="dq-res-p">{s === N ? L.good : L.soso}</p>
         <div className="btns">
-          {s < N ? <Link className="st-btn" href="/review">{L.review}</Link> : null}
+          {next ? <a className="st-btn primary" href={next.href}>{next.label}</a> : null}
+          {s < N && !next ? <Link className="st-btn" href="/review">{L.review}</Link> : null}
           <button type="button" className="dq-text" onClick={restart}>{L.again}</button>
         </div>
       </div>

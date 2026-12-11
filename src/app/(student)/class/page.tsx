@@ -85,7 +85,7 @@ export default async function ClassRoom({ searchParams }: { searchParams: Promis
         <div className="btns"><Link className="st-btn primary" href="/home">{g.none.cta}</Link><Link className="st-btn" href={L === "uz" ? "/uz?home=1" : "/?home=1"}>{g.none.alt}</Link></div>
       </section>
     );
-    return (<>{head}{panel}</>);
+    return (<><div className="pg-h"><h1>{t.h}</h1><p>{t.sub(0)}</p></div>{panel}</>);
   }
 
   if (!lessons.length) {

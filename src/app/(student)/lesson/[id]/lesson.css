@@ -4,10 +4,10 @@
 .dl-eye { font-size: var(--t-14); color: var(--label-assist); }
 .st .wrap.dl > h1 { font-size: var(--t-28); font-weight: 700; margin: var(--sp-4) 0 0; }
 .dl-sub { color: var(--label-alt); margin-top: var(--sp-4); }
-.dl .lp { margin-top: var(--sp-24); }
+.dl .lp { margin-top: 0; }
 .dl .panel.empty .dl-lock, .dl-lock { font-size: var(--t-20); font-weight: 700; }
 
-/* 수업 순서 ① 강의 ② 문제 ③ 단어 */
+/* 수업 순서 ① 문제 ② 강의 ③ 단어 (2026-12-11) */
 .dl-steps { margin-top: var(--sp-24); }
 .dl-steps ol { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--sp-8); flex-wrap: wrap; }
 .dl-steps a { display: inline-flex; align-items: center; gap: var(--sp-8); min-height: 44px; padding: 0 var(--sp-16) 0 var(--sp-8); border-radius: var(--r-control);
@@ -18,6 +18,9 @@
 
 .dl-sec { margin-top: var(--sp-48); }
 .dl-sec > h2 { margin-bottom: var(--sp-16); }
+.dl-sec.dl-first { margin-top: var(--sp-32); }
+.dl-sec > h2 + .dl-lead { margin: calc(var(--sp-8) * -1) 0 var(--sp-16); color: var(--label-alt); }
+.dl-lead a { font-weight: 600; white-space: nowrap; }
 
 /* 단어 */
 .dl-words { margin: 0; display: grid; }
