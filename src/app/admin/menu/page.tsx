@@ -19,7 +19,7 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
       <div className="wrap">
         {m && <div className="notice ok">{m}</div>}
         {e && <div className="notice err">{e}</div>}
-        <h1>채널 메뉴 ({CHANNEL})</h1>
+        <h1>채널 고정 메뉴</h1>
         <p className="muted">채널에 처음 들어온 학생이 가장 먼저 보는 고정 글이에요. 시험 접수는 우즈벡(topiktashkec.uz)과 한국(topik.go.kr) 접수처가 달라서 버튼을 나눴어요. 우즈벡어 문구는 현지인 확인 필요.</p>
         <div className="card">
           <p style={{ whiteSpace: "pre-wrap", margin: 0 }}>{menuText()}</p>

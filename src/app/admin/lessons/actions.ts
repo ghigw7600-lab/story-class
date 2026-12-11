@@ -74,23 +74,27 @@ export async function postNow() {
 }
 
 // 반 비공개 그룹 번호 (그룹에 봇을 관리자로 넣은 뒤, -100… 으로 시작하는 번호)
+
+// 연락처·그룹방은 설정 화면으로 옮김 (2026-12-11)
+const toSettings = (q: string) => { revalidatePath("/admin/settings"); redirect(`/admin/settings?${q}`); };
+
 export async function setGroup(f: FormData) {
   await requireOwner();
   const id = str(f, "class_id");
   const g = str(f, "group_chat_id");
   const link = str(f, "group_link");
-  if (g && !/^-\d{5,20}$/.test(g)) back("e=" + encodeURIComponent("그룹 번호는 -100으로 시작하는 숫자예요"));
-  if (link && !/^https:\/\/t\.me\/\S+$/.test(link)) back("e=" + encodeURIComponent("초대 링크는 https://t.me/ 로 시작해요"));
+  if (g && !/^-\d{5,20}$/.test(g)) toSettings("e=" + encodeURIComponent("그룹 번호는 -100으로 시작하는 숫자예요"));
+  if (link && !/^https:\/\/t\.me\/\S+$/.test(link)) toSettings("e=" + encodeURIComponent("초대 링크는 https://t.me/ 로 시작해요"));
   await db().from("classes").update({ group_chat_id: g ? Number(g) : null, group_link: link || null }).eq("id", id);
-  back("m=group");
+  toSettings("m=group");
 }
 
 // 학생이 1:1로 질문할 원장 개인 텔레그램 아이디 (봇이 대신 전달하지 않음)
 export async function setContact(f: FormData) {
   const me = await requireOwner();
   const u = str(f, "direct_contact").replace(/^@/, "").replace(/^https:\/\/t\.me\//, "");
-  if (u && !/^[A-Za-z0-9_]{5,32}$/.test(u)) back("e=" + encodeURIComponent("텔레그램 아이디는 영문·숫자·_ 5~32자예요"));
+  if (u && !/^[A-Za-z0-9_]{5,32}$/.test(u)) toSettings("e=" + encodeURIComponent("텔레그램 아이디는 영문·숫자·_ 5~32자예요"));
   await setSetting("direct_contact", u);
   await logEvent(me.tg_id, "settings", "direct_contact", u || "(비움)");
-  back("m=contact");
+  toSettings("m=contact");
 }

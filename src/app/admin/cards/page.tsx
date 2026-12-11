@@ -91,7 +91,7 @@ export default async function CardsAdmin({ searchParams }: { searchParams: Promi
         {error && <div className="notice err">카드 표가 아직 없어요 — Supabase SQL Editor에서 <b>0004_daily_cards.sql</b>을 실행해 주세요.</div>}
         {!hasClaude() && <div className="notice err">ANTHROPIC_API_KEY가 없어서 초안을 못 만들어요 — Vercel 환경변수에 넣어 주세요.</div>}
 
-        <h1>🌅 아침 카드</h1>
+        <h1>아침 카드</h1>
         <div className="card">
           <p className="muted" style={{ marginTop: 0 }}>
             매일 아침 타슈켄트 10시(한국 오후 2시쯤)에 승인된 <b>오늘의 표현</b> 카드 1장, 화·금요일엔 <b>참여 투표</b> 1개도 함께 올라가요.

@@ -51,7 +51,7 @@ export default async function ExamsAdmin({ searchParams }: { searchParams: Promi
         {ok && <div className="notice ok">{ok}</div>}
         {error && <div className="notice err">시험 표가 아직 없거나 새 칸이 없어요 — Supabase SQL Editor에서 <b>0005</b>, <b>0006_exam_confirm.sql</b>을 실행해 주세요.</div>}
 
-        <h1>📅 시험 일정 캠페인</h1>
+        <h1>시험 일정</h1>
         <div className="card">
           <p className="muted" style={{ margin: 0 }}>
             시험 날짜를 넣어 두면 매일 아침(타슈켄트 10시) 그날에 맞는 글이 자동으로 올라가요:

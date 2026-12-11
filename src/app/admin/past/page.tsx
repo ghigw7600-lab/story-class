@@ -24,7 +24,7 @@ export default async function PastAdmin({ searchParams }: { searchParams: Promis
         {m && <div className="notice ok">{m}</div>}
         {e && <div className="notice err">{e}</div>}
         {error && <div className="notice err">Supabase에서 <b>0010_past.sql</b>을 먼저 실행해 주세요.</div>}
-        <h1>📝 기출 1문제 해설</h1>
+        <h1>기출 해설</h1>
         <div className="card">
           <p style={{ marginTop: 0 }}>공개 기출(국립국제교육원)에서 <b>한 문제씩</b> 잘라 출처와 함께 올려요. 화·목 14시(한국 18시) 문제 → 같은 날 20시(한국 자정) 정답·해설.</p>
           <p className="muted">파일 원본은 <b>비공개 보관 채널</b>에만 두고, 그 채널 주소는 학생에게 알리지 않아요.</p>

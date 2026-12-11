@@ -140,7 +140,7 @@ export async function confirmPayment(f: FormData) {
   await db().from("bot_users").update({ lead_stage: "placed" }).eq("tg_id", e.tg_id);
   await notifyStudent(e.tg_id, `✅ To'lov tasdiqlandi · Оплата подтверждена\n${name}\n\nDars vaqtida "Darsga kirish" tugmasini bosing.\nВо время урока нажмите «Войти на урок».`, await origin());
   revalidatePath("/admin");
-  redirect(str(f, "back") || "/admin?m=confirmed");
+  redirect(str(f, "back") || "/admin/students?m=confirmed");
 }
 
 // [✔ 승인] (무료반) — 급수·성격 확인 뒤
@@ -155,7 +155,7 @@ export async function approveFree(f: FormData) {
   await db().from("bot_users").update({ lead_stage: "placed" }).eq("tg_id", e.tg_id);
   await notifyStudent(e.tg_id, MSG_APPROVED(name), await origin());
   revalidatePath("/admin");
-  redirect(str(f, "back") || "/admin?m=approved");
+  redirect(str(f, "back") || "/admin/students?m=approved");
 }
 
 export async function dropEnrollment(f: FormData) {

@@ -33,7 +33,7 @@ export default async function LibraryAdmin({ searchParams }: { searchParams: Pro
         {e && <div className="notice err">{e}</div>}
         {error && <div className="notice err">도서관 표가 아직 없어요 — Supabase SQL Editor에서 <b>0007_bot_library.sql</b>을 실행하고, 맨 위 [🤖 봇 연결]을 한 번 눌러 주세요.</div>}
 
-        <h1>📦 봇 자료실 (@{BOT_USERNAME || "storykorean_bot"})</h1>
+        <h1>봇 자료실</h1>
         <div className="row">
           <div className="card grow"><div className="muted">봇을 연 사람</div><b style={{ fontSize: 28 }}>{users.count ?? 0}명</b><div className="muted">최근 7일 +{week.count ?? 0}</div></div>
           <div className="card grow"><div className="muted">채널 구독 확인됨</div><b style={{ fontSize: 28 }}>{subs.count ?? 0}명</b></div>

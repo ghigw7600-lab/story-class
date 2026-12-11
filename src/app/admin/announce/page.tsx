@@ -20,7 +20,7 @@ export default async function AnnounceAdmin({ searchParams }: { searchParams: Pr
       <div className="wrap wide">
         {sp.m && <div className="notice ok">{sp.m}</div>}
         {sp.e && <div className="notice err">{sp.e}</div>}
-        <h1>📣 공지 올리기</h1>
+        <h1>공지 올리기</h1>
         <p className="muted">그림 카드 + 글 + 버튼을 채널(@storytopik)에 한 번에 올리고, 원하면 맨 위에 고정해요. 지금 수업 대기 명단: <b>{wait ?? 0}명</b></p>
 
         {follow?.text && (

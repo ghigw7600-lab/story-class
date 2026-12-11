@@ -54,7 +54,7 @@ export default async function Classes() {
       <AdminTop />
       <div className="wrap wide">
         <div className="row">
-          <h1 className="grow">📚 반</h1>
+          <h1 className="grow">반</h1>
           <Link href="/admin/classes/new" className="btn primary">+ 새 반</Link>
         </div>
         <p className="muted">관심 학생(대기 명단) {leads ?? 0}명 · <Link href="/admin/leads">🙋 관심 학생 보기</Link></p>

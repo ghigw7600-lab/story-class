@@ -66,7 +66,7 @@ export default async function NewsAdmin({ searchParams }: { searchParams: Promis
         {error && <div className="notice err">소식 표가 아직 없어요 — Supabase SQL Editor에서 <b>0003_news.sql</b>을 실행해 주세요.</div>}
         {!hasClaude() && <div className="notice err">ANTHROPIC_API_KEY가 없어서 요약을 못 해요 — Vercel 환경변수에 넣고 다시 배포해 주세요.</div>}
 
-        <h1>📰 채널 소식 (확인 후 게시)</h1>
+        <h1>채널 소식</h1>
         <div className="card">
           <p className="muted" style={{ marginTop: 0 }}>
             매일 한국 낮 12시쯤 자동으로 소식을 모아 Claude가 우즈벡어 초안을 만들고 봇으로 알려 드려요.

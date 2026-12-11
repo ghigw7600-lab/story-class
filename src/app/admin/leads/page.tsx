@@ -44,7 +44,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
     <>
       <AdminTop />
       <div className="wrap wide">
-        <h1>🙋 관심 학생</h1>
+        <h1>관심 학생</h1>
         <p className="muted">채널 공지·모집 글의 [Navbatga yozilish]나 봇 [🎓 수업]으로 들어와 대기 명단에 오른 학생이에요. 봇이 급수와 원하는 수업을 버튼으로 물어봐요. 거절·폐강된 학생도 여기로 돌아와요.</p>
         {m && MSG[m] && <div className={`notice ${MSG[m][1]}`}>{MSG[m][0]}</div>}
         <Chips k="stage" opts={[["open", "할 일 (새로 옴·연락함)"], ["placed", "반에 넣음"], ["lost", "놓침"], ["", "전체"]]} />
@@ -56,7 +56,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
           <div key={u.tg_id} className="card">
             <div className="row">
               <b>{u.first_name ?? u.tg_id}</b>
-              {u.username ? <a href={`https://t.me/${u.username}`} target="_blank">@{u.username} 💬</a> : <span className="muted">아이디 없음 · {u.tg_id}</span>}
+              {u.username ? <a href={`https://t.me/${u.username}`} target="_blank">@{u.username}</a> : <span className="muted">아이디 없음 · {u.tg_id}</span>}
               <span className="chip">{LEVEL(u.topik_level)}</span>
               <span className="chip">{u.want ? WANT[u.want] : "원하는 수업 ?"}</span>
               <span className="grow" />

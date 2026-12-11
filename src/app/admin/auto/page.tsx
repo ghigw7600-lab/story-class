@@ -112,7 +112,7 @@ export default async function AutoAdmin({ searchParams }: { searchParams: Promis
         {e && <div className="notice err">{e}</div>}
         {error && <div className="notice err">새 표가 아직 없어요 — Supabase SQL Editor에서 <b>0008_autopilot.sql</b>을 실행해 주세요.</div>}
 
-        <h1>⚙️ 자동 운영</h1>
+        <h1>자동 운영</h1>
         <div className="card">
           <div className="row">
             <div className="grow">
