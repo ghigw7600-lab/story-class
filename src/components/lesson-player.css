@@ -95,6 +95,6 @@
   .lp-board { aspect-ratio: 16/10; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lp *, .lp *::before, .lp *::after { animation: none !important; transition: none !important; }
+  .lp *, .lp *::before, .lp *::after { animation: none !important; transition-property: color, background-color, border-color, outline-color, opacity, visibility !important; transition-duration: .15s !important; transition-delay: 0s !important; }
   .lp .ln { clip-path: none; }
 }

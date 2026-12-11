@@ -5,18 +5,16 @@ import type { Lang } from "@/lib/site";
 
 const ITEMS: Record<Lang, { href: string; label: string }[]> = {
   ko: [
-    { href: "/about", label: "학원 소개" },
+    { href: "/#day", label: "수업 방식" },
+    { href: "/#price", label: "수강료" },
     { href: "/level", label: "수준 테스트" },
-    { href: "/courses", label: "교습과정·교습비" },
-    { href: "/teachers", label: "강사 소개" },
-    { href: "/courses#refund", label: "환불 기준" },
+    { href: "/about", label: "학원 소개" },
   ],
   uz: [
-    { href: "/uz/about", label: "Biz haqimizda" },
+    { href: "/uz#day", label: "Dars qanday" },
+    { href: "/uz#price", label: "Narx" },
     { href: "/uz/level", label: "Daraja testi" },
-    { href: "/uz/courses", label: "Dastur va narx" },
-    { href: "/uz/teachers", label: "O‘qituvchilar" },
-    { href: "/uz/courses#refund", label: "Pulni qaytarish" },
+    { href: "/uz/about", label: "Biz haqimizda" },
   ],
 };
 

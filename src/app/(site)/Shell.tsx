@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { SITE, botLink, type Lang } from "@/lib/site";
+import { SITE, type Lang } from "@/lib/site";
 import Nav from "./Nav";
 import V from "./V";
 
 const T = {
   ko: {
-    skip: "본문 바로가기", cta: "수강 신청", terms: "이용약관", privacy: "개인정보처리방침", refund: "환불 기준", login: "수강생 로그인",
+    skip: "본문 바로가기", cta: "수강 신청", courses: "교습과정·교습비", teachers: "강사 소개", terms: "이용약관", privacy: "개인정보처리방침", refund: "환불 기준", login: "수강생 로그인",
     reg: "학원 등록번호", regPending: `등록 신청 중 (${SITE.office})`, founder: "설립·운영자", biz: "상호", bizNo: "사업자등록번호",
     addr: "주소", phone: "전화", email: "이메일", officer: "개인정보 보호책임자", koOnly: "",
   },
   uz: {
-    skip: "Asosiy qismga o‘tish", cta: "Darsga yozilish", terms: "Foydalanish shartlari", privacy: "Shaxsiy ma’lumotlar siyosati", refund: "Pulni qaytarish", login: "O‘quvchi kabineti",
+    skip: "Asosiy qismga o‘tish", cta: "Darsga yozilish", courses: "Dastur va narx", teachers: "O‘qituvchilar", terms: "Foydalanish shartlari", privacy: "Shaxsiy ma’lumotlar siyosati", refund: "Pulni qaytarish", login: "O‘quvchi kabineti",
     reg: "Ro‘yxat raqami", regPending: "Ro‘yxatdan o‘tkazish jarayonida", founder: "Rahbar", biz: "Kompaniya", bizNo: "Biznes raqami",
     addr: "Manzil", phone: "Telefon", email: "Email", officer: "Ma’lumotlar uchun mas’ul", koOnly: " (koreys tilida)",
   },
@@ -32,7 +32,7 @@ export default function Shell({ lang, children }: { lang: Lang; children: React.
             <img src="/brand/logo-h.svg" width="124" height="32" alt={SITE.brand} />
           </Link>
           <Nav lang={lang} />
-          <a className="s-btn sm s-login" href={botLink("start")}>{t.cta}</a>
+          <a className="s-btn sm s-login" href={`${home}#price`}>{t.cta}</a>
         </div>
       </header>
 
@@ -44,6 +44,8 @@ export default function Shell({ lang, children }: { lang: Lang; children: React.
           <div className="s-foot-top">
             <span className="name"><V v={name} need="학원 이름" /></span>
             <div className="links">
+              <Link href={`${p}/courses`}>{t.courses}</Link>
+              <Link href={`${p}/teachers`}>{t.teachers}</Link>
               <Link href="/terms" hrefLang="ko">{t.terms}{t.koOnly}</Link>
               <Link href="/privacy" hrefLang="ko" className="strong">{t.privacy}{t.koOnly}</Link>
               <Link href={`${p}/courses#refund`}>{t.refund}</Link>

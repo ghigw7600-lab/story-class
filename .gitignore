@@ -5,3 +5,8 @@ node_modules
 *.tsbuildinfo
 next-env.d.ts
 seed-private/
+
+# Impeccable 작업용 캡처·선택 페이지 (공유 대상 아님)
+.impeccable/review/
+.impeccable/decision/
+.impeccable/mocks/

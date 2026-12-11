@@ -1,0 +1,764 @@
+{
+ "title": "Story TOPIK 학생 화면 — 현재(as-is)",
+ "device": "mobile",
+ "start": "home",
+ "plan_rules": {
+  "forbidden_terms": {
+   "공식 시험": "실전형 모의고사",
+   "3분 테스트": "20문항 · 약 6분",
+   "Darslar": "강의실"
+  },
+  "notes": [
+   "관리자 입구는 학생 화면에 두지 않는다 (동료 사이트 문제)",
+   "결제 3단계는 로그인 전에 보여 준다 (동료 사이트 이탈 지점)",
+   "학생 화면 글자 14px 이상, 누르는 곳 44px 이상",
+   "한 화면 한 언어 (우즈벡어 화면에 한국어 버튼 섞지 않기, 수업 본문 한국어는 예외)"
+  ]
+ },
+ "flows": [
+  {
+   "id": "01",
+   "title": "방문자 → 신청",
+   "desc": "공개 홈에서 가격 버튼을 누르면 로그인 → /home(신청 폼)으로 간다. 결제 단계는 로그인 뒤에야 보인다.",
+   "screens": [
+    {
+     "id": "home",
+     "title": "공개 홈 (/uz)",
+     "purpose": "Story TOPIK 소개와 가격",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "홈",
+         "to": "home"
+        },
+        {
+         "label": "수업",
+         "to": "courses"
+        },
+        {
+         "label": "강사",
+         "to": "teachers"
+        },
+        {
+         "label": "소개",
+         "to": "about"
+        },
+        {
+         "label": "수준 테스트",
+         "to": "level"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "Story TOPIK"
+      },
+      {
+       "type": "text",
+       "text": "AI 판서 강의 · 매일 19시",
+       "lines": 2
+      },
+      {
+       "type": "button",
+       "label": "텔레그램으로 시작",
+       "variant": "primary",
+       "to": "login"
+      },
+      {
+       "type": "button",
+       "label": "수준 테스트",
+       "variant": "secondary",
+       "to": "level"
+      },
+      {
+       "type": "section",
+       "title": "수업 방식"
+      },
+      {
+       "type": "cards",
+       "items": [
+        "매일 수업",
+        "문제 10",
+        "단어 5"
+       ]
+      },
+      {
+       "type": "section",
+       "title": "가격"
+      },
+      {
+       "type": "cards",
+       "items": [
+        "Standard 99,000",
+        "Premium 180,000"
+       ],
+       "to": "login"
+      },
+      {
+       "type": "section",
+       "title": "자주 묻는 질문"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+       ]
+      }
+     ],
+     "nav_current": "홈"
+    },
+    {
+     "id": "courses",
+     "title": "수업 안내",
+     "purpose": "커리큘럼 설명",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "홈",
+         "to": "home"
+        },
+        {
+         "label": "수업",
+         "to": "courses"
+        },
+        {
+         "label": "강사",
+         "to": "teachers"
+        },
+        {
+         "label": "소개",
+         "to": "about"
+        },
+        {
+         "label": "수준 테스트",
+         "to": "level"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "수업"
+      },
+      {
+       "type": "text",
+       "text": "12주 과정 설명",
+       "lines": 4
+      },
+      {
+       "type": "cards",
+       "items": [
+        "1~4주",
+        "5~8주",
+        "9~12주"
+       ]
+      },
+      {
+       "type": "button",
+       "label": "신청",
+       "variant": "primary",
+       "to": "login"
+      }
+     ],
+     "nav_current": "수업"
+    },
+    {
+     "id": "teachers",
+     "title": "강사",
+     "purpose": "원장 소개",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "홈",
+         "to": "home"
+        },
+        {
+         "label": "수업",
+         "to": "courses"
+        },
+        {
+         "label": "강사",
+         "to": "teachers"
+        },
+        {
+         "label": "소개",
+         "to": "about"
+        },
+        {
+         "label": "수준 테스트",
+         "to": "level"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "강사"
+      },
+      {
+       "type": "image"
+      },
+      {
+       "type": "text",
+       "text": "원장 소개 (실사진 아직 없음)",
+       "lines": 3
+      }
+     ],
+     "nav_current": "강사"
+    },
+    {
+     "id": "about",
+     "title": "소개",
+     "purpose": "학원 소개",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "홈",
+         "to": "home"
+        },
+        {
+         "label": "수업",
+         "to": "courses"
+        },
+        {
+         "label": "강사",
+         "to": "teachers"
+        },
+        {
+         "label": "소개",
+         "to": "about"
+        },
+        {
+         "label": "수준 테스트",
+         "to": "level"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "소개"
+      },
+      {
+       "type": "text",
+       "text": "소개 글",
+       "lines": 5
+      }
+     ],
+     "nav_current": "소개"
+    },
+    {
+     "id": "level",
+     "title": "수준 테스트",
+     "purpose": "20문항 자가 진단",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "홈",
+         "to": "home"
+        },
+        {
+         "label": "수업",
+         "to": "courses"
+        },
+        {
+         "label": "강사",
+         "to": "teachers"
+        },
+        {
+         "label": "소개",
+         "to": "about"
+        },
+        {
+         "label": "수준 테스트",
+         "to": "level"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "수준 테스트"
+      },
+      {
+       "type": "text",
+       "text": "문항 1/20",
+       "lines": 1
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "보기 4개",
+         "kind": "radio"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "다음",
+       "variant": "primary"
+      },
+      {
+       "type": "button",
+       "label": "결과 → 봇으로",
+       "variant": "secondary",
+       "to": "login"
+      }
+     ],
+     "nav_current": "수준 테스트"
+    },
+    {
+     "id": "login",
+     "title": "로그인",
+     "purpose": "텔레그램 로그인",
+     "elements": [
+      {
+       "type": "title",
+       "text": "로그인"
+      },
+      {
+       "type": "text",
+       "text": "텔레그램 로그인 위젯",
+       "lines": 1
+      },
+      {
+       "type": "button",
+       "label": "Telegram으로 로그인",
+       "variant": "primary",
+       "to": "apply"
+      }
+     ]
+    },
+    {
+     "id": "apply",
+     "title": "신청 (/home)",
+     "purpose": "반 고르고 이름·연락처·영수증",
+     "elements": [
+      {
+       "type": "title",
+       "text": "수강 신청"
+      },
+      {
+       "type": "cards",
+       "items": [
+        "3급도전반"
+       ]
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "영문 이름"
+        },
+        {
+         "label": "전화"
+        },
+        {
+         "label": "결제 방법"
+        },
+        {
+         "label": "영수증 사진"
+        },
+        {
+         "label": "메모"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "신청하기",
+       "variant": "primary"
+      },
+      {
+       "type": "button",
+       "label": "대기 등록",
+       "variant": "secondary"
+      },
+      {
+       "type": "button",
+       "label": "다시 제출",
+       "variant": "secondary"
+      },
+      {
+       "type": "button",
+       "label": "취소",
+       "variant": "text"
+      }
+     ],
+     "note": "버튼 4개·폼 5칸이 상태 구분 없이 한 화면에"
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "title": "수강생 매일",
+   "desc": "st_in 쿠키 있으면 홈 대신 강의실로 바로 온다.",
+   "screens": [
+    {
+     "id": "class",
+     "title": "강의실",
+     "purpose": "오늘 수업, 이어보기, 전체 목록",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "강의실",
+         "to": "class"
+        },
+        {
+         "label": "시험",
+         "to": "test"
+        },
+        {
+         "label": "오답",
+         "to": "review"
+        },
+        {
+         "label": "단어",
+         "to": "words"
+        },
+        {
+         "label": "마이",
+         "to": "my"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "강의실"
+      },
+      {
+       "type": "cards",
+       "items": [
+        "오늘 수업 ▶"
+       ],
+       "to": "lesson"
+      },
+      {
+       "type": "section",
+       "title": "최근"
+      },
+      {
+       "type": "list",
+       "items": [
+        "수업 A",
+        "수업 B",
+        "수업 C"
+       ],
+       "to": "lesson"
+      },
+      {
+       "type": "section",
+       "title": "요약"
+      },
+      {
+       "type": "stats",
+       "items": [
+        "완료",
+        "진행",
+        "평균점"
+       ]
+      },
+      {
+       "type": "section",
+       "title": "전체"
+      },
+      {
+       "type": "filters",
+       "items": [
+        "전체",
+        "문법",
+        "어휘",
+        "읽기",
+        "듣기"
+       ]
+      },
+      {
+       "type": "list",
+       "items": [
+        "…"
+       ],
+       "to": "lesson"
+      },
+      {
+       "type": "button",
+       "label": "홈페이지",
+       "variant": "text",
+       "to": "home"
+      }
+     ],
+     "nav_current": "강의실"
+    },
+    {
+     "id": "lesson",
+     "title": "수업 보기",
+     "purpose": "판서 강의 + 문제 + 단어",
+     "elements": [
+      {
+       "type": "button",
+       "label": "← 수업 관리(원장만)",
+       "variant": "text"
+      },
+      {
+       "type": "title",
+       "text": "-아서/어서 vs -(으)니까"
+      },
+      {
+       "type": "image"
+      },
+      {
+       "type": "section",
+       "title": "단어"
+      },
+      {
+       "type": "list",
+       "items": [
+        "단어 5"
+       ]
+      },
+      {
+       "type": "section",
+       "title": "문제"
+      },
+      {
+       "type": "list",
+       "items": [
+        "문제 10"
+       ]
+      },
+      {
+       "type": "button",
+       "label": "다음 수업",
+       "variant": "secondary",
+       "to": "class"
+      }
+     ]
+    },
+    {
+     "id": "test",
+     "title": "시험",
+     "purpose": "토요 시험 (아직 빈 화면)",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "강의실",
+         "to": "class"
+        },
+        {
+         "label": "시험",
+         "to": "test"
+        },
+        {
+         "label": "오답",
+         "to": "review"
+        },
+        {
+         "label": "단어",
+         "to": "words"
+        },
+        {
+         "label": "마이",
+         "to": "my"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "시험"
+      },
+      {
+       "type": "text",
+       "text": "아직 시험 없음",
+       "lines": 2
+      },
+      {
+       "type": "button",
+       "label": "강의실로",
+       "variant": "secondary",
+       "to": "class"
+      }
+     ],
+     "nav_current": "시험"
+    },
+    {
+     "id": "review",
+     "title": "오답노트",
+     "purpose": "틀린 문제 다시",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "강의실",
+         "to": "class"
+        },
+        {
+         "label": "시험",
+         "to": "test"
+        },
+        {
+         "label": "오답",
+         "to": "review"
+        },
+        {
+         "label": "단어",
+         "to": "words"
+        },
+        {
+         "label": "마이",
+         "to": "my"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "오답노트"
+      },
+      {
+       "type": "list",
+       "items": [
+        "틀린 문제…"
+       ],
+       "to": "lesson"
+      }
+     ],
+     "nav_current": "오답"
+    },
+    {
+     "id": "words",
+     "title": "단어장",
+     "purpose": "배운 단어",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "강의실",
+         "to": "class"
+        },
+        {
+         "label": "시험",
+         "to": "test"
+        },
+        {
+         "label": "오답",
+         "to": "review"
+        },
+        {
+         "label": "단어",
+         "to": "words"
+        },
+        {
+         "label": "마이",
+         "to": "my"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "단어"
+      },
+      {
+       "type": "list",
+       "items": [
+        "단어…"
+       ]
+      }
+     ],
+     "nav_current": "단어"
+    },
+    {
+     "id": "my",
+     "title": "마이페이지",
+     "purpose": "수강 정보, 언어",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "강의실",
+         "to": "class"
+        },
+        {
+         "label": "시험",
+         "to": "test"
+        },
+        {
+         "label": "오답",
+         "to": "review"
+        },
+        {
+         "label": "단어",
+         "to": "words"
+        },
+        {
+         "label": "마이",
+         "to": "my"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "마이"
+      },
+      {
+       "type": "stats",
+       "items": [
+        "반",
+        "남은 일수"
+       ]
+      },
+      {
+       "type": "list",
+       "items": [
+        "오늘 수업",
+        "질문하기",
+        "자료실",
+        "봇"
+       ]
+      },
+      {
+       "type": "button",
+       "label": "홈페이지",
+       "variant": "text",
+       "to": "home"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "언어 uz/ko",
+         "kind": "radio"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "변경",
+       "variant": "secondary"
+      },
+      {
+       "type": "button",
+       "label": "로그아웃",
+       "variant": "text"
+      }
+     ],
+     "nav_current": "마이"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,813 @@
+{
+ "title": "Story TOPIK 학생 화면 — 개편안(to-be)",
+ "device": "mobile",
+ "start": "t_home",
+ "plan_rules": {
+  "forbidden_terms": {
+   "공식 시험": "실전형 모의고사",
+   "3분 테스트": "20문항 · 약 6분",
+   "Darslar": "강의실"
+  },
+  "notes": [
+   "관리자 입구는 학생 화면에 두지 않는다 (동료 사이트 문제)",
+   "결제 3단계는 로그인 전에 보여 준다 (동료 사이트 이탈 지점)",
+   "학생 화면 글자 14px 이상, 누르는 곳 44px 이상",
+   "한 화면 한 언어 (우즈벡어 화면에 한국어 버튼 섞지 않기, 수업 본문 한국어는 예외)"
+  ]
+ },
+ "flows": [
+  {
+   "id": "01",
+   "title": "방문자: 알아보기 → 체험 → 수준 테스트",
+   "desc": "공개 메뉴 4개(수업 방식·가격·수준 테스트·로그인). 강사·소개·수업 안내는 홈 섹션으로 합친다. 체험 수업은 로그인 없이 바로 본다.",
+   "screens": [
+    {
+     "id": "t_home",
+     "title": "홈",
+     "purpose": "‘매일 19시 15분 수업으로 3급’ 약속과 체험 수업 한 번 보기",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "수업 방식",
+         "to": "t_home"
+        },
+        {
+         "label": "가격",
+         "to": "t_price"
+        },
+        {
+         "label": "수준 테스트",
+         "to": "t_level"
+        },
+        {
+         "label": "로그인",
+         "to": "t_login"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "매일 19시, 15분 강의로 TOPIK 3급"
+      },
+      {
+       "type": "text",
+       "text": "어학당 2급 → TOPIK II 3급 · 12주",
+       "lines": 1
+      },
+      {
+       "type": "button",
+       "label": "무료 체험 수업 보기",
+       "variant": "primary",
+       "to": "t_sample"
+      },
+      {
+       "type": "button",
+       "label": "내 수준 알아보기 (20문항 · 약 6분)",
+       "variant": "text",
+       "to": "t_level"
+      },
+      {
+       "type": "section",
+       "title": "하루 수업은 이렇게"
+      },
+      {
+       "type": "list",
+       "items": [
+        "① 판서 강의 15분",
+        "② 문제 10개",
+        "③ 단어 5개"
+       ]
+      },
+      {
+       "type": "section",
+       "title": "가르치는 사람"
+      },
+      {
+       "type": "text",
+       "text": "원장 실사진 + 자격 한 줄 (사진 받으면)",
+       "lines": 2
+      },
+      {
+       "type": "section",
+       "title": "자주 묻는 질문"
+      },
+      {
+       "type": "list",
+       "items": [
+        "언제 시작?",
+        "놓친 수업은?",
+        "환불은?"
+       ]
+      }
+     ],
+     "nav_current": "수업 방식",
+     "note": "히어로는 글 1줄+버튼 1개. 시계·배경영상 없음. 강사 6명 선택 같은 기능은 넣지 않음."
+    },
+    {
+     "id": "t_sample",
+     "title": "체험 수업",
+     "purpose": "실제 수업 한 편을 로그인 없이 끝까지",
+     "elements": [
+      {
+       "type": "title",
+       "text": "체험: -아서/어서 vs -(으)니까"
+      },
+      {
+       "type": "image"
+      },
+      {
+       "type": "text",
+       "text": "플레이어: 재생·10초 뒤로·속도·자막(우즈벡어)",
+       "lines": 1
+      },
+      {
+       "type": "section",
+       "title": "문제 3개 맛보기"
+      },
+      {
+       "type": "list",
+       "items": [
+        "문제 1",
+        "문제 2",
+        "문제 3"
+       ]
+      },
+      {
+       "type": "button",
+       "label": "이 수업이 매일 옵니다 → 가격 보기",
+       "variant": "primary",
+       "to": "t_price"
+      }
+     ],
+     "note": "플레이어 버튼도 우즈벡어로 통일"
+    },
+    {
+     "id": "t_level",
+     "title": "수준 테스트",
+     "purpose": "20문항 · 약 6분, 정직한 이름",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "수업 방식",
+         "to": "t_home"
+        },
+        {
+         "label": "가격",
+         "to": "t_price"
+        },
+        {
+         "label": "수준 테스트",
+         "to": "t_level"
+        },
+        {
+         "label": "로그인",
+         "to": "t_login"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "내 TOPIK 수준"
+      },
+      {
+       "type": "text",
+       "text": "20문항 · 약 6분 · 결과는 바로",
+       "lines": 1
+      },
+      {
+       "type": "text",
+       "text": "진행 3/20",
+       "lines": 1
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "보기 4개 (큰 버튼)",
+         "kind": "radio"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "다음",
+       "variant": "primary",
+       "to": "t_result"
+      }
+     ],
+     "nav_current": "수준 테스트"
+    },
+    {
+     "id": "t_result",
+     "title": "테스트 결과",
+     "purpose": "내 수준과 맞는 반 추천",
+     "elements": [
+      {
+       "type": "title",
+       "text": "예상 수준: 2급"
+      },
+      {
+       "type": "text",
+       "text": "3급도전반이 맞아요 — 12/14 시작",
+       "lines": 2
+      },
+      {
+       "type": "button",
+       "label": "이 반 신청하기",
+       "variant": "primary",
+       "to": "t_price"
+      },
+      {
+       "type": "button",
+       "label": "결과를 텔레그램으로 받기",
+       "variant": "text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "title": "방문자: 가격 → 신청 3단계",
+   "desc": "결제 방법·영수증·승인 3단계를 로그인 전에 보여 준다. 로그인은 영수증 낼 때 한 번.",
+   "screens": [
+    {
+     "id": "t_price",
+     "title": "가격·신청",
+     "purpose": "반, 가격, 신청 3단계를 한 화면에",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "수업 방식",
+         "to": "t_home"
+        },
+        {
+         "label": "가격",
+         "to": "t_price"
+        },
+        {
+         "label": "수준 테스트",
+         "to": "t_level"
+        },
+        {
+         "label": "로그인",
+         "to": "t_login"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "3급도전반 · 12/14 시작"
+      },
+      {
+       "type": "cards",
+       "items": [
+        "Standard 99,000원 — 매일 수업·문제·단어·토요 시험",
+        "Premium 180,000원 — + 쓰기 첨삭·1:1 질문"
+       ]
+      },
+      {
+       "type": "section",
+       "title": "신청은 3단계"
+      },
+      {
+       "type": "list",
+       "items": [
+        "① 입금 (국내 이체 · 우즈벡 카드)",
+        "② 영수증 사진 올리기",
+        "③ 원장 확인 → 강의실 열림 (보통 하루 안)"
+       ]
+      },
+      {
+       "type": "button",
+       "label": "Standard로 신청",
+       "variant": "primary",
+       "to": "t_login"
+      },
+      {
+       "type": "button",
+       "label": "환불 규정",
+       "variant": "text"
+      }
+     ],
+     "nav_current": "가격"
+    },
+    {
+     "id": "t_login",
+     "title": "텔레그램으로 계속",
+     "purpose": "영수증을 낼 사람 확인",
+     "elements": [
+      {
+       "type": "title",
+       "text": "텔레그램으로 계속하기"
+      },
+      {
+       "type": "text",
+       "text": "이름·연락처를 따로 적지 않아도 됩니다",
+       "lines": 1
+      },
+      {
+       "type": "button",
+       "label": "Telegram으로 로그인",
+       "variant": "primary",
+       "to": "t_pay"
+      }
+     ],
+     "nav_current": "로그인"
+    },
+    {
+     "id": "t_pay",
+     "title": "② 입금·영수증",
+     "purpose": "입금 정보 보고 영수증 1장 올리기",
+     "elements": [
+      {
+       "type": "text",
+       "text": "1 입금 ─ 2 영수증 ─ 3 확인",
+       "lines": 1
+      },
+      {
+       "type": "title",
+       "text": "99,000원 입금"
+      },
+      {
+       "type": "list",
+       "items": [
+        "국내 계좌 ○○은행 ○○○-○○",
+        "우즈벡 카드 ○○○○"
+       ]
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "영수증 사진"
+        },
+        {
+         "label": "영문 이름 (여권과 같게)"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "영수증 보내기",
+       "variant": "primary",
+       "to": "t_wait"
+      }
+     ]
+    },
+    {
+     "id": "t_wait",
+     "title": "③ 확인 기다리는 중",
+     "purpose": "지금 상태와 다음 일을 안심시키기",
+     "elements": [
+      {
+       "type": "text",
+       "text": "1 입금 ✓ ─ 2 영수증 ✓ ─ 3 확인 중",
+       "lines": 1
+      },
+      {
+       "type": "title",
+       "text": "원장이 확인하고 있어요"
+      },
+      {
+       "type": "text",
+       "text": "보통 하루 안. 열리면 텔레그램으로 알려 드려요.",
+       "lines": 2
+      },
+      {
+       "type": "button",
+       "label": "체험 수업 다시 보기",
+       "variant": "secondary",
+       "to": "t_sample"
+      },
+      {
+       "type": "button",
+       "label": "영수증 다시 내기",
+       "variant": "text",
+       "to": "t_pay"
+      }
+     ],
+     "note": "거절되면 같은 화면이 '다시 내 주세요 + 이유'로 바뀜",
+     "end": true
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "title": "수강생: 매일 수업",
+   "desc": "봇 아래 [📘 강의실] 버튼 → 바로 여기. 메뉴 4개(강의실·시험·복습·내 정보), 모바일은 아래 탭, PC는 위쪽 한 줄.",
+   "screens": [
+    {
+     "id": "t_class",
+     "title": "강의실",
+     "purpose": "오늘 할 수업 하나를 바로 시작",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "강의실",
+         "to": "t_class"
+        },
+        {
+         "label": "시험",
+         "to": "t_test"
+        },
+        {
+         "label": "복습",
+         "to": "t_review"
+        },
+        {
+         "label": "내 정보",
+         "to": "t_my"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "3급도전반 · 12주 중 2주차",
+       "lines": 1
+      },
+      {
+       "type": "title",
+       "text": "오늘 수업"
+      },
+      {
+       "type": "cards",
+       "items": [
+        "-아서/어서 vs -(으)니까 · 15분 · 이어보기 6:20"
+       ],
+       "to": "t_lesson"
+      },
+      {
+       "type": "button",
+       "label": "이어서 보기",
+       "variant": "primary",
+       "to": "t_lesson"
+      },
+      {
+       "type": "section",
+       "title": "이번 주"
+      },
+      {
+       "type": "text",
+       "text": "월 ✓ 화 ✓ 수 ▶ 목 · 금 · 토 시험",
+       "lines": 1
+      },
+      {
+       "type": "section",
+       "title": "놓친 수업 2개"
+      },
+      {
+       "type": "list",
+       "items": [
+        "12/15 듣기",
+        "12/16 어휘"
+       ],
+       "to": "t_lesson"
+      },
+      {
+       "type": "button",
+       "label": "지난 수업 모두",
+       "variant": "text",
+       "to": "t_all"
+      }
+     ],
+     "nav_current": "강의실",
+     "note": "19시 전에는 '오늘 19:00 공개' 카운트다운 + 어제 수업 복습이 주 행동"
+    },
+    {
+     "id": "t_lesson",
+     "title": "수업",
+     "purpose": "강의 → 문제 → 단어를 한 흐름으로",
+     "elements": [
+      {
+       "type": "text",
+       "text": "① 강의 ─ ② 문제 ─ ③ 단어",
+       "lines": 1
+      },
+      {
+       "type": "title",
+       "text": "-아서/어서 vs -(으)니까"
+      },
+      {
+       "type": "image"
+      },
+      {
+       "type": "text",
+       "text": "재생·10초 뒤로·속도·자막",
+       "lines": 1
+      },
+      {
+       "type": "button",
+       "label": "문제 풀기",
+       "variant": "primary",
+       "to": "t_quiz"
+      }
+     ]
+    },
+    {
+     "id": "t_quiz",
+     "title": "문제 10",
+     "purpose": "한 문제씩, 바로 정답 확인",
+     "elements": [
+      {
+       "type": "text",
+       "text": "② 문제 4/10",
+       "lines": 1
+      },
+      {
+       "type": "title",
+       "text": "빈칸에 맞는 것은?"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "보기 4개",
+         "kind": "radio"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "정답·해설 (우즈벡어)",
+       "lines": 2
+      },
+      {
+       "type": "button",
+       "label": "다음 문제",
+       "variant": "primary"
+      },
+      {
+       "type": "button",
+       "label": "단어로",
+       "variant": "text",
+       "to": "t_words"
+      }
+     ]
+    },
+    {
+     "id": "t_words",
+     "title": "단어 5 · 완료",
+     "purpose": "단어 확인하고 오늘 끝",
+     "elements": [
+      {
+       "type": "text",
+       "text": "③ 단어",
+       "lines": 1
+      },
+      {
+       "type": "list",
+       "items": [
+        "단어 1 — 뜻",
+        "단어 2",
+        "단어 3",
+        "단어 4",
+        "단어 5"
+       ]
+      },
+      {
+       "type": "title",
+       "text": "오늘 수업 끝! 8/10"
+      },
+      {
+       "type": "button",
+       "label": "강의실로",
+       "variant": "primary",
+       "to": "t_class"
+      },
+      {
+       "type": "button",
+       "label": "틀린 2문제 다시",
+       "variant": "text",
+       "to": "t_review"
+      }
+     ],
+     "end": true
+    },
+    {
+     "id": "t_all",
+     "title": "지난 수업",
+     "purpose": "주차별로 다시 보기",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "강의실",
+         "to": "t_class"
+        },
+        {
+         "label": "시험",
+         "to": "t_test"
+        },
+        {
+         "label": "복습",
+         "to": "t_review"
+        },
+        {
+         "label": "내 정보",
+         "to": "t_my"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "지난 수업"
+      },
+      {
+       "type": "filters",
+       "items": [
+        "주차"
+       ]
+      },
+      {
+       "type": "list",
+       "items": [
+        "2주차 · 5개 중 4 완료",
+        "1주차 · 6/6"
+       ],
+       "to": "t_lesson"
+      }
+     ],
+     "nav_current": "강의실"
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "title": "수강생: 시험·복습·내 정보",
+   "screens": [
+    {
+     "id": "t_test",
+     "title": "시험",
+     "purpose": "토요 주간 시험과 실전형 모의고사",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "강의실",
+         "to": "t_class"
+        },
+        {
+         "label": "시험",
+         "to": "t_test"
+        },
+        {
+         "label": "복습",
+         "to": "t_review"
+        },
+        {
+         "label": "내 정보",
+         "to": "t_my"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "시험"
+      },
+      {
+       "type": "cards",
+       "items": [
+        "12/19(토) 1주차 시험 — 문제 20 · 30분"
+       ]
+      },
+      {
+       "type": "button",
+       "label": "시험 보기",
+       "variant": "primary"
+      },
+      {
+       "type": "section",
+       "title": "지난 결과"
+      },
+      {
+       "type": "list",
+       "items": [
+        "아직 없음 — 첫 시험은 12/19"
+       ]
+      }
+     ],
+     "nav_current": "시험",
+     "note": "'공식' 표현 금지 → '실전형 모의고사'"
+    },
+    {
+     "id": "t_review",
+     "title": "복습",
+     "purpose": "틀린 문제와 단어를 다시",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "강의실",
+         "to": "t_class"
+        },
+        {
+         "label": "시험",
+         "to": "t_test"
+        },
+        {
+         "label": "복습",
+         "to": "t_review"
+        },
+        {
+         "label": "내 정보",
+         "to": "t_my"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "복습"
+      },
+      {
+       "type": "tabs",
+       "items": [
+        "틀린 문제 6",
+        "단어 25"
+       ],
+       "active": 0
+      },
+      {
+       "type": "list",
+       "items": [
+        "12/15 문제 3 — 다시 풀기",
+        "12/16 문제 7"
+       ]
+      },
+      {
+       "type": "button",
+       "label": "6문제 모두 다시 풀기",
+       "variant": "primary",
+       "to": "t_quiz"
+      }
+     ],
+     "nav_current": "복습"
+    },
+    {
+     "id": "t_my",
+     "title": "내 정보",
+     "purpose": "수강 상태·결제·언어·질문",
+     "elements": [
+      {
+       "type": "nav",
+       "items": [
+        {
+         "label": "강의실",
+         "to": "t_class"
+        },
+        {
+         "label": "시험",
+         "to": "t_test"
+        },
+        {
+         "label": "복습",
+         "to": "t_review"
+        },
+        {
+         "label": "내 정보",
+         "to": "t_my"
+        }
+       ]
+      },
+      {
+       "type": "title",
+       "text": "김○○"
+      },
+      {
+       "type": "text",
+       "text": "3급도전반 · 1/10까지 (26일 남음)",
+       "lines": 1
+      },
+      {
+       "type": "list",
+       "items": [
+        "결제 내역",
+        "언어: O'zbekcha / 한국어",
+        "원장에게 질문 (텔레그램)",
+        "환불 규정"
+       ]
+      },
+      {
+       "type": "button",
+       "label": "로그아웃",
+       "variant": "text"
+      }
+     ],
+     "nav_current": "내 정보",
+     "note": "관리자 입구 없음. 원장은 /admin으로 직접"
+    }
+   ]
+  }
+ ]
+}

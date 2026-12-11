@@ -181,7 +181,7 @@ a.it:hover { border-color: var(--primary-normal); }
 @media (max-width: 760px) { .wd { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .st *, .st *::before, .st *::after { transition: none !important; animation: none !important; }
+  .st *, .st *::before, .st *::after { animation: none !important; transition-property: color, background-color, border-color, outline-color, opacity, visibility !important; transition-duration: .15s !important; transition-delay: 0s !important; }
 }
 
 /* 예전 화면(수업 · 수강신청)이 이 틀 안에서도 맞게 */

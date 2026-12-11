@@ -1,0 +1,1039 @@
+{
+ "title": "Story TOPIK 관리 — 현재(as-is)",
+ "device": "desktop",
+ "start": "a_today",
+ "nav": {
+  "type": "nav",
+  "items": [
+   {
+    "label": "오늘 할 일",
+    "to": "a_today"
+   },
+   {
+    "label": "매일 수업",
+    "to": "a_lessons"
+   },
+   {
+    "label": "반·입금",
+    "to": "a_classes"
+   },
+   {
+    "label": "기출",
+    "to": "a_past"
+   },
+   {
+    "label": "관심 학생",
+    "to": "a_leads"
+   },
+   {
+    "label": "공지",
+    "to": "a_announce"
+   },
+   {
+    "label": "채널 메뉴",
+    "to": "a_menu"
+   },
+   {
+    "label": "자동 글",
+    "to": "a_auto"
+   },
+   {
+    "label": "퀴즈",
+    "to": "a_channel"
+   },
+   {
+    "label": "카드",
+    "to": "a_cards"
+   },
+   {
+    "label": "소식",
+    "to": "a_news"
+   },
+   {
+    "label": "시험 일정",
+    "to": "a_exams"
+   },
+   {
+    "label": "자료실",
+    "to": "a_library"
+   },
+   {
+    "label": "설정",
+    "to": "a_settings"
+   }
+  ]
+ },
+ "plan_rules": {
+  "forbidden_terms": {
+   "공식 시험": "실전형 모의고사",
+   "3분 테스트": "20문항 · 약 6분",
+   "Darslar": "강의실"
+  },
+  "notes": [
+   "관리자 입구는 학생 화면에 두지 않는다 (동료 사이트 문제)",
+   "결제 3단계는 로그인 전에 보여 준다 (동료 사이트 이탈 지점)",
+   "학생 화면 글자 14px 이상, 누르는 곳 44px 이상",
+   "한 화면 한 언어 (우즈벡어 화면에 한국어 버튼 섞지 않기, 수업 본문 한국어는 예외)"
+  ]
+ },
+ "flows": [
+  {
+   "id": "01",
+   "title": "매일 하는 일",
+   "desc": "미니앱 화면을 사이드바에 옮긴 상태. 메뉴 14개.",
+   "screens": [
+    {
+     "id": "a_today",
+     "title": "오늘 할 일",
+     "purpose": "대기 건 확인",
+     "elements": [
+      {
+       "type": "title",
+       "text": "오늘 할 일"
+      },
+      {
+       "type": "stats",
+       "items": [
+        "입금 대기",
+        "승인할 수업",
+        "새 관심 학생",
+        "손볼 반"
+       ]
+      },
+      {
+       "type": "section",
+       "title": "입금·승인 확인 대기"
+      },
+      {
+       "type": "list",
+       "items": [
+        "김○○ 영수증",
+        "이○○"
+       ]
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "메모"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "✔ 승인",
+       "variant": "primary"
+      },
+      {
+       "type": "button",
+       "label": "✔ 입금 확인",
+       "variant": "primary"
+      },
+      {
+       "type": "button",
+       "label": "거절·안내",
+       "variant": "secondary",
+       "to": "a_reject"
+      },
+      {
+       "type": "section",
+       "title": "손볼 반"
+      },
+      {
+       "type": "list",
+       "items": [
+        "3급도전반"
+       ],
+       "to": "a_class"
+      },
+      {
+       "type": "button",
+       "label": "반 전체 보기 · 새 반",
+       "variant": "text",
+       "to": "a_classes"
+      }
+     ],
+     "nav_current": "오늘 할 일",
+     "note": "filled 버튼 2개가 행마다 반복"
+    },
+    {
+     "id": "a_lessons",
+     "title": "매일 수업 검수",
+     "purpose": "주간 수업 승인",
+     "elements": [
+      {
+       "type": "title",
+       "text": "📘 매일 수업 — 원장 검수"
+      },
+      {
+       "type": "button",
+       "label": "지금 올리기",
+       "variant": "primary"
+      },
+      {
+       "type": "section",
+       "title": "이번 주·다음 주"
+      },
+      {
+       "type": "list",
+       "items": [
+        "12/14 초안",
+        "12/15 승인"
+       ]
+      },
+      {
+       "type": "button",
+       "label": "👀 미리보기",
+       "variant": "secondary"
+      },
+      {
+       "type": "button",
+       "label": "건너뛰기",
+       "variant": "secondary"
+      },
+      {
+       "type": "button",
+       "label": "승인 취소",
+       "variant": "secondary"
+      },
+      {
+       "type": "button",
+       "label": "✔ 승인",
+       "variant": "primary"
+      },
+      {
+       "type": "section",
+       "title": "수업 올리기"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "JSON 파일"
+        },
+        {
+         "label": "날짜"
+        },
+        {
+         "label": "종류"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "올리기",
+       "variant": "secondary"
+      },
+      {
+       "type": "section",
+       "title": "학생 질문 받는 곳"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "@아이디"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "저장",
+       "variant": "secondary"
+      },
+      {
+       "type": "section",
+       "title": "반 비공개 그룹방"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "그룹 ID"
+        },
+        {
+         "label": "초대 링크"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "저장",
+       "variant": "secondary"
+      }
+     ],
+     "nav_current": "매일 수업",
+     "note": "검수·업로드·설정 3가지 일이 한 화면"
+    },
+    {
+     "id": "a_reject",
+     "title": "거절·안내",
+     "purpose": "입금 거절 사유",
+     "elements": [
+      {
+       "type": "title",
+       "text": "거절·안내"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "이유"
+        },
+        {
+         "label": "안내 문구"
+        },
+        {
+         "label": "다시 받기"
+        },
+        {
+         "label": "메모"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "보내기",
+       "variant": "primary"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "title": "반·학생",
+   "screens": [
+    {
+     "id": "a_classes",
+     "title": "반 목록",
+     "purpose": "반 보기",
+     "elements": [
+      {
+       "type": "title",
+       "text": "📚 반"
+      },
+      {
+       "type": "button",
+       "label": "+ 새 반",
+       "variant": "primary",
+       "to": "a_newclass"
+      },
+      {
+       "type": "button",
+       "label": "🙋 관심 학생 보기",
+       "variant": "secondary",
+       "to": "a_leads"
+      },
+      {
+       "type": "cards",
+       "items": [
+        "3급도전반",
+        "…"
+       ],
+       "to": "a_class"
+      }
+     ],
+     "nav_current": "반·입금"
+    },
+    {
+     "id": "a_newclass",
+     "title": "새 반",
+     "purpose": "반 만들기",
+     "elements": [
+      {
+       "type": "title",
+       "text": "새 반"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "이름"
+        },
+        {
+         "label": "트랙"
+        },
+        {
+         "label": "요금"
+        },
+        {
+         "label": "요일"
+        },
+        {
+         "label": "시간"
+        },
+        {
+         "label": "시작"
+        },
+        {
+         "label": "끝"
+        },
+        {
+         "label": "신청 마감"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "만들기",
+       "variant": "primary"
+      }
+     ]
+    },
+    {
+     "id": "a_class",
+     "title": "반 상세",
+     "purpose": "학생·입금·출석",
+     "elements": [
+      {
+       "type": "title",
+       "text": "3급도전반"
+      },
+      {
+       "type": "button",
+       "label": "← 반 목록",
+       "variant": "text",
+       "to": "a_classes"
+      },
+      {
+       "type": "button",
+       "label": "상태 바꾸기",
+       "variant": "secondary",
+       "to": "a_status"
+      },
+      {
+       "type": "tabs",
+       "items": [
+        "학생",
+        "입금",
+        "일정",
+        "기록"
+       ],
+       "active": 0
+      },
+      {
+       "type": "filters",
+       "items": [
+        "전체",
+        "대기",
+        "확인",
+        "그만둠"
+       ]
+      },
+      {
+       "type": "table",
+       "columns": [
+        "학생",
+        "상태",
+        "입금",
+        "출석률",
+        "점수",
+        "언제",
+        "무엇"
+       ],
+       "rows": 6
+      },
+      {
+       "type": "button",
+       "label": "✔ 승인",
+       "variant": "primary"
+      },
+      {
+       "type": "button",
+       "label": "입금 확인",
+       "variant": "primary"
+      },
+      {
+       "type": "button",
+       "label": "거절·안내",
+       "variant": "secondary",
+       "to": "a_reject"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "이유"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "그만둠",
+       "variant": "secondary"
+      }
+     ],
+     "nav_current": "반·입금"
+    },
+    {
+     "id": "a_status",
+     "title": "반 상태",
+     "purpose": "모집/진행/종료",
+     "elements": [
+      {
+       "type": "title",
+       "text": "반 상태"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "상태"
+        },
+        {
+         "label": "신청 마감"
+        },
+        {
+         "label": "메모"
+        },
+        {
+         "label": "알림"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "저장",
+       "variant": "primary"
+      }
+     ]
+    },
+    {
+     "id": "a_leads",
+     "title": "관심 학생",
+     "purpose": "봇 문의자 관리",
+     "elements": [
+      {
+       "type": "title",
+       "text": "🙋 관심 학생"
+      },
+      {
+       "type": "filters",
+       "items": [
+        "단계",
+        "레벨",
+        "언어"
+       ]
+      },
+      {
+       "type": "list",
+       "items": [
+        "김○○ — 2급",
+        "…"
+       ]
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "메모"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "저장",
+       "variant": "secondary"
+      },
+      {
+       "type": "button",
+       "label": "반에 넣기",
+       "variant": "primary"
+      }
+     ],
+     "nav_current": "관심 학생"
+    },
+    {
+     "id": "a_announce",
+     "title": "공지",
+     "purpose": "학생에게 보내기",
+     "elements": [
+      {
+       "type": "title",
+       "text": "공지"
+      },
+      {
+       "type": "filters",
+       "items": [
+        "반",
+        "대상",
+        "언어",
+        "방법"
+       ]
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "제목"
+        },
+        {
+         "label": "본문"
+        },
+        {
+         "label": "버튼"
+        },
+        {
+         "label": "링크"
+        },
+        {
+         "label": "예약"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "미리보기",
+       "variant": "secondary"
+      },
+      {
+       "type": "button",
+       "label": "보내기",
+       "variant": "primary"
+      }
+     ],
+     "nav_current": "공지"
+    },
+    {
+     "id": "a_past",
+     "title": "기출",
+     "purpose": "기출 자료 업로드",
+     "elements": [
+      {
+       "type": "title",
+       "text": "기출"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "파일"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "올리기",
+       "variant": "primary"
+      },
+      {
+       "type": "button",
+       "label": "삭제",
+       "variant": "secondary"
+      }
+     ],
+     "nav_current": "기출"
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "title": "채널 운영 (6개 메뉴로 흩어짐)",
+   "screens": [
+    {
+     "id": "a_menu",
+     "title": "채널 메뉴",
+     "purpose": "고정 메뉴 글",
+     "elements": [
+      {
+       "type": "title",
+       "text": "채널 메뉴"
+      },
+      {
+       "type": "text",
+       "text": "미리보기",
+       "lines": 3
+      },
+      {
+       "type": "button",
+       "label": "📌 채널에 올리고 고정하기",
+       "variant": "primary"
+      }
+     ],
+     "nav_current": "채널 메뉴"
+    },
+    {
+     "id": "a_auto",
+     "title": "자동 글",
+     "purpose": "자동 운영 일정",
+     "elements": [
+      {
+       "type": "title",
+       "text": "⚙️ 자동 운영"
+      },
+      {
+       "type": "button",
+       "label": "켜기/끄기",
+       "variant": "primary"
+      },
+      {
+       "type": "section",
+       "title": "창고"
+      },
+      {
+       "type": "table",
+       "columns": [
+        "종류",
+        "남은 개수",
+        "약"
+       ],
+       "rows": 4
+      },
+      {
+       "type": "section",
+       "title": "한 주 일정"
+      },
+      {
+       "type": "table",
+       "columns": [
+        "요일",
+        "시간",
+        "종류",
+        "…"
+       ],
+       "rows": 7
+      },
+      {
+       "type": "section",
+       "title": "지금 바로 올리기"
+      },
+      {
+       "type": "button",
+       "label": "📥 자료 소개",
+       "variant": "secondary"
+      },
+      {
+       "type": "button",
+       "label": "📢 수업 모집",
+       "variant": "secondary"
+      },
+      {
+       "type": "button",
+       "label": "🎓 유학 상담",
+       "variant": "secondary"
+      },
+      {
+       "type": "section",
+       "title": "다음 재미 콘텐츠"
+      },
+      {
+       "type": "button",
+       "label": "버리기",
+       "variant": "secondary"
+      },
+      {
+       "type": "button",
+       "label": "저장",
+       "variant": "secondary"
+      },
+      {
+       "type": "button",
+       "label": "지금 올리기",
+       "variant": "secondary"
+      }
+     ],
+     "nav_current": "자동 글",
+     "note": "폼 칸 21개"
+    },
+    {
+     "id": "a_channel",
+     "title": "퀴즈",
+     "purpose": "퀴즈 창고",
+     "elements": [
+      {
+       "type": "title",
+       "text": "퀴즈"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "문제"
+        },
+        {
+         "label": "보기1"
+        },
+        {
+         "label": "보기2"
+        },
+        {
+         "label": "보기3"
+        },
+        {
+         "label": "보기4"
+        },
+        {
+         "label": "정답"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "추가",
+       "variant": "primary"
+      },
+      {
+       "type": "table",
+       "columns": [
+        "문제",
+        "정답",
+        "상태",
+        "올린 때",
+        "…"
+       ],
+       "rows": 5
+      }
+     ],
+     "nav_current": "퀴즈"
+    },
+    {
+     "id": "a_cards",
+     "title": "아침 카드",
+     "purpose": "표현·투표 카드",
+     "elements": [
+      {
+       "type": "title",
+       "text": "🌅 아침 카드"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "요청"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "✨ Claude로 초안 만들기",
+       "variant": "primary"
+      },
+      {
+       "type": "section",
+       "title": "오늘의 표현"
+      },
+      {
+       "type": "button",
+       "label": "✔ 모두 승인",
+       "variant": "primary"
+      },
+      {
+       "type": "section",
+       "title": "참여 투표"
+      },
+      {
+       "type": "button",
+       "label": "✔ 모두 승인",
+       "variant": "primary"
+      },
+      {
+       "type": "section",
+       "title": "직접 추가"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "표현"
+        },
+        {
+         "label": "뜻"
+        },
+        {
+         "label": "예문"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "창고에 넣기",
+       "variant": "secondary"
+      },
+      {
+       "type": "section",
+       "title": "최근 올린 카드"
+      },
+      {
+       "type": "table",
+       "columns": [
+        "종류",
+        "내용",
+        "올린 때",
+        "…"
+       ],
+       "rows": 5
+      }
+     ],
+     "nav_current": "카드",
+     "note": "버튼 12개·입력 24개"
+    },
+    {
+     "id": "a_news",
+     "title": "소식",
+     "purpose": "뉴스 글",
+     "elements": [
+      {
+       "type": "title",
+       "text": "소식"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "제목"
+        },
+        {
+         "label": "본문"
+        },
+        {
+         "label": "링크"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "초안",
+       "variant": "secondary"
+      },
+      {
+       "type": "button",
+       "label": "승인",
+       "variant": "primary"
+      },
+      {
+       "type": "button",
+       "label": "지금 올리기",
+       "variant": "secondary"
+      },
+      {
+       "type": "table",
+       "columns": [
+        "제목",
+        "상태",
+        "때"
+       ],
+       "rows": 5
+      }
+     ],
+     "nav_current": "소식"
+    },
+    {
+     "id": "a_exams",
+     "title": "시험 일정",
+     "purpose": "TOPIK 회차",
+     "elements": [
+      {
+       "type": "title",
+       "text": "시험 일정"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "회차"
+        },
+        {
+         "label": "시험일"
+        },
+        {
+         "label": "접수 시작"
+        },
+        {
+         "label": "접수 끝"
+        },
+        {
+         "label": "발표"
+        },
+        {
+         "label": "…"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "저장",
+       "variant": "primary"
+      },
+      {
+       "type": "table",
+       "columns": [
+        "회차",
+        "시험일",
+        "접수",
+        "발표",
+        "…"
+       ],
+       "rows": 5
+      }
+     ],
+     "nav_current": "시험 일정"
+    },
+    {
+     "id": "a_library",
+     "title": "자료실",
+     "purpose": "PDF 자료",
+     "elements": [
+      {
+       "type": "title",
+       "text": "자료실"
+      },
+      {
+       "type": "filters",
+       "items": [
+        "종류",
+        "레벨"
+       ]
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "파일"
+        },
+        {
+         "label": "제목"
+        },
+        {
+         "label": "설명"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "올리기",
+       "variant": "primary"
+      },
+      {
+       "type": "list",
+       "items": [
+        "자료…"
+       ]
+      }
+     ],
+     "nav_current": "자료실"
+    },
+    {
+     "id": "a_settings",
+     "title": "설정",
+     "purpose": "링크 모음",
+     "elements": [
+      {
+       "type": "title",
+       "text": "설정"
+      },
+      {
+       "type": "list",
+       "items": [
+        "채널 메뉴",
+        "연락처",
+        "…"
+       ]
+      }
+     ],
+     "nav_current": "설정"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story TOPIK 학생 화면 — 현재(as-is)</title>
+<style>
+:root{--bg:#eceae4;--ink:#1d2330;--mut:#6b7280;--line:#c9c5bb;--wf:#fff;--wf2:#e7e5df;--wf3:#c8c5bd;--pri:#1d2330;--err:#c0392b;--warn:#d68910;--info:#5b7fb5;--link:#2f6fdb}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);font:14px/1.5 Pretendard,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.top{position:fixed;inset:0 0 auto 0;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line);z-index:20}
+.top h1{font-size:16px;font-weight:700;margin-right:auto}
+.top .sum b{font-weight:700}.sum .e{color:var(--err)}.sum .w{color:var(--warn)}
+.tbtn{height:36px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:8px}
+.tbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#vp{position:fixed;inset:52px 340px 0 0;overflow:hidden;cursor:grab}
+#vp.drag{cursor:grabbing}
+#cv{position:absolute;left:0;top:0;transform-origin:0 0}
+.flow-h{position:absolute;font-size:22px;font-weight:700;color:var(--ink)}
+.flow-h small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+.scr{position:absolute;background:var(--wf);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 0 rgba(0,0,0,.04);cursor:pointer}
+.scr:hover{outline:3px solid var(--link)}
+.scr .cap{position:absolute;left:0;top:-30px;font-size:14px;font-weight:700;white-space:nowrap}
+.scr .badge{position:absolute;right:-10px;top:-12px;min-width:24px;height:24px;border-radius:12px;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+svg#links{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.side{position:fixed;right:0;top:52px;bottom:0;width:340px;background:#fff;border-left:1px solid var(--line);overflow:auto;padding:16px}
+.side h2{font-size:14px;margin:16px 0 8px}.side h2:first-child{margin-top:0}
+.iss{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #eee;font-size:13px;cursor:pointer}
+.iss .lv{flex:0 0 auto;font-size:11px;font-weight:700;color:#fff;border-radius:4px;padding:1px 6px;height:18px}
+.lv.error{background:var(--err)}.lv.warn{background:var(--warn)}.lv.info{background:var(--info)}
+.iss small{display:block;color:var(--mut)}
+.notes li{font-size:13px;margin:0 0 6px 16px}
+table.cnt{width:100%;border-collapse:collapse;font-size:12px}table.cnt th,table.cnt td{border-bottom:1px solid #eee;padding:4px;text-align:right}table.cnt th:first-child,table.cnt td:first-child{text-align:left}
+.over{color:var(--err);font-weight:700}
+/* wireframe */
+.wf{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--wf);display:flex;overflow:hidden;border-radius:10px}
+.wf .navs{flex:0 0 200px;background:var(--wf2);padding:20px 14px;display:flex;flex-direction:column;gap:6px}
+.wf.mobile{flex-direction:column}.wf.mobile .navs{order:9;flex:0 0 64px;flex-direction:row;justify-content:space-around;align-items:center;padding:0 8px}
+.wf .navs i{display:block;height:28px;border-radius:6px;background:var(--wf3);font-style:normal;font-size:13px;color:#555;padding:4px 10px;white-space:nowrap;overflow:hidden}
+.wf .navs i.cur{background:var(--ink);color:#fff}
+.wf .main{flex:1;padding:28px 32px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.wf.mobile .main{padding:20px 16px}
+.e{position:relative;border-radius:6px}
+.e.hot{cursor:pointer}.e.hot:hover{outline:2px solid var(--link);outline-offset:2px}
+.e.flag{outline:3px solid var(--err);outline-offset:3px}
+.e.flag.warn{outline-color:var(--warn)}
+.e .pin{position:absolute;right:-12px;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--err);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;z-index:2}
+.e .pin.warn{background:var(--warn)}
+.t-title{font-size:28px;font-weight:700}
+.t-text{color:#666}.t-text i{display:block;height:12px;background:var(--wf2);border-radius:4px;margin:6px 0}
+.t-search{height:44px;border:2px solid var(--wf3);border-radius:8px;padding:10px 14px;color:#999}
+.chips,.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{height:34px;padding:6px 14px;border:2px solid var(--wf3);border-radius:17px;font-size:13px;color:#555;white-space:nowrap}
+.tabs{border-bottom:2px solid var(--wf2);gap:0}.tabs span{padding:10px 16px;font-size:14px;color:#777}.tabs span.on{color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink);margin-bottom:-2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.b{height:44px;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:700;border:2px solid var(--ink);color:var(--ink);display:inline-flex;align-items:center}
+.b.primary{background:var(--pri);color:#fff}.b.text{border-color:transparent;text-decoration:underline;color:var(--link)}
+.tbl{border:2px solid var(--wf2);border-radius:8px;overflow:hidden}
+.tbl .r{display:flex;border-top:1px solid var(--wf2)}.tbl .r:first-child{border-top:0;background:var(--wf2);font-weight:700}
+.tbl .r span{flex:1;padding:8px 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tbl .r:not(:first-child) span::after{content:"";display:block;height:10px;background:var(--wf2);border-radius:3px}
+.lst .it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--wf2);font-size:14px}.lst .it::before{content:"";width:36px;height:36px;border-radius:8px;background:var(--wf2);flex:0 0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.cards div{height:120px;border:2px solid var(--wf2);border-radius:10px;padding:12px;font-size:13px;font-weight:700}
+.form{display:flex;flex-direction:column;gap:12px}.form label{font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:6px}
+.form .in{height:42px;border:2px solid var(--wf3);border-radius:8px}.form .chk{display:flex;gap:8px;align-items:center;font-weight:500}.form .chk::before{content:"";width:20px;height:20px;border:2px solid var(--wf3);border-radius:4px}
+.form .chk.on::before{background:var(--ink);border-color:var(--ink)}
+.stats{display:flex;gap:12px}.stats div{flex:1;border:2px solid var(--wf2);border-radius:10px;padding:14px;font-size:13px;color:#666}.stats div b{display:block;font-size:24px;color:var(--ink)}
+.img{height:160px;background:repeating-linear-gradient(45deg,var(--wf2),var(--wf2) 10px,#f3f2ee 10px,#f3f2ee 20px);border-radius:10px}
+.sec{font-size:16px;font-weight:700;padding-top:8px;border-top:2px solid var(--wf2)}
+/* modal */
+#md{position:fixed;inset:0;background:rgba(20,24,32,.6);display:none;z-index:30}
+#md.open{display:block}
+#md .box{position:absolute;inset:24px;display:flex;flex-direction:column;background:#f6f5f2;border-radius:14px;overflow:hidden}
+#md .bar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}
+#md .bar b{margin-right:auto;font-size:16px}#md .purpose{color:var(--mut);font-size:13px;font-weight:400;margin-left:8px}
+#md .stage{flex:1;position:relative;overflow:auto}
+#md .wrap{position:relative;margin:24px auto}
+#md .mside{position:absolute;right:16px;top:16px;width:300px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;max-height:70%;overflow:auto}
+.reqmode #md .e:hover{outline:2px dashed #8e44ad !important;cursor:copy}
+.req{font-size:13px;padding:6px 0;border-bottom:1px solid #eee}.req small{color:var(--mut);display:block}
+@media (max-width:900px){#vp{right:0;bottom:45%}.side{top:auto;height:45%;width:100%;border-left:0;border-top:1px solid var(--line)}#md .mside{display:none}}
+</style></head><body>
+<div class="top"><h1>Story TOPIK 학생 화면 — 현재(as-is)</h1><span class="sum" id="sum"></span>
+<button class="tbtn" id="fit">전체 보기</button><button class="tbtn" id="reqBtn" aria-pressed="false">수정 요청 모드</button></div>
+<div id="vp"><div id="cv"><svg id="links"></svg></div></div>
+<aside class="side" id="side"></aside>
+<div id="md" role="dialog" aria-modal="true"><div class="box"><div class="bar"><button class="tbtn" id="back">← 이전</button><b id="mt"></b><button class="tbtn" id="close">닫기 (Esc)</button></div><div class="stage" id="stage"></div></div></div>
+<script>
+var SPEC={"title": "Story TOPIK 학생 화면 — 현재(as-is)", "device": "mobile", "start": "home", "plan_rules": {"forbidden_terms": {"공식 시험": "실전형 모의고사", "3분 테스트": "20문항 · 약 6분", "Darslar": "강의실"}, "notes": ["관리자 입구는 학생 화면에 두지 않는다 (동료 사이트 문제)", "결제 3단계는 로그인 전에 보여 준다 (동료 사이트 이탈 지점)", "학생 화면 글자 14px 이상, 누르는 곳 44px 이상", "한 화면 한 언어 (우즈벡어 화면에 한국어 버튼 섞지 않기, 수업 본문 한국어는 예외)"]}, "flows": [{"id": "01", "title": "방문자 → 신청", "desc": "공개 홈에서 가격 버튼을 누르면 로그인 → /home(신청 폼)으로 간다. 결제 단계는 로그인 뒤에야 보인다.", "screens": [{"id": "home", "title": "공개 홈 (/uz)", "purpose": "Story TOPIK 소개와 가격", "elements": [{"type": "nav", "items": [{"label": "홈", "to": "home"}, {"label": "수업", "to": "courses"}, {"label": "강사", "to": "teachers"}, {"label": "소개", "to": "about"}, {"label": "수준 테스트", "to": "level"}]}, {"type": "title", "text": "Story TOPIK"}, {"type": "text", "text": "AI 판서 강의 · 매일 19시", "lines": 2}, {"type": "button", "label": "텔레그램으로 시작", "variant": "primary", "to": "login"}, {"type": "button", "label": "수준 테스트", "variant": "secondary", "to": "level"}, {"type": "section", "title": "수업 방식"}, {"type": "cards", "items": ["매일 수업", "문제 10", "단어 5"]}, {"type": "section", "title": "가격"}, {"type": "cards", "items": ["Standard 99,000", "Premium 180,000"], "to": "login"}, {"type": "section", "title": "자주 묻는 질문"}, {"type": "list", "items": ["Q1", "Q2", "Q3", "Q4"]}], "nav_current": "홈"}, {"id": "courses", "title": "수업 안내", "purpose": "커리큘럼 설명", "elements": [{"type": "nav", "items": [{"label": "홈", "to": "home"}, {"label": "수업", "to": "courses"}, {"label": "강사", "to": "teachers"}, {"label": "소개", "to": "about"}, {"label": "수준 테스트", "to": "level"}]}, {"type": "title", "text": "수업"}, {"type": "text", "text": "12주 과정 설명", "lines": 4}, {"type": "cards", "items": ["1~4주", "5~8주", "9~12주"]}, {"type": "button", "label": "신청", "variant": "primary", "to": "login"}], "nav_current": "수업"}, {"id": "teachers", "title": "강사", "purpose": "원장 소개", "elements": [{"type": "nav", "items": [{"label": "홈", "to": "home"}, {"label": "수업", "to": "courses"}, {"label": "강사", "to": "teachers"}, {"label": "소개", "to": "about"}, {"label": "수준 테스트", "to": "level"}]}, {"type": "title", "text": "강사"}, {"type": "image"}, {"type": "text", "text": "원장 소개 (실사진 아직 없음)", "lines": 3}], "nav_current": "강사"}, {"id": "about", "title": "소개", "purpose": "학원 소개", "elements": [{"type": "nav", "items": [{"label": "홈", "to": "home"}, {"label": "수업", "to": "courses"}, {"label": "강사", "to": "teachers"}, {"label": "소개", "to": "about"}, {"label": "수준 테스트", "to": "level"}]}, {"type": "title", "text": "소개"}, {"type": "text", "text": "소개 글", "lines": 5}], "nav_current": "소개"}, {"id": "level", "title": "수준 테스트", "purpose": "20문항 자가 진단", "elements": [{"type": "nav", "items": [{"label": "홈", "to": "home"}, {"label": "수업", "to": "courses"}, {"label": "강사", "to": "teachers"}, {"label": "소개", "to": "about"}, {"label": "수준 테스트", "to": "level"}]}, {"type": "title", "text": "수준 테스트"}, {"type": "text", "text": "문항 1/20", "lines": 1}, {"type": "form", "fields": [{"label": "보기 4개", "kind": "radio"}]}, {"type": "button", "label": "다음", "variant": "primary"}, {"type": "button", "label": "결과 → 봇으로", "variant": "secondary", "to": "login"}], "nav_current": "수준 테스트"}, {"id": "login", "title": "로그인", "purpose": "텔레그램 로그인", "elements": [{"type": "title", "text": "로그인"}, {"type": "text", "text": "텔레그램 로그인 위젯", "lines": 1}, {"type": "button", "label": "Telegram으로 로그인", "variant": "primary", "to": "apply"}]}, {"id": "apply", "title": "신청 (/home)", "purpose": "반 고르고 이름·연락처·영수증", "elements": [{"type": "title", "text": "수강 신청"}, {"type": "cards", "items": ["3급도전반"]}, {"type": "form", "fields": [{"label": "영문 이름"}, {"label": "전화"}, {"label": "결제 방법"}, {"label": "영수증 사진"}, {"label": "메모"}]}, {"type": "button", "label": "신청하기", "variant": "primary"}, {"type": "button", "label": "대기 등록", "variant": "secondary"}, {"type": "button", "label": "다시 제출", "variant": "secondary"}, {"type": "button", "label": "취소", "variant": "text"}], "note": "버튼 4개·폼 5칸이 상태 구분 없이 한 화면에"}]}, {"id": "02", "title": "수강생 매일", "desc": "st_in 쿠키 있으면 홈 대신 강의실로 바로 온다.", "screens": [{"id": "class", "title": "강의실", "purpose": "오늘 수업, 이어보기, 전체 목록", "elements": [{"type": "nav", "items": [{"label": "강의실", "to": "class"}, {"label": "시험", "to": "test"}, {"label": "오답", "to": "review"}, {"label": "단어", "to": "words"}, {"label": "마이", "to": "my"}]}, {"type": "title", "text": "강의실"}, {"type": "cards", "items": ["오늘 수업 ▶"], "to": "lesson"}, {"type": "section", "title": "최근"}, {"type": "list", "items": ["수업 A", "수업 B", "수업 C"], "to": "lesson"}, {"type": "section", "title": "요약"}, {"type": "stats", "items": ["완료", "진행", "평균점"]}, {"type": "section", "title": "전체"}, {"type": "filters", "items": ["전체", "문법", "어휘", "읽기", "듣기"]}, {"type": "list", "items": ["…"], "to": "lesson"}, {"type": "button", "label": "홈페이지", "variant": "text", "to": "home"}], "nav_current": "강의실"}, {"id": "lesson", "title": "수업 보기", "purpose": "판서 강의 + 문제 + 단어", "elements": [{"type": "button", "label": "← 수업 관리(원장만)", "variant": "text"}, {"type": "title", "text": "-아서/어서 vs -(으)니까"}, {"type": "image"}, {"type": "section", "title": "단어"}, {"type": "list", "items": ["단어 5"]}, {"type": "section", "title": "문제"}, {"type": "list", "items": ["문제 10"]}, {"type": "button", "label": "다음 수업", "variant": "secondary", "to": "class"}]}, {"id": "test", "title": "시험", "purpose": "토요 시험 (아직 빈 화면)", "elements": [{"type": "nav", "items": [{"label": "강의실", "to": "class"}, {"label": "시험", "to": "test"}, {"label": "오답", "to": "review"}, {"label": "단어", "to": "words"}, {"label": "마이", "to": "my"}]}, {"type": "title", "text": "시험"}, {"type": "text", "text": "아직 시험 없음", "lines": 2}, {"type": "button", "label": "강의실로", "variant": "secondary", "to": "class"}], "nav_current": "시험"}, {"id": "review", "title": "오답노트", "purpose": "틀린 문제 다시", "elements": [{"type": "nav", "items": [{"label": "강의실", "to": "class"}, {"label": "시험", "to": "test"}, {"label": "오답", "to": "review"}, {"label": "단어", "to": "words"}, {"label": "마이", "to": "my"}]}, {"type": "title", "text": "오답노트"}, {"type": "list", "items": ["틀린 문제…"], "to": "lesson"}], "nav_current": "오답"}, {"id": "words", "title": "단어장", "purpose": "배운 단어", "elements": [{"type": "nav", "items": [{"label": "강의실", "to": "class"}, {"label": "시험", "to": "test"}, {"label": "오답", "to": "review"}, {"label": "단어", "to": "words"}, {"label": "마이", "to": "my"}]}, {"type": "title", "text": "단어"}, {"type": "list", "items": ["단어…"]}], "nav_current": "단어"}, {"id": "my", "title": "마이페이지", "purpose": "수강 정보, 언어", "elements": [{"type": "nav", "items": [{"label": "강의실", "to": "class"}, {"label": "시험", "to": "test"}, {"label": "오답", "to": "review"}, {"label": "단어", "to": "words"}, {"label": "마이", "to": "my"}]}, {"type": "title", "text": "마이"}, {"type": "stats", "items": ["반", "남은 일수"]}, {"type": "list", "items": ["오늘 수업", "질문하기", "자료실", "봇"]}, {"type": "button", "label": "홈페이지", "variant": "text", "to": "home"}, {"type": "form", "fields": [{"label": "언어 uz/ko", "kind": "radio"}]}, {"type": "button", "label": "변경", "variant": "secondary"}, {"type": "button", "label": "로그아웃", "variant": "text"}], "nav_current": "마이"}]}]}, REP={"home": {"issues": [], "counts": {"interactive": 2, "primary": 1, "filters": 0, "columns": 0, "outgoing": 3}}, "courses": {"issues": [], "counts": {"interactive": 1, "primary": 1, "filters": 0, "columns": 0, "outgoing": 1}}, "teachers": {"issues": [{"lv": "info", "code": "흐름", "el": null, "msg": "나가는 연결이 없음 (끝 화면이면 \"end\": true)"}], "counts": {"interactive": 0, "primary": 0, "filters": 0, "columns": 0, "outgoing": 0}}, "about": {"issues": [{"lv": "info", "code": "흐름", "el": null, "msg": "나가는 연결이 없음 (끝 화면이면 \"end\": true)"}], "counts": {"interactive": 0, "primary": 0, "filters": 0, "columns": 0, "outgoing": 0}}, "level": {"issues": [], "counts": {"interactive": 3, "primary": 1, "filters": 0, "columns": 0, "outgoing": 1}}, "login": {"issues": [], "counts": {"interactive": 1, "primary": 1, "filters": 0, "columns": 0, "outgoing": 1}}, "apply": {"issues": [{"lv": "info", "code": "흐름", "el": null, "msg": "나가는 연결이 없음 (끝 화면이면 \"end\": true)"}], "counts": {"interactive": 9, "primary": 1, "filters": 0, "columns": 0, "outgoing": 0}}, "class": {"issues": [], "counts": {"interactive": 6, "primary": 0, "filters": 5, "columns": 0, "outgoing": 4}}, "lesson": {"issues": [], "counts": {"interactive": 2, "primary": 0, "filters": 0, "columns": 0, "outgoing": 1}}, "test": {"issues": [], "counts": {"interactive": 1, "primary": 0, "filters": 0, "columns": 0, "outgoing": 1}}, "review": {"issues": [], "counts": {"interactive": 0, "primary": 0, "filters": 0, "columns": 0, "outgoing": 1}}, "words": {"issues": [{"lv": "info", "code": "흐름", "el": null, "msg": "나가는 연결이 없음 (끝 화면이면 \"end\": true)"}], "counts": {"interactive": 0, "primary": 0, "filters": 0, "columns": 0, "outgoing": 0}}, "my": {"issues": [], "counts": {"interactive": 4, "primary": 0, "filters": 0, "columns": 0, "outgoing": 1}}}, LIM={"primary": 1, "filters": 5, "columns": 8, "interactive": 15};
+var dev=SPEC.device==="mobile"?{w:390,h:844}:{w:1280,h:800};
+var S=SPEC.device==="mobile"?0.42:0.24, GAP=dev.w*S+90, ROWH=dev.h*S+190;
+var screens={},order=[];SPEC.flows.forEach(function(f,fi){f.screens.forEach(function(s,si){s._f=fi;s._i=si;screens[s.id]=s;order.push(s.id)})});
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(s,k){
+ var navEl=(s.elements||[]).filter(function(e){return e.type==="nav"})[0]||SPEC.nav;
+ var h='<div class="wf '+(SPEC.device==="mobile"?"mobile":"")+'" style="width:'+dev.w+'px;height:'+dev.h+'px;transform:scale('+(k||1)+')">';
+ if(navEl){h+='<div class="navs">'+navEl.items.map(function(n){var it=typeof n==="string"?{label:n}:n;return '<i class="'+(it.label===(s.nav_current||s.title)?"cur":"")+(it.to?' e hot" data-to="'+esc(it.to):'')+'">'+esc(it.label)+'</i>'}).join("")+'</div>'}
+ h+='<div class="main">';
+ var iss=(REP[s.id]||{}).issues||[];
+ (s.elements||[]).forEach(function(e,i){ if(e.type==="nav")return;
+  var fl=iss.filter(function(x){return x.el===i});var cls="e"+(e.to?" hot":"")+(fl.length?" flag "+(fl.some(function(x){return x.lv==="error"})?"":"warn"):"");
+  var a=' class="'+cls+'" data-i="'+i+'"'+(e.to?' data-to="'+esc(e.to)+'"':'');
+  var pin=fl.length?'<span class="pin '+(fl.some(function(x){return x.lv==="error"})?"":"warn")+'">'+fl.length+'</span>':"";
+  var t=e.type,o="";
+  if(t==="title")o='<div'+a+'><div class="t-title">'+esc(e.text)+'</div>'+pin+'</div>';
+  else if(t==="text")o='<div'+a+'><div class="t-text">'+(e.text?esc(e.text):"")+new Array((e.lines||(e.text?0:2))+1).join("<i></i>")+'</div>'+pin+'</div>';
+  else if(t==="search")o='<div'+a+'><div class="t-search">🔍 '+esc(e.placeholder||"검색")+'</div>'+pin+'</div>';
+  else if(t==="filters")o='<div'+a+'><div class="chips">'+e.items.map(function(x){return '<span>'+esc(x)+' ▾</span>'}).join("")+'</div>'+pin+'</div>';
+  else if(t==="tabs")o='<div'+a+'><div class="tabs">'+e.items.map(function(x,k){return '<span class="'+(k===(e.active||0)?"on":"")+'">'+esc(x)+'</span>'}).join("")+'</div>'+pin+'</div>';
+  else if(t==="button")o='<div class="btns"><span'+a.replace('class="e','class="e b '+(e.variant||"secondary"))+'>'+esc(e.label)+pin+'</span></div>';
+  else if(t==="table"){var cols=e.columns||[];o='<div'+a+'><div class="tbl"><div class="r">'+cols.map(function(c){return '<span>'+esc(c)+'</span>'}).join("")+'</div>'+new Array((e.rows||5)+1).join('<div class="r">'+cols.map(function(){return "<span></span>"}).join("")+'</div>')+'</div>'+pin+'</div>'}
+  else if(t==="list"){var its=e.items||new Array((e.rows||4)+1).join("항목|").split("|").slice(0,e.rows||4);o='<div'+a+'><div class="lst">'+its.map(function(x){return '<div class="it">'+esc(x)+'</div>'}).join("")+'</div>'+pin+'</div>'}
+  else if(t==="cards"){var cs=e.items||new Array((e.count||3)+1).join("카드|").split("|").slice(0,e.count||3);o='<div'+a+'><div class="cards">'+cs.map(function(x){return '<div>'+esc(x)+'</div>'}).join("")+'</div>'+pin+'</div>'}
+  else if(t==="form")o='<div'+a+'><div class="form">'+(e.fields||[]).map(function(f){return f.kind==="check"?'<span class="chk">'+esc(f.label)+'</span>':'<label>'+esc(f.label)+'<span class="in"></span></label>'}).join("")+'</div>'+pin+'</div>';
+  else if(t==="stats")o='<div'+a+'><div class="stats">'+e.items.map(function(x){return '<div><b>00</b>'+esc(x)+'</div>'}).join("")+'</div>'+pin+'</div>';
+  else if(t==="image")o='<div'+a+'><div class="img"></div>'+pin+'</div>';
+  else if(t==="section")o='<div'+a+'><div class="sec">'+esc(e.title)+'</div>'+pin+'</div>';
+  h+=o});
+ return (h+'</div></div>').split('</span></div><div class="btns"><span').join('</span><span')}
+/* 캔버스 */
+var cv=document.getElementById("cv"),svg=document.getElementById("links"),maxW=0,maxH=0,pos={};
+SPEC.flows.forEach(function(f,fi){var y=fi*ROWH+110;var hd=document.createElement("div");hd.className="flow-h";hd.style.left="40px";hd.style.top=(y-104)+"px";
+ hd.innerHTML=esc((f.id?f.id+" ":"")+f.title)+(f.desc?"<small>"+esc(f.desc)+"</small>":"");cv.appendChild(hd);
+ f.screens.forEach(function(s,si){var x=40+si*GAP;pos[s.id]={x:x,y:y,w:dev.w*S,h:dev.h*S};
+  var d=document.createElement("div");d.className="scr";d.style.cssText="left:"+x+"px;top:"+y+"px;width:"+dev.w*S+"px;height:"+dev.h*S+"px";
+  var r=REP[s.id]||{issues:[]};var ne=r.issues.filter(function(i){return i.lv==="error"}).length,nw=r.issues.filter(function(i){return i.lv==="warn"}).length;
+  d.innerHTML='<span class="cap">'+esc(s.title)+'</span>'+render(s,S)+(ne+nw?'<span class="badge" style="background:'+(ne?"var(--err)":"var(--warn)")+'">'+(ne+nw)+'</span>':"");
+  d.onclick=function(){openS(s.id)};cv.appendChild(d);maxW=Math.max(maxW,x+dev.w*S+80);maxH=Math.max(maxH,y+dev.h*S+80)})});
+svg.setAttribute("width",maxW);svg.setAttribute("height",maxH);
+var defs='<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b03a2e"/></marker></defs>',paths="";
+order.forEach(function(id){var s=screens[id];(s.elements||[]).forEach(function(e){var tos=[];if(e.to)tos.push(e.to);if(e.type==="nav")(e.items||[]).forEach(function(n){if(n&&n.to)tos.push(n.to)});
+ tos.forEach(function(to){if(!pos[to]||to===id)return;var a=pos[id],b=pos[to];var x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2;
+  if(b.x<=a.x){x1=a.x+a.w/2;y1=a.y+a.h;x2=b.x+b.w/2;y2=b.y+(b.y>a.y?0:b.h)}
+  var mx=(x1+x2)/2;paths+='<path d="M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2+'" fill="none" stroke="#b03a2e" stroke-width="2" opacity=".55" marker-end="url(#ar)"/>'})})});
+svg.innerHTML=defs+paths;cv.style.width=maxW+"px";cv.style.height=maxH+"px";
+/* 이동·확대 */
+var vp=document.getElementById("vp"),tx=0,ty=0,sc=1,drag=null;
+function apply(){cv.style.transform="translate("+tx+"px,"+ty+"px) scale("+sc+")"}
+function fit(){sc=Math.min(vp.clientWidth/maxW,vp.clientHeight/maxH,1);tx=(vp.clientWidth-maxW*sc)/2;ty=10;apply()}
+vp.addEventListener("wheel",function(ev){ev.preventDefault();var r=vp.getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top,k=ev.deltaY<0?1.12:1/1.12,ns=Math.min(3,Math.max(.15,sc*k));tx=mx-(mx-tx)*ns/sc;ty=my-(my-ty)*ns/sc;sc=ns;apply()},{passive:false});
+vp.addEventListener("pointerdown",function(ev){if(ev.target.closest(".scr"))return;drag={x:ev.clientX-tx,y:ev.clientY-ty};vp.classList.add("drag")});
+addEventListener("pointermove",function(ev){if(!drag)return;tx=ev.clientX-drag.x;ty=ev.clientY-drag.y;apply()});
+addEventListener("pointerup",function(){drag=null;vp.classList.remove("drag")});
+document.getElementById("fit").onclick=fit;
+/* 확대 화면(프로토타입) */
+var md=document.getElementById("md"),stage=document.getElementById("stage"),hist=[];
+function openS(id,push){var s=screens[id];if(!s)return;if(push!==false&&md.classList.contains("open"))hist.push(cur);cur=id;
+ document.getElementById("mt").innerHTML=esc(s.title)+(s.purpose?'<span class="purpose">'+esc(s.purpose)+'</span>':"");
+ var k=Math.min((stage.clientWidth||innerWidth-48)/(dev.w+360),(innerHeight-120)/dev.h,1.2);
+ var r=REP[id]||{issues:[],counts:{}};
+ stage.innerHTML='<div class="wrap" style="width:'+dev.w*k+'px;height:'+dev.h*k+'px;margin-left:24px">'+render(s,k)+'</div>'+
+ '<div class="mside"><b>검증 결과</b>'+(r.issues.length?r.issues.map(function(x){return '<div class="iss"><span class="lv '+x.lv+'">'+esc(x.code)+'</span><span>'+esc(x.msg)+'</span></div>'}).join(""):"<p>문제 없음</p>")+
+ '<p style="margin-top:8px;color:#6b7280">누를 수 있는 요소 '+r.counts.interactive+' · 필터 '+r.counts.filters+' · 주 행동 '+r.counts.primary+' · 표 열 '+r.counts.columns+'</p>'+(s.note?'<p style="margin-top:8px">📝 '+esc(s.note)+'</p>':"")+'</div>';
+ md.classList.add("open")}
+var cur=null;
+stage.addEventListener("click",function(ev){var e=ev.target.closest(".e");if(!e)return;
+ if(document.body.classList.contains("reqmode")){addReq(cur,e);return}
+ if(e.dataset.to)openS(e.dataset.to);else if(e.querySelector(".chk")||e.classList.contains("chk")){var c=ev.target.closest(".chk");if(c)c.classList.toggle("on")}});
+document.getElementById("back").onclick=function(){if(hist.length)openS(hist.pop(),false)};
+document.getElementById("close").onclick=function(){md.classList.remove("open");hist=[]};
+addEventListener("keydown",function(ev){if(ev.key==="Escape"){md.classList.remove("open");hist=[]}});
+/* 수정 요청 */
+var KEY="wireflow-req:"+SPEC.title,reqs=[];try{reqs=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
+function saveReq(){try{localStorage.setItem(KEY,JSON.stringify(reqs))}catch(e){}side()}
+function addReq(id,e){var s=screens[id],el=(s.elements||[])[+e.dataset.i]||{type:"메뉴"};var what=el.type+(el.label||el.text||el.title?" '"+(el.label||el.text||el.title)+"'":"");
+ var t=prompt("["+s.title+"] "+what+"\n어떻게 바꿀까요?");if(t){reqs.push({screen:s.title,el:what,text:t});saveReq()}}
+var rb=document.getElementById("reqBtn");rb.onclick=function(){var on=document.body.classList.toggle("reqmode");rb.classList.toggle("on",on);rb.setAttribute("aria-pressed",on)};
+/* 옆 패널 */
+function side(){var all=[];order.forEach(function(id){(REP[id].issues||[]).forEach(function(x){all.push({id:id,x:x})})});
+ var ne=all.filter(function(a){return a.x.lv==="error"}).length,nw=all.filter(function(a){return a.x.lv==="warn"}).length;
+ document.getElementById("sum").innerHTML="화면 <b>"+order.length+"</b> · <b class='e'>오류 "+ne+"</b> · <b class='w'>주의 "+nw+"</b>";
+ var h="";if(reqs.length){h+="<h2>수정 요청 "+reqs.length+"건</h2>"+reqs.map(function(r,i){return '<div class="req">'+esc(r.text)+'<small>'+esc(r.screen)+' · '+esc(r.el)+' <a href="#" data-del="'+i+'">삭제</a></small></div>'}).join("")+'<p style="margin-top:8px"><button class="tbtn" id="copy">Claude에게 보낼 내용 복사</button></p>'}
+ h+="<h2>자동 검증</h2>"+(all.length?all.map(function(a){return '<div class="iss" data-go="'+a.id+'"><span class="lv '+a.x.lv+'">'+esc(a.x.code)+'</span><span>'+esc(a.x.msg)+'<small>'+esc(screens[a.id].title)+'</small></span></div>'}).join(""):"<p>문제 없음</p>");
+ h+="<h2>화면별 요소 수</h2><table class='cnt'><tr><th>화면</th><th>누를 것</th><th>필터</th><th>주 행동</th><th>표 열</th></tr>"+order.map(function(id){var c=REP[id].counts;return "<tr><td>"+esc(screens[id].title)+"</td><td class='"+(c.interactive>LIM.interactive?"over":"")+"'>"+c.interactive+"</td><td class='"+(c.filters>LIM.filters?"over":"")+"'>"+c.filters+"</td><td class='"+(c.primary>LIM.primary?"over":"")+"'>"+c.primary+"</td><td class='"+(c.columns>LIM.columns?"over":"")+"'>"+c.columns+"</td></tr>"}).join("")+"</table>";
+ var pr=SPEC.plan_rules||{};if(pr.notes&&pr.notes.length)h+="<h2>기획안 규칙 (사람이 확인)</h2><ul class='notes'>"+pr.notes.map(function(n){return "<li>"+esc(n)+"</li>"}).join("")+"</ul>";
+ var sd=document.getElementById("side");sd.innerHTML=h;
+ sd.querySelectorAll("[data-go]").forEach(function(n){n.onclick=function(){openS(n.dataset.go)}});
+ sd.querySelectorAll("[data-del]").forEach(function(n){n.onclick=function(ev){ev.preventDefault();reqs.splice(+n.dataset.del,1);saveReq()}});
+ var cp=document.getElementById("copy");if(cp)cp.onclick=function(){var txt="["+SPEC.title+"] 와이어플로우 수정 요청\n"+reqs.map(function(r,i){return (i+1)+". "+r.screen+" / "+r.el+" → "+r.text}).join("\n");
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){cp.textContent="복사됨 ✓"},function(){prompt("복사해서 붙여넣으세요",txt)})}}
+side();fit();addEventListener("resize",fit);
+if(location.hash&&screens[decodeURIComponent(location.hash.slice(1))])openS(decodeURIComponent(location.hash.slice(1)));
+</script></body></html>

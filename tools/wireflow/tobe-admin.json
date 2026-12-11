@@ -1,0 +1,689 @@
+{
+ "title": "Story TOPIK 관리 — 개편안(to-be)",
+ "device": "desktop",
+ "start": "b_today",
+ "nav": {
+  "type": "nav",
+  "items": [
+   {
+    "label": "오늘",
+    "to": "b_today"
+   },
+   {
+    "label": "수업",
+    "to": "b_cal"
+   },
+   {
+    "label": "학생",
+    "to": "b_students"
+   },
+   {
+    "label": "반",
+    "to": "b_classes"
+   },
+   {
+    "label": "채널",
+    "to": "b_channel"
+   },
+   {
+    "label": "설정",
+    "to": "b_settings"
+   }
+  ]
+ },
+ "plan_rules": {
+  "forbidden_terms": {
+   "공식 시험": "실전형 모의고사",
+   "3분 테스트": "20문항 · 약 6분",
+   "Darslar": "강의실"
+  },
+  "notes": [
+   "관리자 입구는 학생 화면에 두지 않는다 (동료 사이트 문제)",
+   "결제 3단계는 로그인 전에 보여 준다 (동료 사이트 이탈 지점)",
+   "학생 화면 글자 14px 이상, 누르는 곳 44px 이상",
+   "한 화면 한 언어 (우즈벡어 화면에 한국어 버튼 섞지 않기, 수업 본문 한국어는 예외)"
+  ]
+ },
+ "flows": [
+  {
+   "id": "01",
+   "title": "원장의 하루: 처리할 일 한 줄로",
+   "desc": "메뉴 14개 → 6개. ‘오늘’은 처리할 일 큐 하나. 각 줄을 누르면 그 일 화면으로 가고, 끝나면 다음 줄로 돌아온다.",
+   "screens": [
+    {
+     "id": "b_today",
+     "title": "오늘",
+     "purpose": "지금 처리할 일을 위에서부터 하나씩",
+     "elements": [
+      {
+       "type": "title",
+       "text": "12월 14일 (월) · 오늘 19:00 수업 공개 예정"
+      },
+      {
+       "type": "stats",
+       "items": [
+        "입금 확인 2",
+        "검수할 수업 3",
+        "새 관심 학생 4"
+       ]
+      },
+      {
+       "type": "section",
+       "title": "처리할 일"
+      },
+      {
+       "type": "list",
+       "items": [
+        "입금 확인 — 김○○ · 3급도전반 · 99,000원",
+        "수업 검수 — 12/15 듣기 (내일 19시)",
+        "관심 학생 — 이○○ · 수준 2급"
+       ],
+       "to": "b_pay"
+      },
+      {
+       "type": "button",
+       "label": "첫 일부터 처리",
+       "variant": "primary",
+       "to": "b_pay"
+      },
+      {
+       "type": "section",
+       "title": "오늘 수업"
+      },
+      {
+       "type": "text",
+       "text": "12/14 -아서/어서 · 승인됨 · 19:00 자동 공개 → 채널·봇·반 그룹",
+       "lines": 1
+      }
+     ],
+     "nav_current": "오늘",
+     "note": "KPI 숫자 3개는 큐 필터 역할. 할 일 0이면 '다 끝났어요' 빈 상태"
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "title": "수업: 만들기 → 검수 → 공개",
+   "desc": "AI 수업 제작 흐름 그대로: 주제 → 초안 생성 → 원장 검수 → 승인 → 19시 자동 공개.",
+   "screens": [
+    {
+     "id": "b_cal",
+     "title": "수업 일정",
+     "purpose": "2주치 수업 상태를 달력으로",
+     "elements": [
+      {
+       "type": "title",
+       "text": "수업 일정"
+      },
+      {
+       "type": "tabs",
+       "items": [
+        "이번 주",
+        "다음 주"
+       ],
+       "active": 0
+      },
+      {
+       "type": "table",
+       "columns": [
+        "날짜",
+        "종류",
+        "주제",
+        "상태"
+       ],
+       "rows": 12,
+       "to": "b_review"
+      },
+      {
+       "type": "button",
+       "label": "다음 주 수업 만들기",
+       "variant": "primary",
+       "to": "b_make"
+      }
+     ],
+     "nav_current": "수업",
+     "note": "상태는 글자 배지: 초안 / 검수 완료 / 공개됨 / 건너뜀"
+    },
+    {
+     "id": "b_make",
+     "title": "수업 만들기",
+     "purpose": "주제 5개 넣으면 초안 생성",
+     "elements": [
+      {
+       "type": "title",
+       "text": "다음 주 수업 만들기 (12/21~12/26)"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "월 주제"
+        },
+        {
+         "label": "화 주제"
+        },
+        {
+         "label": "수 주제"
+        },
+        {
+         "label": "목 주제"
+        },
+        {
+         "label": "금 주제"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "초안 만들기",
+       "variant": "primary",
+       "to": "b_cal"
+      },
+      {
+       "type": "text",
+       "text": "또는 수업 파일(JSON) 올리기",
+       "lines": 1
+      }
+     ],
+     "nav_current": "수업"
+    },
+    {
+     "id": "b_review",
+     "title": "수업 검수",
+     "purpose": "학생이 볼 화면 그대로 보며 고치고 승인",
+     "elements": [
+      {
+       "type": "title",
+       "text": "12/15 (화) 듣기 · 초안"
+      },
+      {
+       "type": "tabs",
+       "items": [
+        "강의",
+        "문제 10",
+        "단어 5"
+       ],
+       "active": 0
+      },
+      {
+       "type": "image"
+      },
+      {
+       "type": "text",
+       "text": "학생 화면 미리보기 (플레이어 그대로)",
+       "lines": 1
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "판서 문장 고치기"
+        },
+        {
+         "label": "해설(우즈벡어)"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "승인 — 12/15 19:00 공개",
+       "variant": "primary",
+       "to": "b_cal"
+      },
+      {
+       "type": "button",
+       "label": "건너뛰기",
+       "variant": "text"
+      }
+     ],
+     "nav_current": "수업",
+     "note": "화면 위에 '이전·다음 날' 이동으로 연속 검수"
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "title": "학생·반",
+   "desc": "입금·승인·관심 학생을 ‘학생’ 하나로. 학생 한 명의 모든 정보는 학생 상세 한 곳에.",
+   "screens": [
+    {
+     "id": "b_students",
+     "title": "학생",
+     "purpose": "모든 학생을 상태별로",
+     "elements": [
+      {
+       "type": "title",
+       "text": "학생"
+      },
+      {
+       "type": "tabs",
+       "items": [
+        "입금 확인 2",
+        "수강 중 18",
+        "관심 4",
+        "끝남"
+       ],
+       "active": 0
+      },
+      {
+       "type": "search",
+       "placeholder": "이름 검색"
+      },
+      {
+       "type": "filters",
+       "items": [
+        "반"
+       ]
+      },
+      {
+       "type": "table",
+       "columns": [
+        "이름",
+        "반",
+        "상태",
+        "출석률",
+        "평균 점수",
+        "마지막 접속"
+       ],
+       "rows": 8,
+       "to": "b_student"
+      }
+     ],
+     "nav_current": "학생"
+    },
+    {
+     "id": "b_pay",
+     "title": "입금 확인",
+     "purpose": "영수증 보고 확인 한 번",
+     "elements": [
+      {
+       "type": "title",
+       "text": "김○○ · 3급도전반 · Standard"
+      },
+      {
+       "type": "image"
+      },
+      {
+       "type": "text",
+       "text": "영수증 · 99,000원 · 12/13 22:10",
+       "lines": 1
+      },
+      {
+       "type": "button",
+       "label": "입금 확인 — 강의실 열기",
+       "variant": "primary",
+       "to": "b_today"
+      },
+      {
+       "type": "button",
+       "label": "다시 내 달라고 하기",
+       "variant": "text",
+       "to": "b_reject"
+      }
+     ],
+     "nav_current": "학생",
+     "note": "확인하면 학생에게 봇으로 자동 알림"
+    },
+    {
+     "id": "b_reject",
+     "title": "다시 요청",
+     "purpose": "이유 하나 고르고 보내기",
+     "elements": [
+      {
+       "type": "title",
+       "text": "영수증 다시 요청"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "금액이 달라요",
+         "kind": "radio"
+        },
+        {
+         "label": "사진이 흐려요",
+         "kind": "radio"
+        },
+        {
+         "label": "직접 쓰기"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "학생에게 보내기",
+       "variant": "primary",
+       "to": "b_today"
+      }
+     ],
+     "nav_current": "학생"
+    },
+    {
+     "id": "b_student",
+     "title": "학생 상세",
+     "purpose": "학생 한 명의 결제·진도·점수·메모",
+     "elements": [
+      {
+       "type": "title",
+       "text": "김○○"
+      },
+      {
+       "type": "text",
+       "text": "3급도전반 · 1/10까지 · 텔레그램 @○○○",
+       "lines": 1
+      },
+      {
+       "type": "tabs",
+       "items": [
+        "진도",
+        "시험",
+        "결제",
+        "메모"
+       ],
+       "active": 0
+      },
+      {
+       "type": "table",
+       "columns": [
+        "날짜",
+        "수업",
+        "완료",
+        "점수"
+       ],
+       "rows": 6
+      },
+      {
+       "type": "button",
+       "label": "메시지 보내기",
+       "variant": "secondary"
+      },
+      {
+       "type": "button",
+       "label": "수강 그만둠 처리",
+       "variant": "text"
+      }
+     ],
+     "nav_current": "학생"
+    },
+    {
+     "id": "b_classes",
+     "title": "반",
+     "purpose": "반 목록과 모집 상태",
+     "elements": [
+      {
+       "type": "title",
+       "text": "반"
+      },
+      {
+       "type": "button",
+       "label": "새 반",
+       "variant": "primary",
+       "to": "b_newclass"
+      },
+      {
+       "type": "table",
+       "columns": [
+        "반",
+        "상태",
+        "기간",
+        "학생",
+        "신청 마감"
+       ],
+       "rows": 4,
+       "to": "b_class"
+      }
+     ],
+     "nav_current": "반"
+    },
+    {
+     "id": "b_newclass",
+     "title": "새 반",
+     "purpose": "필수 5칸만, 나머지는 기본값",
+     "elements": [
+      {
+       "type": "title",
+       "text": "새 반"
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "이름"
+        },
+        {
+         "label": "시작일"
+        },
+        {
+         "label": "요금"
+        },
+        {
+         "label": "Standard/Premium"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "요일·시간은 기본값(월~토 19:00), 펼쳐서 바꾸기",
+       "lines": 1
+      },
+      {
+       "type": "button",
+       "label": "만들기",
+       "variant": "primary",
+       "to": "b_classes"
+      }
+     ],
+     "nav_current": "반"
+    },
+    {
+     "id": "b_class",
+     "title": "반 상세",
+     "purpose": "반 설정과 학생",
+     "elements": [
+      {
+       "type": "title",
+       "text": "3급도전반 · 모집 중"
+      },
+      {
+       "type": "tabs",
+       "items": [
+        "학생",
+        "설정",
+        "그룹방"
+       ],
+       "active": 0
+      },
+      {
+       "type": "table",
+       "columns": [
+        "이름",
+        "상태",
+        "출석률",
+        "점수"
+       ],
+       "rows": 6,
+       "to": "b_student"
+      },
+      {
+       "type": "button",
+       "label": "모집 마감",
+       "variant": "secondary"
+      }
+     ],
+     "nav_current": "반"
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "title": "채널·설정",
+   "desc": "자동 글·퀴즈·카드·소식을 ‘채널’ 한 화면의 일정표로. 보낼 거리 만들기는 종류 고르기 한 번.",
+   "screens": [
+    {
+     "id": "b_channel",
+     "title": "채널",
+     "purpose": "이번 주 채널에 나갈 글 한눈에",
+     "elements": [
+      {
+       "type": "title",
+       "text": "채널 · 자동 운영 켜짐"
+      },
+      {
+       "type": "tabs",
+       "items": [
+        "예정",
+        "검수 필요 5",
+        "올린 글"
+       ],
+       "active": 0
+      },
+      {
+       "type": "table",
+       "columns": [
+        "언제",
+        "종류",
+        "내용",
+        "상태"
+       ],
+       "rows": 8
+      },
+      {
+       "type": "button",
+       "label": "검수 필요 5개 보기",
+       "variant": "primary"
+      },
+      {
+       "type": "button",
+       "label": "새 글",
+       "variant": "secondary",
+       "to": "b_post"
+      },
+      {
+       "type": "button",
+       "label": "고정 메뉴 다시 올리기",
+       "variant": "text",
+       "to": "b_menu"
+      }
+     ],
+     "nav_current": "채널"
+    },
+    {
+     "id": "b_post",
+     "title": "새 글",
+     "purpose": "종류 고르고 쓰기 / AI 초안",
+     "elements": [
+      {
+       "type": "title",
+       "text": "새 글"
+      },
+      {
+       "type": "tabs",
+       "items": [
+        "공지",
+        "표현 카드",
+        "투표",
+        "퀴즈",
+        "소식"
+       ],
+       "active": 0
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "내용"
+        },
+        {
+         "label": "보낼 곳 (채널 / 봇 / 반 그룹)"
+        },
+        {
+         "label": "언제"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "초안을 AI로",
+       "variant": "text"
+      },
+      {
+       "type": "button",
+       "label": "예약하기",
+       "variant": "primary",
+       "to": "b_channel"
+      }
+     ],
+     "nav_current": "채널",
+     "note": "'공지'도 여기로 합침"
+    },
+    {
+     "id": "b_menu",
+     "title": "채널 고정 메뉴",
+     "purpose": "채널 첫 화면 메뉴 5개",
+     "elements": [
+      {
+       "type": "title",
+       "text": "채널 고정 메뉴"
+      },
+      {
+       "type": "list",
+       "items": [
+        "TOPIK 일정",
+        "🇺🇿 접수",
+        "🇰🇷 접수",
+        "수준 테스트",
+        "Story TOPIK"
+       ]
+      },
+      {
+       "type": "button",
+       "label": "올리고 고정하기",
+       "variant": "primary",
+       "to": "b_channel"
+      }
+     ],
+     "nav_current": "채널"
+    },
+    {
+     "id": "b_settings",
+     "title": "설정",
+     "purpose": "가끔 바꾸는 것만",
+     "elements": [
+      {
+       "type": "title",
+       "text": "설정"
+      },
+      {
+       "type": "tabs",
+       "items": [
+        "연락처",
+        "TOPIK 시험 일정",
+        "자료실",
+        "기출"
+       ],
+       "active": 0
+      },
+      {
+       "type": "form",
+       "fields": [
+        {
+         "label": "질문 받는 텔레그램 @"
+        },
+        {
+         "label": "결제 계좌"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "label": "저장",
+       "variant": "primary"
+      }
+     ],
+     "nav_current": "설정",
+     "end": true
+    }
+   ]
+  }
+ ]
+}
