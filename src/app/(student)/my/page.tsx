@@ -4,6 +4,7 @@ import { requireMe } from "@/lib/session";
 import { myClass, visibleLessons, myProgress, lessonState, daysLeft, sLang } from "@/lib/student";
 import { classGroupLinks, directContact } from "@/lib/questions";
 import { switchLang } from "./actions";
+import { enrollView, payDeadline, kstShort } from "@/lib/enroll";
 
 // 내 정보 (2026-12-11 개편) — 내 수강 상태 · 숫자 3개 · 도움(그룹방·1:1) · 설정. 수업·복습은 탭에 있으니 뺐다
 export const dynamic = "force-dynamic";
@@ -12,7 +13,8 @@ export const metadata: Metadata = { title: "Story TOPIK" };
 const T = {
   ko: {
     hi: (n: string) => `안녕하세요, ${n}님`,
-    st: { active: "수강 중", proof: "입금 확인 중", applied: "신청 완료 · 입금 대기", none: "아직 수강 중인 반이 없어요" },
+    st: { active: "수강 중", proof: "수강 신청 완료 · 입금 확인 중", applied: "입금 대기", free_wait: "신청 확인 중", none: "아직 수강 신청된 반이 없어요" },
+    until: (d: string) => `${d}(한국 시간)까지 입금 사진을 보내 주세요`, payNow: "입금 사진 보내기",
     left: (n: number) => (n >= 0 ? `종강까지 ${n}일` : "종강"),
     done: "완료한 수업", avg: "평균 점수", words: "배운 단어",
     pay: "수강 신청 · 입금", paySub: "반 신청, 입금 사진 보내기",
@@ -23,7 +25,8 @@ const T = {
   },
   uz: {
     hi: (n: string) => `Assalomu alaykum, ${n}`,
-    st: { active: "O‘qimoqda", proof: "To‘lov tekshirilmoqda", applied: "Ariza qabul qilindi · to‘lov kutilmoqda", none: "Hali kursga yozilmagansiz" },
+    st: { active: "O‘qimoqda", proof: "Kursga yozilish yakunlandi · to‘lov tekshirilmoqda", applied: "To‘lov kutilmoqda", free_wait: "Ariza ko‘rib chiqilmoqda", none: "Hali kursga yozilmagansiz" },
+    until: (d: string) => `${d} gacha (Koreya vaqti) to‘lov chekini yuboring`, payNow: "To‘lov chekini yuborish",
     left: (n: number) => (n >= 0 ? `Kurs tugashiga ${n} kun` : "Kurs tugagan"),
     done: "Tugatilgan darslar", avg: "O‘rtacha ball", words: "O‘rganilgan so‘zlar",
     pay: "Kursga yozilish · to‘lov", paySub: "Guruh tanlash, to‘lov chekini yuborish",
@@ -54,7 +57,9 @@ export default async function My() {
   const words = active ? lessons.reduce((a, d) => a + d.words.length, 0) : 0;
   const left = daysLeft(cls?.ends_on ?? null);
   const name = me.passport_name || me.tg_name || "";
-  const status = owner ? "" : cls ? `${cls.name} · ${t.st[(cls.status as "active" | "proof" | "applied")] ?? ""}${cls.status === "active" && left != null ? ` · ${t.left(left)}` : ""}` : t.st.none;
+  // 내 신청 상태 — 쇼핑몰 주문 내역처럼: 입금 대기 → 수강 신청 완료·입금 확인 중 → 수강 중
+  const v = enrollView(cls);
+  const status = owner ? "" : v === "none" ? t.st.none : `${cls!.name} · ${t.st[v]}${v === "active" && left != null ? ` · ${t.left(left)}` : ""}`;
 
   return (
     <>
@@ -62,6 +67,12 @@ export default async function My() {
         <h1>{t.hi(name)}</h1>
         {status ? <p>{status}</p> : null}
       </div>
+      {v === "applied" && cls ? (
+        <section className="panel now" aria-label={t.st.applied}>
+          <div><p className="meta">{t.until(kstShort(payDeadline(cls.created_at)))}</p></div>
+          <Link className="st-btn primary" href="/home">{t.payNow}</Link>
+        </section>
+      ) : null}
 
       <dl className="panel stats my-stats">
         <div><dt>{t.done}</dt><dd>{done}/{lessons.length}</dd></div>

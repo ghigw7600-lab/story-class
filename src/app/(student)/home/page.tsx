@@ -5,11 +5,14 @@ import { CLASS_COLS, type ClassRow, type Enrollment } from "@/lib/types";
 import { DAY_UZ, hhmm } from "@/lib/time";
 import JoinButton from "@/components/JoinButton";
 import { saveProfile, applyClass, uploadProof } from "./actions";
+import { levelRequired, myLevel, payDeadline, payOpen, kstShort } from "@/lib/enroll";
 
 const MSG: Record<string, { uz: string; ru: string; kind?: "ok" | "err" }> = {
-  applied: { uz: "Ariza qabul qilindi. Endi to'lov chekini yuboring.", ru: "Заявка принята. Теперь отправьте чек.", kind: "ok" },
+  applied: { uz: "Ariza qabul qilindi. 24 soat ichida to'lov chekini yuboring — aks holda ariza bekor bo'ladi.", ru: "Заявка принята. Отправьте чек в течение 24 часов — иначе заявка отменится.", kind: "ok" },
   free_applied: { uz: "Arizangiz qabul qilindi ✅ Tez orada shu botda javob beramiz.", ru: "Заявка принята ✅ Скоро ответим в этом боте.", kind: "ok" },
-  proof: { uz: "Chek yuborildi. Tasdiqlangach botga xabar keladi.", ru: "Чек отправлен. После подтверждения придёт сообщение в бот.", kind: "ok" },
+  proof: { uz: "Kursga yozilish yakunlandi ✅ To'lov tasdiqlangach darslar ochiladi va botga xabar keladi.", ru: "Запись оформлена ✅ После подтверждения оплаты уроки откроются, придёт сообщение в бот.", kind: "ok" },
+  expired: { uz: "To'lov muddati (24 soat) o'tib ketdi. Qaytadan yozilishingiz mumkin.", ru: "Срок оплаты (24 часа) истёк. Можно записаться снова.", kind: "err" },
+  level: { uz: "Avval daraja testini topshiring — natija botga yuborilgach yozilish ochiladi.", ru: "Сначала пройдите тест уровня — после отправки результата в бот запись откроется.", kind: "err" },
   full: { uz: "Bu guruhda joy qolmagan.", ru: "В этой группе нет мест.", kind: "err" },
   closed: { uz: "Bu guruhga yozilish yopilgan.", ru: "Запись в эту группу закрыта.", kind: "err" },
   name: { uz: "Ismni pasportdagidek lotin harflarida yozing.", ru: "Напишите имя латиницей, как в паспорте.", kind: "err" },
@@ -55,7 +58,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ m
     db().from("classes").select(CLASS_COLS).in("status", ["waitlist", "open", "running"]).order("starts_on", { ascending: true }),
   ]);
   const cls = new Map(((classes ?? []) as ClassRow[]).map((c) => [c.id, c]));
-  const myEnroll = (mine ?? []) as Enrollment[];
+  // 입금 기한(24시간)이 지난 '입금 대기'는 내 반에서 빼고 다시 신청할 수 있게 (예약 실행이 곧 정리함)
+  const myEnroll = ((mine ?? []) as Enrollment[]).filter((e) => !(e.status === "applied" && cls.get(e.class_id)?.kind !== "free" && !payOpen(e.created_at)));
+  const needLevel = me.role !== "owner" && (await levelRequired()) && !(await myLevel(me.tg_id));
   // 거절된 반은 다시 신청 못 하게 목록에서도 뺌
   const { data: rej } = await db().from("enrollments").select("class_id").eq("tg_id", me.tg_id).eq("status", "rejected");
   const mineIds = new Set([...myEnroll.map((e) => e.class_id), ...(rej ?? []).map((r) => r.class_id)]);
@@ -97,6 +102,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ m
                 <form action={uploadProof}>
                   <input type="hidden" name="enrollment_id" value={e.id} />
                   <p className="muted">{t(L, "fee")}: {money(c)}</p>
+                  {e.status === "applied" ? <p className="muted">{L === "ru" ? "Оплатить до" : "To'lov muddati"}: <b>{kstShort(payDeadline(e.created_at))}</b> {L === "ru" ? "(по Корее)" : "(Koreya vaqti)"}</p> : null}
                   <label>{t(L, "upload_proof")}<input className="input" type="file" name="file" accept="image/*,application/pdf" required style={{ paddingTop: 8 }} /></label>
                   <button className="btn primary big">{t(L, "send")}</button>
                 </form>
@@ -106,6 +112,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ m
         })}
 
         {openList.length > 0 && <h2>{t(L, "open_classes")}</h2>}
+        {openList.length > 0 && needLevel ? (
+          <div className="notice">
+            {L === "ru" ? "Чтобы записаться, сначала пройдите тест уровня (20 вопросов · ~6 минут) и нажмите кнопку отправки результата в бот." : "Yozilish uchun avval daraja testini topshiring (20 savol · ~6 daqiqa) va natijani botga yuborish tugmasini bosing."}
+            <p style={{ marginTop: 8 }}><a className="btn primary" href="/uz/level">{L === "ru" ? "Пройти тест" : "Testni boshlash"}</a></p>
+          </div>
+        ) : null}
         {openList.map((c) => {
           const left = c.capacity - (taken.get(c.id) ?? 0);
           return (
@@ -124,7 +136,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ m
                 {c.kind !== "free" && <>{t(L, "fee")}: {money(c)} · </>}{t(L, "seats")}: {Math.max(left, 0)}/{c.capacity}
               </p>
               {c.kind === "free" && <p className="muted">⚠ {t(L, "free_rule")}</p>}
-              <button className="btn primary big" disabled={left <= 0}>{left > 0 ? t(L, "apply") : t(L, "full")}</button>
+              <button className={`btn big ${needLevel ? "" : "primary"}`} disabled={left <= 0 || needLevel}>{left > 0 ? t(L, "apply") : t(L, "full")}</button>
             </form>
           );
         })}

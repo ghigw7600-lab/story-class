@@ -79,6 +79,15 @@
 .lp .ib { min-width: 48px; min-height: 48px; border-radius: 12px; border: 1px solid var(--lp-line); background: var(--lp-bg); display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 14px; font-weight: 600; }
 .lp .ib.main { width: 64px; height: 56px; background: var(--lp-primary); color: #fff; border-color: var(--lp-primary); }
 .lp .ib.speed { min-width: 64px; }
+/* 10초 버튼: 눈에 띄지 않게 작게(테두리·면 없음), 누르는 영역은 44px 유지 */
+.lp .ib.jump { min-width: 44px; min-height: 44px; border-color: transparent; background: transparent; color: var(--lp-alt); font-size: 13px; gap: 2px; }
+.lp .ib.jump:hover { color: var(--lp-label); }
+/* 화면 두 번 톡 → ±10초 안내 */
+.lp-board { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.lp .lp-tap { position: absolute; top: 50%; transform: translateY(-50%); padding: 8px 16px; border-radius: 999px; background: rgba(0,0,0,.45); color: #fff; font-size: 16px; font-weight: 700; pointer-events: none; }
+.lp .lp-tap[data-side="l"] { left: 16px; }
+.lp .lp-tap[data-side="r"] { right: 16px; }
+.lp-btn.text { background: transparent; color: var(--chalk); text-decoration: underline; text-underline-offset: 3px; font-weight: 400; }
 .lp .ic-pause, .lp[data-state="playing"] .ic-play { display: none; }
 .lp[data-state="playing"] .ic-pause { display: block; }
 .lp-chs { list-style: none; margin: 0; padding: 0 16px 16px; display: grid; gap: 4px; }

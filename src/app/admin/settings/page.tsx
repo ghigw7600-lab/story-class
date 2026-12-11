@@ -2,22 +2,23 @@ import Link from "next/link";
 import { requireOwner } from "@/lib/session";
 import { db } from "@/lib/db";
 import { directContact } from "@/lib/questions";
-import { setContact, setGroup } from "../lessons/actions";
+import { setContact, setGroup, setLevelRequired } from "../lessons/actions";
+import { levelRequired } from "@/lib/enroll";
 
-// 설정 › 연락처·그룹방 (2026-12-11) — 가끔 바꾸는 것만. 질문 받는 개인 계정·반 그룹방은 예전 '매일 수업' 화면에서 옮겨 옴
+// 설정 › 연락처·그룹방·수강 신청 규칙 (2026-12-11) — 가끔 바꾸는 것만. 질문 받는 개인 계정·반 그룹방은 예전 '매일 수업' 화면에서 옮겨 옴
 export const dynamic = "force-dynamic";
-const MSG: Record<string, string> = { group: "반 그룹방을 저장했어요.", contact: "질문 받는 개인 계정을 저장했어요." };
+const MSG: Record<string, string> = { group: "반 그룹방을 저장했어요.", contact: "질문 받는 개인 계정을 저장했어요.", lv_on: "이제 수준 테스트를 봐야 수강 신청할 수 있어요.", lv_off: "이제 수준 테스트 없이도 수강 신청할 수 있어요." };
 
 export default async function Settings({ searchParams }: { searchParams: Promise<{ m?: string; e?: string }> }) {
   await requireOwner();
   const { m, e } = await searchParams;
-  const [contact, { data: classes }] = await Promise.all([
-    directContact(),
+  const [contact, lvOn, { data: classes }] = await Promise.all([
+    directContact(), levelRequired(),
     db().from("classes").select("id, name, status, group_chat_id, group_link").in("status", ["open", "running"]).order("created_at"),
   ]);
   return (
     <div className="wrap">
-      <h1>연락처·그룹방</h1>
+      <h1>연락처·그룹방·신청 규칙</h1>
       {m && MSG[m] && <div className="notice ok">{MSG[m]}</div>}
       {e && <div className="notice err">{decodeURIComponent(e)}</div>}
 
@@ -43,6 +44,15 @@ export default async function Settings({ searchParams }: { searchParams: Promise
             <button className="btn">저장</button>
           </form>
         ))}
+      </section>
+
+      <section aria-labelledby="lH">
+        <h2 id="lH">수강 신청 전 수준 테스트</h2>
+        <p className="muted">지금: <b>{lvOn ? "필수 (테스트를 봐야 신청 가능)" : "선택 (테스트 없이도 신청 가능)"}</b>. 학생이 테스트 결과 화면에서 [봇으로 보내기]를 눌러야 기록돼요. 입금 기한은 신청 후 24시간이에요.</p>
+        <form action={setLevelRequired}>
+          <input type="hidden" name="on" value={lvOn ? "off" : "on"} />
+          <button className="btn">{lvOn ? "필수 끄기" : "필수로 켜기"}</button>
+        </form>
       </section>
 
       <section aria-labelledby="bH">

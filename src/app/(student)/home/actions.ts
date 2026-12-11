@@ -5,6 +5,7 @@ import { db, logEvent } from "@/lib/db";
 import { requireMe } from "@/lib/session";
 import { notifyOwners } from "@/lib/notify";
 import { origin } from "@/lib/origin";
+import { levelRequired, myLevel, payOpen } from "@/lib/enroll";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 
@@ -30,14 +31,18 @@ export async function applyClass(f: FormData) {
   const me = await requireMe();
   const classId = str(f, "class_id");
   const { data: c } = await db().from("classes").select("id,name,status,capacity,kind,enroll_end").eq("id", classId).maybeSingle();
+  // 수준 테스트를 봐야 신청 가능 (관리 [설정]에서 끌 수 있음)
+  if (me.role !== "owner" && (await levelRequired()) && !(await myLevel(me.tg_id))) redirect("/home?m=level");
   // 신청은 '신청 받는 중'인 반만, 신청 마감일 전까지 (2026-12-03)
   const todayTk = new Date(Date.now() + 5 * 3600_000).toISOString().slice(0, 10);
   if (!c || c.status !== "open" || (c.enroll_end && c.enroll_end < todayTk)) redirect("/home?m=closed");
   const { count } = await db().from("enrollments").select("id", { count: "exact", head: true }).eq("class_id", classId).eq("status", "active");
   if ((count ?? 0) >= c.capacity) redirect("/home?m=full");
-  const { data: old } = await db().from("enrollments").select("id,status").eq("class_id", classId).eq("tg_id", me.tg_id).maybeSingle();
-  if (old && old.status !== "dropped") redirect("/home");
-  if (old) await db().from("enrollments").update({ status: "applied", proof_path: null, proof_at: null }).eq("id", old.id);
+  const { data: old } = await db().from("enrollments").select("id,status,created_at").eq("class_id", classId).eq("tg_id", me.tg_id).maybeSingle();
+  const lapsed = old?.status === "applied" && c.kind !== "free" && !payOpen(old.created_at); // 기한 지났는데 아직 정리 전
+  if (old && old.status !== "dropped" && !lapsed) redirect("/home");
+  // 다시 신청 = 새 주문: 24시간 입금 기한도 지금부터
+  if (old) await db().from("enrollments").update({ status: "applied", proof_path: null, proof_at: null, reason: null, decided_at: null, created_at: new Date().toISOString() }).eq("id", old.id);
   else await db().from("enrollments").insert({ class_id: classId, tg_id: me.tg_id });
   await logEvent(me.tg_id, "apply", classId, c.name);
   const free = c.kind === "free";
@@ -54,8 +59,9 @@ export async function uploadProof(f: FormData) {
   const file = f.get("file");
   if (!(file instanceof File) || file.size === 0) redirect("/home?m=nofile");
   if (file.size > 10 * 1024 * 1024) redirect("/home?m=big");
-  const { data: e } = await db().from("enrollments").select("id,tg_id,status,class_id,classes(name)").eq("id", enrollId).maybeSingle();
+  const { data: e } = await db().from("enrollments").select("id,tg_id,status,class_id,created_at,classes(name)").eq("id", enrollId).maybeSingle();
   if (!e || e.tg_id !== me.tg_id || e.status === "dropped" || e.status === "rejected") redirect("/home");
+  if (e.status === "applied" && !payOpen(e.created_at)) redirect("/home?m=expired");
   const ext = (file.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5) || "jpg";
   const path = `${me.tg_id}/${e.id}-${Date.now()}.${ext}`;
   const up = await db().storage.from("proofs").upload(path, file, { contentType: file.type || "image/jpeg" });

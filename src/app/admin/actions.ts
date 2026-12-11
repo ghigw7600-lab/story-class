@@ -33,7 +33,7 @@ function classFields(f: FormData) {
     starts_on: str(f, "starts_on") || null,
     ends_on: str(f, "ends_on") || null,
     enroll_end: str(f, "enroll_end") || null,
-    capacity: num(f, "capacity") ?? 12,
+    capacity: num(f, "capacity") ?? 15,
     min_students: num(f, "min_students"),
     fee: kind === "free" ? null : num(f, "fee"),
     fee_note: kind === "free" ? null : str(f, "fee_note") || null,

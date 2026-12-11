@@ -98,3 +98,11 @@ export async function setContact(f: FormData) {
   await logEvent(me.tg_id, "settings", "direct_contact", u || "(비움)");
   toSettings("m=contact");
 }
+
+// 수강 신청 전 수준 테스트 필수 켜기/끄기 (2026-12-11 대표 — 반응 보고 바꿀 수 있게)
+export async function setLevelRequired(f: FormData) {
+  await requireOwner();
+  const on = str(f, "on") === "on";
+  await setSetting("level_required", on ? "on" : "off");
+  toSettings(on ? "m=lv_on" : "m=lv_off");
+}

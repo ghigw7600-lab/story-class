@@ -4,7 +4,7 @@ import { DAY_KO, hhmm } from "@/lib/time";
 type Teacher = { tg_id: number; passport_name: string | null; tg_name: string | null };
 
 // 반 만들기·고치기 — 칸 17개를 ① 어떤 반 ② 언제 ③ 인원·강사 로 나눔 (상태는 반 화면 위 상태 바에서만 바꿈)
-// 무료반 기본값(2026-12-03 대표 결정): 최소 5명 · 정원 12명 · TOPIK 2급 이상
+// 기본값: 최소 5명 · 정원 15명(2026-12-11 대표) · TOPIK 2급 이상
 export default function ClassForm({ c, teachers, action, submit }: { c?: ClassRow; teachers: Teacher[]; action: (f: FormData) => Promise<void>; submit: string }) {
   return (
     <form action={action} className="card">
@@ -60,7 +60,7 @@ export default function ClassForm({ c, teachers, action, submit }: { c?: ClassRo
       <h3 className="step">③ 인원 · 강사 · 돈</h3>
       <div className="form-grid">
         <label>최소 개강 인원<input className="input" name="min_students" inputMode="numeric" defaultValue={c?.min_students ?? 5} /></label>
-        <label>정원<input className="input" name="capacity" inputMode="numeric" defaultValue={c?.capacity ?? 12} /></label>
+        <label>정원<input className="input" name="capacity" inputMode="numeric" defaultValue={c?.capacity ?? 15} /></label>
         <label>강사 (한 번 로그인한 사람 중에서)<select className="input" name="teacher_tg" defaultValue={c?.teacher_tg ?? ""}>
           <option value="">— 아직 없음 —</option>
           {teachers.map((p) => <option key={p.tg_id} value={p.tg_id}>{p.passport_name ?? p.tg_name} ({p.tg_id})</option>)}

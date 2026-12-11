@@ -15,7 +15,7 @@ export const SECTIONS: { label: string; href: string; items: Item[] }[] = [
     { href: "/admin/channel", label: "퀴즈" }, { href: "/admin/cards", label: "아침 카드" }, { href: "/admin/menu", label: "고정 메뉴" },
   ] },
   { label: "설정", href: "/admin/settings", items: [
-    { href: "/admin/settings", label: "연락처·그룹방" }, { href: "/admin/exams", label: "시험 일정" }, { href: "/admin/library", label: "자료실" }, { href: "/admin/past", label: "기출 해설" },
+    { href: "/admin/settings", label: "연락처·신청 규칙" }, { href: "/admin/exams", label: "시험 일정" }, { href: "/admin/library", label: "자료실" }, { href: "/admin/past", label: "기출 해설" },
   ] },
 ];
 const itemOn = (path: string, it: Item) => (it.href === "/admin" ? path === "/admin" : path.startsWith(it.match ?? it.href));

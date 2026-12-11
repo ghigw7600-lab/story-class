@@ -13,18 +13,18 @@ export const sLang = (me: Person): SLang => (me.lang === "ko" ? "ko" : "uz");
 
 export type Progress = { lesson_id: number; watched_sec: number; finished: boolean; score: number | null; answers: number[] | null; updated_at: string };
 
-export type MyClass = { name: string; status: string; ends_on: string | null; starts_on: string | null; group_link: string | null };
+export type MyClass = { name: string; status: string; created_at: string; kind: string | null; ends_on: string | null; starts_on: string | null; group_link: string | null };
 
 /** 내 수강 상태: 수강 중이면 그 반, 아니면 가장 최근 신청 */
 export async function myClass(tgId: number): Promise<MyClass | null> {
   const { data } = await db().from("enrollments")
-    .select("status, created_at, classes(name, ends_on, starts_on, group_link)")
+    .select("status, created_at, classes(name, kind, ends_on, starts_on, group_link)")
     .eq("tg_id", tgId).not("status", "in", "(dropped,rejected)").order("created_at", { ascending: false });
-  type Row = { status: string; classes: { name: string; ends_on: string | null; starts_on: string | null; group_link: string | null } | null };
+  type Row = { status: string; created_at: string; classes: { name: string; kind: string | null; ends_on: string | null; starts_on: string | null; group_link: string | null } | null };
   const rows = (data ?? []) as unknown as Row[];
   const r = rows.find((x) => x.status === "active") ?? rows[0];
   if (!r?.classes) return null;
-  return { name: r.classes.name, status: r.status, ends_on: r.classes.ends_on, starts_on: r.classes.starts_on, group_link: r.classes.group_link };
+  return { name: r.classes.name, status: r.status, created_at: r.created_at, kind: r.classes.kind, ends_on: r.classes.ends_on, starts_on: r.classes.starts_on, group_link: r.classes.group_link };
 }
 
 /** 학생이 볼 수 있는 수업 (올라간 것). 원장은 승인된 것까지 미리 봄. 최신순 */

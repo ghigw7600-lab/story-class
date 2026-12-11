@@ -10,7 +10,7 @@ import "./lesson-player.css";
 type Lang = "ko" | "uz";
 const T = {
   ko: {
-    reviewed: "원장 검수", start: "수업 시작", resume: "멈춘 곳부터 이어보기", loading: "수업 불러오는 중…",
+    reviewed: "원장 검수", start: "수업 시작", resume: "이어서 보기", fromStart: "처음부터 보기", at: (s: string) => `${s}부터 이어서 시작해요`, loading: "수업 불러오는 중…",
     error: "음성을 불러오지 못했어요. 인터넷을 확인하고 다시 시도하세요.", retry: "다시 시도", quiz: "문제",
     end: "수업 끝", replay: "다시 보기", hint: "한국어 문장과 우즈벡어 설명이 여기에 나옵니다.",
     play: "재생", pause: "일시정지", back: "10초 뒤로", fwd: "10초 앞으로", speed: "속도", track: "수업 시간",
@@ -18,7 +18,7 @@ const T = {
     meta: (s: number, c: number) => (s >= 90 ? `${Math.round(s / 60)}분` : `${s}초`) + ` · 챕터 ${c}개`,
   },
   uz: {
-    reviewed: "Direktor tekshirgan", start: "Darsni boshlash", resume: "Toʻxtagan joydan davom etish", loading: "Dars yuklanmoqda…",
+    reviewed: "Direktor tekshirgan", start: "Darsni boshlash", resume: "Davom etish", fromStart: "Boshidan koʻrish", at: (s: string) => `${s} dan davom etadi`, loading: "Dars yuklanmoqda…",
     error: "Ovoz yuklanmadi. Internetni tekshirib, qayta urinib koʻring.", retry: "Qayta urinish", quiz: "Savol",
     end: "Dars tugadi", replay: "Qayta koʻrish", hint: "Koreyscha gap va oʻzbekcha izoh shu yerda chiqadi.",
     play: "Boshlash", pause: "Pauza", back: "10 soniya orqaga", fwd: "10 soniya oldinga", speed: "Tezlik", track: "Dars vaqti",
@@ -30,8 +30,9 @@ const T = {
 const fmt = (s: number) => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export default function LessonPlayer({ lesson: L, lang, endTitle, endSub, endCta, note, onEnd, onProgress }: {
+export default function LessonPlayer({ lesson: L, lang, resumeAt = 0, endTitle, endSub, endCta, note, onEnd, onProgress }: {
   lesson: Lesson; lang: Lang;
+  resumeAt?: number; // 서버에 저장된 들은 위치(초) — 이 기기에 기록이 없을 때 이어보기 기준
   endTitle?: string; endSub?: string; endCta?: { href: string; label: string };
   note?: string; // 플레이어 아래 한 줄 (음성 안내 등)
   onEnd?: () => void;
@@ -55,6 +56,12 @@ export default function LessonPlayer({ lesson: L, lang, endTitle, endSub, endCta
     L.chapters.forEach((c) => { starts.push(total); total += c.duration; });
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const key = "st-pos-" + L.id;
+    // 이어보기: 이 기기의 마지막 위치 → 없으면 서버 기록. 큰 재생 버튼이 바로 그 위치부터 시작.
+    let saved: { g: number } | null = null;
+    try { saved = JSON.parse(localStorage.getItem(key) || "null"); } catch {}
+    const from = saved && saved.g > 2 && saved.g < total - 5 ? saved.g : resumeAt > 2 && resumeAt < total - 5 ? resumeAt : 0;
+    let started = false;
+    function begin(g: number) { if (g > 0) seek(g); play(); }
     const state = (s: string) => {
       box.dataset.state = s; const pl = s === "playing";
       q("play").setAttribute("aria-label", pl ? t.pause : t.play);
@@ -157,11 +164,20 @@ export default function LessonPlayer({ lesson: L, lang, endTitle, endSub, endCta
     async function play() {
       if (!audio.getAttribute("src")) { load(0); rebuild(0); }
       if (box.dataset.state === "ended") seek(0);
-      state("loading");
+      started = true; state("loading");
       try { audio.playbackRate = speeds[sp]; await audio.play(); state("playing"); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
       catch (err) { if ((err as Error).name !== "AbortError") state("error"); }
     }
-    function pause() { audio.pause(); if (box.dataset.state === "playing") state("paused"); if (maxG > 0) cb.current.onProgress?.(Math.round(maxG)); }
+    // 지금 위치를 이 기기에 저장 (멈춤·페이지 닫힘 때도 — 다시 들어오면 여기서부터)
+    function savePos() {
+      if (!audio.getAttribute("src") || box.dataset.state === "ended") return;
+      try { localStorage.setItem(key, JSON.stringify({ g: starts[ch] + audio.currentTime })); } catch {}
+    }
+    function pause() { audio.pause(); savePos(); if (box.dataset.state === "playing") state("paused"); if (maxG > 0) cb.current.onProgress?.(Math.round(maxG)); }
+    const onHide = () => { savePos(); if (maxG > 0) cb.current.onProgress?.(Math.round(maxG)); };
+    const onVis = () => { if (document.visibilityState === "hidden") onHide(); };
+    window.addEventListener("pagehide", onHide);
+    document.addEventListener("visibilitychange", onVis);
     audio.addEventListener("waiting", () => { if (!audio.paused) state("loading"); });
     audio.addEventListener("playing", () => state("playing"));
     audio.addEventListener("error", () => { if (audio.getAttribute("src")) state("error"); });
@@ -188,12 +204,28 @@ export default function LessonPlayer({ lesson: L, lang, endTitle, endSub, endCta
 
     // 조작
     const on = (r: string, f: () => void) => q(r).addEventListener("click", f);
-    on("play", () => (audio.paused ? play() : pause()));
-    on("bigPlay", play);
+    on("play", () => { if (!started) begin(from); else if (audio.paused) play(); else pause(); });
+    on("bigPlay", () => begin(from));
     on("retry", () => { const g = starts[ch] + audio.currentTime; audio.removeAttribute("src"); load(ch); seek(g); play(); });
     on("replay", () => { quizDone.clear(); seek(0); play(); });
-    on("back", () => seek(starts[ch] + audio.currentTime - 10));
-    on("fwd", () => seek(starts[ch] + audio.currentTime + 10));
+    const now = () => (audio.getAttribute("src") ? starts[ch] + audio.currentTime : 0);
+    on("back", () => seek(now() - 10));
+    on("fwd", () => seek(now() + 10));
+    // 화면 두 번 톡: 왼쪽 = 10초 뒤로, 오른쪽 = 10초 앞으로 (유튜브식). 안내 표시는 0.6초.
+    let lastTap = 0, flashT = 0;
+    board.addEventListener("pointerup", (e) => {
+      const st = box.dataset.state;
+      if (st !== "playing" && st !== "paused") return;
+      if ((e.target as HTMLElement).closest("button")) return;
+      const t0 = Date.now();
+      if (t0 - lastTap > 320) { lastTap = t0; return; }
+      lastTap = 0;
+      const r = board.getBoundingClientRect(), left = e.clientX - r.left < r.width / 2;
+      seek(now() + (left ? -10 : 10));
+      const f = q("tap"); f.textContent = left ? "−10" : "+10"; f.dataset.side = left ? "l" : "r"; f.hidden = false;
+      clearTimeout(flashT); flashT = window.setTimeout(() => { f.hidden = true; }, 600);
+    });
+    board.addEventListener("dblclick", (e) => e.preventDefault());
     on("speed", () => { sp = (sp + 1) % speeds.length; audio.playbackRate = speeds[sp]; q("speed").textContent = speeds[sp] + "×"; });
     const tr = q("track");
     const fromX = (x: number) => { const r = tr.getBoundingClientRect(); return (x - r.left) / r.width * total; };
@@ -203,13 +235,17 @@ export default function LessonPlayer({ lesson: L, lang, endTitle, endSub, endCta
       if (e.key === "ArrowLeft") seek(starts[ch] + audio.currentTime - 5);
       if (e.key === "ArrowRight") seek(starts[ch] + audio.currentTime + 5);
     });
-    let saved: { g: number } | null = null;
-    try { saved = JSON.parse(localStorage.getItem(key) || "null"); } catch {}
-    if (saved && saved.g > 2) { const r = q("resume"); r.hidden = false; const g = saved.g; r.addEventListener("click", () => { seek(g); play(); }); }
+    // 이어보기: 이 기기의 마지막 위치 → 없으면 서버 기록. 큰 재생 버튼이 바로 그 위치부터 시작.
+    if (from > 0) {
+      q("bigLabel").textContent = t.resume;
+      q("startMeta").textContent = t.at(fmt(from));
+      const r = q("resume"); r.hidden = false; r.addEventListener("click", () => begin(0));
+      paintBar(from);
+    }
     state("idle");
 
-    return () => { cancelAnimationFrame(raf); clearTimeout(laserT); audio.pause(); audio.removeAttribute("src"); audio.load(); };
-  }, [L, lang, t]);
+    return () => { onHide(); window.removeEventListener("pagehide", onHide); document.removeEventListener("visibilitychange", onVis); cancelAnimationFrame(raf); clearTimeout(laserT); clearTimeout(flashT); audio.pause(); audio.removeAttribute("src"); audio.load(); };
+  }, [L, lang, t, resumeAt]);
 
   return (
     <div className="lp" ref={root} data-state="idle">
@@ -220,13 +256,14 @@ export default function LessonPlayer({ lesson: L, lang, endTitle, endSub, endCta
       <div className="lp-board" data-r="board">
         <div className="lines" data-r="lines" lang="ko" />
         <div className="laser" data-r="laser" aria-hidden="true" />
+        <div className="lp-tap" data-r="tap" aria-hidden="true" hidden />
         <div className="ov ov-start">
           <button className="big" data-r="bigPlay" type="button" aria-label={t.play}>
             <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
           </button>
-          <h3>{t.start}</h3>
+          <h3 data-r="bigLabel">{t.start}</h3>
           <p className="meta" data-r="startMeta" />
-          <button className="lp-btn line" data-r="resume" type="button" hidden>{t.resume}</button>
+          <button className="lp-btn text" data-r="resume" type="button" hidden>{t.fromStart}</button>
         </div>
         <div className="ov ov-load" role="status">
           <div className="sk" /><div className="sk s2" />
@@ -264,15 +301,15 @@ export default function LessonPlayer({ lesson: L, lang, endTitle, endSub, endCta
         <div className="times"><span data-r="tNow">0:00</span><span data-r="tAll">0:00</span></div>
       </div>
       <div className="lp-ctrl">
-        <button className="ib" data-r="back" type="button" aria-label={t.back}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>10
+        <button className="ib jump" data-r="back" type="button" aria-label={t.back}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>10
         </button>
         <button className="ib main" data-r="play" type="button" aria-label={t.play}>
           <svg className="ic-play" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
           <svg className="ic-pause" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg>
         </button>
-        <button className="ib" data-r="fwd" type="button" aria-label={t.fwd}>
-          10<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>
+        <button className="ib jump" data-r="fwd" type="button" aria-label={t.fwd}>
+          10<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>
         </button>
         <button className="ib speed" data-r="speed" type="button" aria-label={t.speed}>1×</button>
       </div>

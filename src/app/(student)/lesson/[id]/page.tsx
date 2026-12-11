@@ -56,7 +56,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
         </nav>
       ) : null}
 
-      {d.lesson ? <section id="v" aria-label={T.steps[0]}><Watch id={d.id} lesson={d.lesson} lang={lang} /></section> : <p className="muted">{T.noLesson}</p>}
+      {d.lesson ? <section id="v" aria-label={T.steps[0]}><Watch id={d.id} lesson={d.lesson} lang={lang} resumeAt={p?.finished ? 0 : p?.watched_sec ?? 0} /></section> : <p className="muted">{T.noLesson}</p>}
 
       {d.questions.length ? (
         <section id="q" aria-labelledby="qH" className="dl-sec">

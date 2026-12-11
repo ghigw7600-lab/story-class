@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { requireMe } from "@/lib/session";
 import { isActiveStudent, kstToday, KIND_KO, KIND_UZ } from "@/lib/daily";
@@ -7,6 +6,7 @@ import { visibleLessons, myProgress, myClass, lessonState, weekNo, thisWeek, sLa
 import MetroLine from "@/components/MetroLine";
 import "@/components/metro.css";
 import LessonItem from "../LessonItem";
+import { enrollView, payDeadline, kstShort } from "@/lib/enroll";
 
 // 강의실 (2026-12-11 개편) — 오늘 할 수업 1개(주 버튼 1개) → 노선도(몇 주차) → 이번 주 → 놓친 수업.
 // 통계 패널·필터는 뺐다 (지금 할 일만). 우즈벡어는 현지인 확인 필요.
@@ -26,6 +26,12 @@ const T = {
     days: ["월", "화", "수", "목", "금", "토"],
     st: { done: "완료", doing: "학습 중", new: "안 봄", soon: "예정", none: "수업 없음" },
     left: (n: number) => `${n}개`,
+    gate: {
+      none: { h: "아직 수강 신청된 반이 없어요", p: "수준 테스트를 보고 반을 신청한 뒤 입금하면, 매일 수업이 여기에 열려요.", cta: "수강 신청하기", alt: "과정 소개 보기" },
+      applied: { h: "입금을 기다리고 있어요", p: (c: string, d: string) => `${c} · ${d}(한국 시간)까지 입금 사진을 보내 주세요. 기한이 지나면 신청이 취소돼요.`, cta: "입금 사진 보내기" },
+      proof: { h: "수강 신청이 완료됐어요", p: (c: string) => `${c} · 원장님이 입금을 확인하면 수업이 열리고 텔레그램으로 알려 드려요.`, cta: "내 신청 보기" },
+      free_wait: { h: "신청을 확인하고 있어요", p: (c: string) => `${c} · 확인되면 텔레그램으로 알려 드려요.`, cta: "내 신청 보기" },
+    },
   },
   uz: {
     h: "Dars xonasi",
@@ -39,6 +45,12 @@ const T = {
     days: ["Du", "Se", "Ch", "Pa", "Ju", "Sh"],
     st: { done: "Tugatildi", doing: "Davom etmoqda", new: "Ko‘rilmagan", soon: "Kutilmoqda", none: "Dars yo‘q" },
     left: (n: number) => `${n} ta`,
+    gate: {
+      none: { h: "Hali kursga yozilmagansiz", p: "Daraja testini topshirib, guruhga yoziling va to‘lov qiling — har kungi darslar shu yerda ochiladi.", cta: "Kursga yozilish", alt: "Kurs haqida" },
+      applied: { h: "To‘lovingizni kutyapmiz", p: (c: string, d: string) => `${c} · ${d} gacha (Koreya vaqti) to‘lov chekini yuboring. Muddat o‘tsa, ariza bekor bo‘ladi.`, cta: "To‘lov chekini yuborish" },
+      proof: { h: "Kursga yozilish yakunlandi", p: (c: string) => `${c} · To‘lov tasdiqlangach darslar ochiladi va Telegram orqali xabar beramiz.`, cta: "Arizamni ko‘rish" },
+      free_wait: { h: "Arizangiz ko‘rib chiqilmoqda", p: (c: string) => `${c} · Tasdiqlangach Telegram orqali xabar beramiz.`, cta: "Arizamni ko‘rish" },
+    },
   },
 };
 
@@ -54,13 +66,27 @@ export default async function ClassRoom({ searchParams }: { searchParams: Promis
     owner ? true : isActiveStudent(me.tg_id), visibleLessons(owner), myProgress(me.tg_id), owner ? null : myClass(me.tg_id),
   ]);
 
-  // 수강 전 학생은 강의실 대신 홈(과정 소개 → 수강 신청)으로 (2026-12-11 대표)
-  if (!active) redirect(L === "uz" ? "/uz?home=1" : "/?home=1");
-
   // 몇 주차: 반 시작일 기준. 원장은 가장 오래된 수업 날짜 기준
   const start = cls?.starts_on ?? (lessons.length ? lessons[lessons.length - 1].publish_date : null);
   const w = weekNo(start);
   const head = <div className="pg-h"><h1>{t.h}</h1><p>{t.sub(w)}</p></div>;
+
+  // 수강 전 학생도 강의실에 들어옴 (2026-12-11 대표) — 내 신청 상태 + 다음 할 일 1개
+  if (!active) {
+    const v = enrollView(cls);
+    const g = t.gate;
+    const name = cls?.name ?? "";
+    const panel = v === "applied" ? (
+      <section className="panel empty"><h2>{g.applied.h}</h2><p>{g.applied.p(name, kstShort(payDeadline(cls!.created_at)))}</p><Link className="st-btn primary" href="/home">{g.applied.cta}</Link></section>
+    ) : v === "proof" || v === "free_wait" ? (
+      <section className="panel empty"><h2>{g[v].h}</h2><p>{g[v].p(name)}</p><Link className="st-btn" href="/my">{g[v].cta}</Link></section>
+    ) : (
+      <section className="panel empty"><h2>{g.none.h}</h2><p>{g.none.p}</p>
+        <div className="btns"><Link className="st-btn primary" href="/home">{g.none.cta}</Link><Link className="st-btn" href={L === "uz" ? "/uz?home=1" : "/?home=1"}>{g.none.alt}</Link></div>
+      </section>
+    );
+    return (<>{head}{panel}</>);
+  }
 
   if (!lessons.length) {
     return (<>{head}<section className="panel empty"><h2>{t.none}</h2><p>{t.noneP}</p></section></>);
