@@ -18,8 +18,10 @@ export async function importLesson(f: FormData) {
   const me = await requireOwner();
   const file = f.get("pack");
   if (!(file instanceof File) || !file.size) back("e=" + encodeURIComponent("JSON 파일을 골라 주세요"));
-  let pack: { publish_date?: string; kind?: string; title_ko?: string; title_uz?: string; lesson?: Lesson; questions?: Question[]; words?: WordItem[] };
+  let pack: { publish_date?: string; kind?: string; title_ko?: string; title_uz?: string; voice?: string; lesson?: Lesson; questions?: Question[]; words?: WordItem[] };
   try { pack = JSON.parse(await (file as File).text()); } catch { return back("e=" + encodeURIComponent("JSON 형식이 아니에요")); }
+  // 강사 목소리는 매일 같아야 함 → 시험용(윈도우) 음성으로 만든 묶음은 받지 않음 (2026-12-11)
+  if (pack.lesson && pack.voice && pack.voice !== "azure") back("e=" + encodeURIComponent("시험용(윈도우) 음성으로 만든 묶음이에요. 강사 목소리가 달라지니 --음성 azure 로 다시 만들어 올려 주세요."));
   const date = pack.publish_date ?? "";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) back("e=" + encodeURIComponent("publish_date(YYYY-MM-DD)가 없어요"));
   if (!pack.title_ko) back("e=" + encodeURIComponent("title_ko(강의 제목)가 없어요"));
@@ -28,7 +30,10 @@ export async function importLesson(f: FormData) {
 
   // 음성 올리기 → 강의 챕터 audio 를 저장소 주소로
   const lesson = pack.lesson ?? null;
-  const audios = f.getAll("audio").filter((x): x is File => x instanceof File && x.size > 0).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
+  // 파일 이름: ch1.mp3… = 강의 챕터 / q3.mp3… = 듣기 문제 음성
+  const allAudio = f.getAll("audio").filter((x): x is File => x instanceof File && x.size > 0);
+  const qAudio = new Map(allAudio.filter((x) => /^q\d+\.mp3$/i.test(x.name)).map((x) => [x.name.toLowerCase(), x]));
+  const audios = allAudio.filter((x) => !qAudio.has(x.name.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
   if (lesson && !audios.length) back("e=" + encodeURIComponent(`강의 음성 mp3 ${lesson.chapters.length}개를 함께 골라 주세요`));
   if (lesson && audios.length) {
     if (audios.length !== lesson.chapters.length) back("e=" + encodeURIComponent(`음성 ${audios.length}개 · 챕터 ${lesson.chapters.length}개 — 개수가 달라요`));
@@ -42,6 +47,20 @@ export async function importLesson(f: FormData) {
     }
   }
   if (lesson) lesson.id = `daily-${date}`;
+  // 듣기 문제 음성
+  const needQ = questions.filter((q) => q.audio && !/^https?:/.test(q.audio));
+  if (needQ.length) {
+    const sb = db().storage.from("lessons");
+    const stamp = Date.now().toString(36);
+    for (const q of needQ) {
+      const fq = qAudio.get(q.audio!.toLowerCase());
+      if (!fq) back("e=" + encodeURIComponent(`듣기 문제 음성 ${q.audio} 을(를) 함께 골라 주세요`));
+      const path = `${date}/${stamp}-${q.audio}`;
+      const up = await sb.upload(path, fq!, { contentType: "audio/mpeg", upsert: true });
+      if (up.error) back("e=" + encodeURIComponent(`듣기 음성 올리기 실패: ${up.error.message}`));
+      q.audio = sb.getPublicUrl(path).data.publicUrl;
+    }
+  }
   const dow = new Date(`${date}T00:00:00Z`).getUTCDay();
   const kind = KINDS.includes(pack.kind ?? "") ? pack.kind! : KIND_BY_DAY[dow] || "grammar";
   const { error } = await db().from("daily_lessons").upsert({

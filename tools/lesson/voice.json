@@ -1,0 +1,16 @@
+{
+ "_안내": "강사 목소리는 여기 한 곳에서만 정한다(환경변수로 바꾸지 않음). 대표가 '목소리샘플'을 듣고 고르면 teacher.name 을 바꾸고 confirmed 를 true 로. 그 뒤로는 바꾸지 않는다 — 매일 같은 선생님.",
+ "teacher": { "name": "ko-KR-SunHiNeural", "rate": "-8%", "confirmed": false },
+ "slow_rate": "-22%",
+ "cast": {
+  "M": { "name": "ko-KR-InJoonNeural", "rate": "0%", "_역할": "듣기 문제 속 남자" },
+  "F": { "name": "ko-KR-YuJinNeural", "rate": "0%", "_역할": "듣기 문제 속 여자 (강사와 다른 목소리여야 함)" }
+ },
+ "candidates": ["ko-KR-SunHiNeural", "ko-KR-JiMinNeural", "ko-KR-YuJinNeural", "ko-KR-InJoonNeural"],
+ "sample": "안녕하세요, 스토리 TOPIK입니다. 오늘은 이유를 말할 때 쓰는 '-아서'와 '-으니까'를 비교해 볼게요. 비가 와서 늦었어요. 비가 오니까 우산을 가져가세요. 두 문장, 뭐가 다를까요? 잠깐 생각해 보세요.",
+ "persona": {
+  "_안내": "매일 같은 첫인사·끝인사 = 같은 선생님이 온다는 느낌. 바꾸려면 여기만 고치고 대표 확인.",
+  "open": "안녕하세요, 스토리 TOPIK입니다.",
+  "close": "오늘도 한 역 지났어요. 내일 또 만나요."
+ }
+}

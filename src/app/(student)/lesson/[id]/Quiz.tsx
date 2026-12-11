@@ -19,9 +19,9 @@ export default function Quiz({ lessonId, questions, lang, prev, next }: { lesson
 
   const L = lang === "ko"
     ? { n: (a: number) => `${a} / ${N}`, right: "정답이에요", wrong: "아쉬워요. 정답은", next: "다음 문제", end: "결과 보기",
-        res: "오늘 문제 결과", of: `${N}문제 중`, ok: "맞힘", good: "좋아요. 이 역은 통과입니다.", soso: "틀린 문제는 복습 탭에 모여요.", again: "다시 풀기", review: "틀린 문제 복습" }
+        res: "오늘 문제 결과", of: `${N}문제 중`, ok: "맞힘", good: "좋아요. 이 역은 통과입니다.", soso: "틀린 문제는 복습 탭에 모여요.", again: "다시 풀기", review: "틀린 문제 복습", script: "듣기 대본 보기", m: "남자", f: "여자" }
     : { n: (a: number) => `${a} / ${N}`, right: "To‘g‘ri", wrong: "Afsus. To‘g‘ri javob:", next: "Keyingi savol", end: "Natijani ko‘rish",
-        res: "Bugungi savollar natijasi", of: `${N} tadan`, ok: "to‘g‘ri", good: "Zo‘r. Bu bekatdan o‘tdingiz.", soso: "Xato savollar «Takrorlash» bo‘limida to‘planadi.", again: "Qayta yechish", review: "Xatolarni takrorlash" };
+        res: "Bugungi savollar natijasi", of: `${N} tadan`, ok: "to‘g‘ri", good: "Zo‘r. Bu bekatdan o‘tdingiz.", soso: "Xato savollar «Takrorlash» bo‘limida to‘planadi.", again: "Qayta yechish", review: "Xatolarni takrorlash", script: "Matnni ko‘rish", m: "Erkak", f: "Ayol" };
 
   function count(ps: number[]) { return ps.reduce((s, p, k) => s + (p === questions[k].answer ? 1 : 0), 0); }
 
@@ -64,6 +64,7 @@ export default function Quiz({ lessonId, questions, lang, prev, next }: { lesson
         <span>{L.n(i + 1)}</span>
         <div className="bar thin" role="progressbar" aria-valuenow={i + 1} aria-valuemin={1} aria-valuemax={N} aria-label={L.n(i + 1)}><i style={{ width: `${((i + 1) / N) * 100}%` }} /></div>
       </div>
+      {q.audio ? <audio key={q.audio} className="dq-audio" controls preload="none" src={q.audio} /> : null}
       <p className="dq-q" lang="ko" tabIndex={-1} ref={qRef}>{q.q}</p>
       <div className="dq-ch">
         {q.choices.map((c, k) => {
@@ -81,6 +82,12 @@ export default function Quiz({ lessonId, questions, lang, prev, next }: { lesson
             {p === q.answer ? L.right : <>{L.wrong} <span lang="ko">{q.answer + 1}) {q.choices[q.answer]}</span></>}
             {why ? <span className="dq-why">{why}</span> : null}
           </p>
+          {q.script?.length ? (
+            <details className="dq-script">
+              <summary>{L.script}</summary>
+              {q.script.map((ln, k) => <p key={k} lang="ko"><b>{ln.who === "M" ? L.m : ln.who === "F" ? L.f : ""}</b> {ln.say}</p>)}
+            </details>
+          ) : null}
           <button type="button" className="st-btn primary dq-next" onClick={go}>{i < N - 1 ? L.next : L.end}</button>
         </>
       ) : null}

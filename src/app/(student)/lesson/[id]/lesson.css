@@ -64,3 +64,9 @@
 .dl-ask { padding-bottom: var(--sp-16); }
 .dl-ask p { color: var(--label-alt); }
 .dl-ask .btns { margin-top: var(--sp-16); }
+
+/* 듣기 문제 (2026-12-11) */
+.dq-audio { width: 100%; margin: var(--sp-8) 0 var(--sp-16); }
+.dq-script { margin-top: var(--sp-16); font-size: var(--t-14); color: var(--label-alt); }
+.dq-script summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--primary-normal); }
+.dq-script p { margin: var(--sp-4) 0 0; }

@@ -88,7 +88,7 @@ export default async function LessonsAdmin({ searchParams }: { searchParams: Pro
         <form action={importLesson} className="card">
           <p className="muted">제작 도구가 만든 하루 묶음 JSON과 챕터 음성(mp3)을 함께 골라 주세요. 같은 날짜가 있으면 바꿔 넣고 &lsquo;검수 전&rsquo;으로 돌아가요.</p>
           <label>하루 묶음 (JSON)<input className="input" type="file" name="pack" accept="application/json,.json" required /></label>
-          <label>챕터 음성 (mp3, 여러 개 — 파일 이름 순서 = 챕터 순서)<input className="input" type="file" name="audio" accept="audio/mpeg,.mp3" multiple /></label>
+          <label>음성 (mp3 여러 개 — 폴더의 mp3를 모두 고르세요: ch1~3 강의 · q1… 듣기 문제)<input className="input" type="file" name="audio" accept="audio/mpeg,.mp3" multiple /></label>
           <button className="btn">올리기 (검수 전으로)</button>
         </form>
         </details>
