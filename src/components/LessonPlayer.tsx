@@ -96,7 +96,18 @@ export default function LessonPlayer({ lesson: L, lang, resumeAt = 0, endTitle, 
       const d = document.createElement("div");
       d.className = "ln " + e.style + (animate && !reduce ? "" : " now"); d.dataset.id = e.id; d.innerHTML = html;
       lines.appendChild(d);
+      fit(d);
     }
+    // 판서 한 줄은 한 줄로: 폭을 넘으면 글자를 줄임 (휴대폰 '글자 크게' 설정이면 낱말마다 줄이 끊겨 못 읽었음, 2026-12-12)
+    function fit(d: HTMLElement) {
+      d.style.fontSize = ""; d.style.whiteSpace = "";
+      const max = lines.clientWidth; if (!max) return;
+      let size = parseFloat(getComputedStyle(d).fontSize);
+      while (d.scrollWidth > max && size > 13) { size -= 1; d.style.fontSize = size + "px"; }
+      if (d.scrollWidth > max) d.style.whiteSpace = "normal"; // 그래도 길면 그때만 줄바꿈
+    }
+    const ro = new ResizeObserver(() => lines.querySelectorAll<HTMLElement>(".ln").forEach(fit));
+    ro.observe(lines);
     const findMark = (e: { line: string; target: string }) =>
       lines.querySelector<HTMLElement>(`.ln[data-id="${CSS.escape(e.line)}"] .m[data-t="${CSS.escape(e.target)}"]`);
     function apply(e: LessonEvent, animate: boolean) {
@@ -252,7 +263,7 @@ export default function LessonPlayer({ lesson: L, lang, resumeAt = 0, endTitle, 
     }
     state("idle");
 
-    return () => { onHide(); window.removeEventListener("pagehide", onHide); document.removeEventListener("visibilitychange", onVis); cancelAnimationFrame(raf); clearTimeout(laserT); clearTimeout(flashT); audio.pause(); audio.removeAttribute("src"); audio.load(); };
+    return () => { ro.disconnect(); onHide(); window.removeEventListener("pagehide", onHide); document.removeEventListener("visibilitychange", onVis); cancelAnimationFrame(raf); clearTimeout(laserT); clearTimeout(flashT); audio.pause(); audio.removeAttribute("src"); audio.load(); };
   }, [L, lang, t, resumeAt, preview]);
 
   return (

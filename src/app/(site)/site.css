@@ -185,6 +185,7 @@
 .s-top-exam span { font-size: var(--t-14); color: var(--label-alt); }
 .s-top-act { margin-top: var(--sp-24); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-8) var(--sp-24); }
 .s-top .s-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-14); }
+.s-top-player { min-width: 0; } /* 판서 줄이 길어도 화면 밖으로 밀지 않게 (2026-12-12) */
 @media (max-width: 640px) {
   .s-top { padding-top: 0; }
   .s-in.s-top-grid { padding: 0; gap: var(--sp-24); }
