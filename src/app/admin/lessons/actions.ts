@@ -14,12 +14,33 @@ const KINDS = ["grammar", "listening", "particles", "reading", "writing", "test"
 
 // 제작 도구가 만든 하루 묶음(JSON) + 챕터 음성(mp3)을 올림 → 같은 날짜가 있으면 덮어씀(검수 전으로 돌아감)
 // JSON: { publish_date, kind?, title_ko, title_uz?, lesson?, questions[10], words[5] } · 음성 파일 이름 순서 = 챕터 순서
+// 음성은 브라우저 → 저장소로 바로 올림 (Vercel은 요청 하나에 4.5MB까지라 mp3를 서버로 못 받음, 2026-12-12)
+// 1) signLessonUploads: 파일 이름별 '한 번 쓰는 올리기 주소'를 받아 감 → 2) 브라우저가 그 주소로 올림 → 3) importLesson엔 저장 경로만
+export async function signLessonUploads(date: string, names: string[]) {
+  await requireOwner();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return { error: "publish_date(YYYY-MM-DD)가 없어요" };
+  const sb = db().storage.from("lessons");
+  const stamp = Date.now().toString(36); // 바꿔 올리면 새 주소 (옛 음성이 캐시에 남지 않게)
+  const out: { name: string; path: string; url: string }[] = [];
+  for (const name of names.slice(0, 40)) {
+    const safe = name.toLowerCase().replace(/[^a-z0-9._-]/g, "_");
+    const path = `${date}/${stamp}-${safe}`;
+    const { data, error } = await sb.createSignedUploadUrl(path, { upsert: true });
+    if (error || !data) return { error: `올리기 주소 만들기 실패: ${error?.message ?? ""} (0014 SQL 실행했는지 확인)` };
+    out.push({ name: name.toLowerCase(), path, url: data.signedUrl });
+  }
+  return { files: out };
+}
+
+// 제작 도구가 만든 하루 묶음(JSON) + 챕터 음성(mp3) → 같은 날짜가 있으면 덮어씀(검수 전으로 돌아감)
+// JSON: { publish_date, kind?, title_ko, title_uz?, lesson?, questions[10], words[5] } · 음성 파일 이름 순서 = 챕터 순서
+// 받는 칸: pack_json(묶음 글자) · audio_paths({파일이름: 저장 경로}, 브라우저가 이미 올린 것)
 export async function importLesson(f: FormData) {
   const me = await requireOwner();
-  const file = f.get("pack");
-  if (!(file instanceof File) || !file.size) back("e=" + encodeURIComponent("JSON 파일을 골라 주세요"));
   let pack: { publish_date?: string; kind?: string; title_ko?: string; title_uz?: string; voice?: string; lesson?: Lesson; questions?: Question[]; words?: WordItem[] };
-  try { pack = JSON.parse(await (file as File).text()); } catch { return back("e=" + encodeURIComponent("JSON 형식이 아니에요")); }
+  try { pack = JSON.parse(str(f, "pack_json")); } catch { return back("e=" + encodeURIComponent("JSON 형식이 아니에요")); }
+  let paths: Record<string, string> = {};
+  try { paths = JSON.parse(str(f, "audio_paths") || "{}"); } catch { /* 음성 없음 */ }
   // 강사 목소리는 매일 같아야 함 → 시험용(윈도우) 음성으로 만든 묶음은 받지 않음 (2026-12-11)
   if (pack.lesson && pack.voice && pack.voice !== "azure") back("e=" + encodeURIComponent("시험용(윈도우) 음성으로 만든 묶음이에요. 강사 목소리가 달라지니 --음성 azure 로 다시 만들어 올려 주세요."));
   const date = pack.publish_date ?? "";
@@ -27,39 +48,26 @@ export async function importLesson(f: FormData) {
   if (!pack.title_ko) back("e=" + encodeURIComponent("title_ko(강의 제목)가 없어요"));
   const questions = (pack.questions ?? []).filter((q) => q && q.q && Array.isArray(q.choices) && Number.isInteger(q.answer));
   const words = (pack.words ?? []).filter((w) => w && w.ko && w.uz);
+  const sb = db().storage.from("lessons");
+  const pub = (path: string) => sb.getPublicUrl(path).data.publicUrl;
+  // 저장 경로가 이 날짜 폴더 안인 것만 (다른 경로 끼워 넣기 방지)
+  const names = Object.keys(paths).filter((n) => typeof paths[n] === "string" && paths[n].startsWith(`${date}/`));
 
-  // 음성 올리기 → 강의 챕터 audio 를 저장소 주소로
-  const lesson = pack.lesson ?? null;
   // 파일 이름: ch1.mp3… = 강의 챕터 / q3.mp3… = 듣기 문제 음성
-  const allAudio = f.getAll("audio").filter((x): x is File => x instanceof File && x.size > 0);
-  const qAudio = new Map(allAudio.filter((x) => /^q\d+\.mp3$/i.test(x.name)).map((x) => [x.name.toLowerCase(), x]));
-  const audios = allAudio.filter((x) => !qAudio.has(x.name.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
-  if (lesson && !audios.length) back("e=" + encodeURIComponent(`강의 음성 mp3 ${lesson.chapters.length}개를 함께 골라 주세요`));
-  if (lesson && audios.length) {
-    if (audios.length !== lesson.chapters.length) back("e=" + encodeURIComponent(`음성 ${audios.length}개 · 챕터 ${lesson.chapters.length}개 — 개수가 달라요`));
-    const sb = db().storage.from("lessons");
-    const stamp = Date.now().toString(36); // 바꿔 올리면 새 주소 (옛 음성이 캐시에 남지 않게)
-    for (let i = 0; i < audios.length; i++) {
-      const path = `${date}/${stamp}-ch${i + 1}.mp3`;
-      const up = await sb.upload(path, audios[i], { contentType: "audio/mpeg", upsert: true });
-      if (up.error) back("e=" + encodeURIComponent(`음성 올리기 실패: ${up.error.message} (0014 SQL 실행했는지 확인)`));
-      lesson.chapters[i].audio = sb.getPublicUrl(path).data.publicUrl;
-    }
+  const lesson = pack.lesson ?? null;
+  const qNames = new Set(names.filter((n) => /^q\d+\.mp3$/i.test(n)));
+  const chNames = names.filter((n) => !qNames.has(n)).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  if (lesson && !chNames.length) back("e=" + encodeURIComponent(`강의 음성 mp3 ${lesson.chapters.length}개를 함께 골라 주세요`));
+  if (lesson && chNames.length) {
+    if (chNames.length !== lesson.chapters.length) back("e=" + encodeURIComponent(`음성 ${chNames.length}개 · 챕터 ${lesson.chapters.length}개 — 개수가 달라요`));
+    chNames.forEach((n, i) => { lesson.chapters[i].audio = pub(paths[n]); });
   }
   if (lesson) lesson.id = `daily-${date}`;
   // 듣기 문제 음성
-  const needQ = questions.filter((q) => q.audio && !/^https?:/.test(q.audio));
-  if (needQ.length) {
-    const sb = db().storage.from("lessons");
-    const stamp = Date.now().toString(36);
-    for (const q of needQ) {
-      const fq = qAudio.get(q.audio!.toLowerCase());
-      if (!fq) back("e=" + encodeURIComponent(`듣기 문제 음성 ${q.audio} 을(를) 함께 골라 주세요`));
-      const path = `${date}/${stamp}-${q.audio}`;
-      const up = await sb.upload(path, fq!, { contentType: "audio/mpeg", upsert: true });
-      if (up.error) back("e=" + encodeURIComponent(`듣기 음성 올리기 실패: ${up.error.message}`));
-      q.audio = sb.getPublicUrl(path).data.publicUrl;
-    }
+  for (const q of questions.filter((q) => q.audio && !/^https?:/.test(q.audio))) {
+    const key = q.audio!.toLowerCase();
+    if (!qNames.has(key)) back("e=" + encodeURIComponent(`듣기 문제 음성 ${q.audio} 을(를) 함께 골라 주세요`));
+    q.audio = pub(paths[key]);
   }
   const dow = new Date(`${date}T00:00:00Z`).getUTCDay();
   const kind = KINDS.includes(pack.kind ?? "") ? pack.kind! : KIND_BY_DAY[dow] || "grammar";

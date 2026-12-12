@@ -5,6 +5,7 @@ import { CLASS_COLS, type ClassRow, type Enrollment } from "@/lib/types";
 import { DAY_UZ, hhmm } from "@/lib/time";
 import JoinButton from "@/components/JoinButton";
 import { saveProfile, applyClass, uploadProof } from "./actions";
+import { ProofInput, SendButton } from "./ProofInput";
 import { levelRequired, myLevel, payDeadline, payOpen, kstShort } from "@/lib/enroll";
 
 const MSG: Record<string, { uz: string; ru: string; kind?: "ok" | "err" }> = {
@@ -17,7 +18,7 @@ const MSG: Record<string, { uz: string; ru: string; kind?: "ok" | "err" }> = {
   closed: { uz: "Bu guruhga yozilish yopilgan.", ru: "Запись в эту группу закрыта.", kind: "err" },
   name: { uz: "Ismni pasportdagidek lotin harflarida yozing.", ru: "Напишите имя латиницей, как в паспорте.", kind: "err" },
   nofile: { uz: "Rasmni tanlang.", ru: "Выберите фото.", kind: "err" },
-  big: { uz: "Rasm juda katta (10MB gacha).", ru: "Фото слишком большое (до 10 МБ).", kind: "err" },
+  big: { uz: "Rasm juda katta (4MB gacha). Skrinshot yuklang.", ru: "Фото слишком большое (до 4 МБ). Загрузите скриншот.", kind: "err" },
   upload: { uz: "Yuklashda xatolik. Qaytadan urinib ko'ring.", ru: "Ошибка загрузки. Попробуйте ещё раз.", kind: "err" },
   no_zoom: { uz: "Dars havolasi hali qo'yilmagan. Administratorga yozing.", ru: "Ссылка на урок ещё не добавлена. Напишите администратору.", kind: "err" },
   not_active: { uz: "To'lov tasdiqlangandan keyin darsga kirishingiz mumkin.", ru: "Вход на урок откроется после подтверждения оплаты.", kind: "err" },
@@ -103,8 +104,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ m
                   <input type="hidden" name="enrollment_id" value={e.id} />
                   <p className="muted">{t(L, "fee")}: {money(c)}</p>
                   {e.status === "applied" ? <p className="muted">{L === "ru" ? "Оплатить до" : "To'lov muddati"}: <b>{kstShort(payDeadline(e.created_at))}</b> {L === "ru" ? "(по Корее)" : "(Koreya vaqti)"}</p> : null}
-                  <label>{t(L, "upload_proof")}<input className="input" type="file" name="file" accept="image/*,application/pdf" required style={{ paddingTop: 8 }} /></label>
-                  <button className="btn primary big">{t(L, "send")}</button>
+                  <ProofInput label={t(L, "upload_proof")} busy={L === "ru" ? "Фото уменьшается…" : "Rasm kichraytirilmoqda…"} big={L === "ru" ? "Файл слишком большой. Сделайте скриншот и загрузите его." : "Fayl juda katta. Skrinshot olib, uni yuklang."} />
+                  <SendButton label={t(L, "send")} sending={L === "ru" ? "Отправляется…" : "Yuborilmoqda…"} />
                 </form>
               )}
             </div>

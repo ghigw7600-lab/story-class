@@ -58,7 +58,7 @@ export async function uploadProof(f: FormData) {
   const enrollId = str(f, "enrollment_id");
   const file = f.get("file");
   if (!(file instanceof File) || file.size === 0) redirect("/home?m=nofile");
-  if (file.size > 10 * 1024 * 1024) redirect("/home?m=big");
+  if (file.size > 4 * 1024 * 1024) redirect("/home?m=big"); // Vercel 요청 한도 4.5MB — 사진은 휴대폰에서 줄여 보냄(ProofInput)
   const { data: e } = await db().from("enrollments").select("id,tg_id,status,class_id,created_at,classes(name)").eq("id", enrollId).maybeSingle();
   if (!e || e.tg_id !== me.tg_id || e.status === "dropped" || e.status === "rejected") redirect("/home");
   if (e.status === "applied" && !payOpen(e.created_at)) redirect("/home?m=expired");
