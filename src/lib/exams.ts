@@ -71,7 +71,7 @@ export function plan(e: ExamEvent): Msg[] {
 
 const button = (b: Btn) => b === "consult"
   ? { inline_keyboard: [[{ text: "🎓 STORY CONSULTING · bepul konsultatsiya", url: `https://t.me/${CONSULT_BOT}?start=channel` }]] }
-  : BOT_USERNAME ? { inline_keyboard: [[{ text: "📚 STORY Korean · TOPIK darslari", url: `https://t.me/${BOT_USERNAME}?start=channel` }]] } : undefined;
+  : BOT_USERNAME ? { inline_keyboard: [[{ text: "📚 Story TOPIK darslari", url: `https://t.me/${BOT_USERNAME}?start=channel` }]] } : undefined;
 
 export async function postExamMsg(e: ExamEvent, m: Msg): Promise<string> {
   const r = (await tgCall("sendMessage", { chat_id: CHANNEL, text: m.text + SIGN, link_preview_options: { is_disabled: true }, ...(m.btn === "none" ? {} : { reply_markup: button(m.btn) }) })) as { ok: boolean; description?: string; result?: { message_id?: number } };

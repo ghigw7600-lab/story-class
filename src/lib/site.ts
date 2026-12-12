@@ -73,11 +73,18 @@ export const COURSES: Course[] = [
   },
 ];
 
-export type Teacher = { name: string; subject: { ko: string; uz: string }; education: string; license: string; career: string };
+export type Teacher = { name: string; subject: { ko: string; uz: string }; education: string; license: string; career: string; photo?: string };
 
-// 강사 — 학원법상 강사 정보 게시 필요. 채용되면 채움
+// 강사 — 학원법상 강사 정보 게시 필요. 2026-12-12: 원장(최유진) 사진 = 동료 사이트 storytopik.com에서 가져옴(대표 지시). 학력·경력은 대표가 채움
 export const TEACHERS: Teacher[] = [
-  { name: "", subject: { ko: "", uz: "" }, education: "", license: "", career: "" },
+  {
+    name: "최유진 원장",
+    subject: { ko: "TOPIK II 3급 완성 · 모든 강의 검수", uz: "TOPIK II 3-daraja · barcha darslarni tekshiradi" },
+    education: "",
+    license: "교육부 정교사 자격",
+    career: "",
+    photo: "/brand/director.jpg",
+  },
 ];
 
 export const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;

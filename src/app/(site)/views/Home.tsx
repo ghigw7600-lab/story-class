@@ -34,6 +34,7 @@ const T = {
     weekP: "요일마다 영역이 정해져 있어, 12주면 TOPIK II 전 영역을 고르게 훈련합니다.",
     week: [["월", "문법"], ["화", "듣기"], ["수", "조사·어휘"], ["목", "읽기"], ["금", "쓰기 51·52번"], ["토", "주간 평가 20문항"]],
     whoH: "모든 수업은 원장이 검수합니다",
+    whoAlt: `${SITE.owner} 원장`,
     whoP: `강의 원고와 문제는 ${SITE.owner} 원장이 하나하나 확인한 뒤에만 나갑니다. 우즈벡어 설명은 번역기를 돌린 문장이 아니라 처음부터 우즈벡어로 쓴 문장입니다.`,
     whoNote: "강의 음성은 AI 음성입니다. 그래서 판서와 1초도 어긋나지 않습니다.",
     priceH: "수강료",
@@ -80,6 +81,7 @@ const T = {
     weekP: "Har kunning oʻz boʻlimi bor — 12 haftada TOPIK II ning barcha boʻlimlarini teng mashq qilasiz.",
     week: [["Du", "Grammatika"], ["Se", "Tinglash"], ["Ch", "Qoʻshimchalar va soʻzlar"], ["Pa", "Oʻqish"], ["Ju", "Yozish 51–52"], ["Sh", "Haftalik test, 20 savol"]],
     whoH: "Har bir darsni direktor tekshiradi",
+    whoAlt: "Direktor Choy Yujin",
     whoP: "Dars matni va savollar direktor Choy Yujin bittama-bitta tekshirgandan keyingina chiqadi. Oʻzbekcha izohlar tarjima dasturidan emas — boshidan oʻzbek tilida yozilgan.",
     whoNote: "Darsdagi ovoz — sunʼiy ovoz. Shuning uchun doska bilan bir soniya ham farq qilmaydi.",
     priceH: "Narx",
@@ -160,9 +162,14 @@ export default async function Home({ lang }: { lang: Lang }) {
 
       <section className="s-sec alt" aria-labelledby="who">
         <div className="s-in">
-          <h2 id="who" className="s-h2">{t.whoH}</h2>
-          <p className="s-who-p">{t.whoP}</p>
-          <p className="s-who-note">{t.whoNote}</p>
+          <div className="s-who">
+            <img className="s-who-ph" src="/brand/director.jpg" width={560} height={700} alt={t.whoAlt} loading="lazy" />
+            <div>
+              <h2 id="who" className="s-h2">{t.whoH}</h2>
+              <p className="s-who-p">{t.whoP}</p>
+              <p className="s-who-note">{t.whoNote}</p>
+            </div>
+          </div>
         </div>
       </section>
 

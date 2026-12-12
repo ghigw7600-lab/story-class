@@ -31,7 +31,7 @@ function Draft({ n }: { n: NewsItem }) {
       <label>우즈벡어 본문<textarea className="input" name="body_uz" rows={4} defaultValue={n.body_uz ?? ""} maxLength={700} /></label>
       <div className="row">
         <select className="input" name="cta" defaultValue={n.cta} style={{ maxWidth: 280 }}>
-          <option value="class">아래 버튼: 📚 STORY Korean 수업</option>
+          <option value="class">아래 버튼: 📚 Story TOPIK 수업</option>
           <option value="consult">아래 버튼: 🎓 STORY CONSULTING 상담</option>
         </select>
         <span className="grow" />

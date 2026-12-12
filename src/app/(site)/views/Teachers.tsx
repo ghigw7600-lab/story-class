@@ -30,6 +30,7 @@ export default function Teachers({ lang }: { lang: Lang }) {
           <div className="s-teachers">
             {TEACHERS.map((x, i) => (
               <article className="s-teacher" key={i}>
+                {x.photo && <img className="s-teacher-ph" src={x.photo} width={560} height={700} alt={x.name} loading="lazy" />}
                 <h2><V v={x.name} need={t.name(i)} /></h2>
                 <p className="subj"><V v={x.subject[lang]} need="담당 과정" /></p>
                 <dl className="s-info">

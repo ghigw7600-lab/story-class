@@ -55,7 +55,6 @@ export default function Privacy() {
               <tbody>
                 <tr><th scope="row">Supabase Inc.(미국)</th><td>데이터베이스·파일 저장(서울 지역)</td><td>1번 항목 전체</td><td>위탁 계약 종료 또는 3번 기간까지</td></tr>
                 <tr><th scope="row">Vercel Inc.(미국)</th><td>홈페이지·수강 관리 서버 운영(서울 지역)</td><td>접속 기록, 처리 중인 정보</td><td>위탁 계약 종료 시까지</td></tr>
-                <tr><th scope="row">Zoom Communications, Inc.(미국)</th><td>실시간 화상 수업</td><td>수업 참여 시 입력한 이름, 영상·음성</td><td>Zoom 정책에 따름 (학원은 수업을 녹화하지 않음)</td></tr>
               </tbody>
             </table>
           </div>

@@ -32,7 +32,7 @@ const post = (text: string, keyboard?: unknown, reply?: number, quiet = false) =
   ...(reply ? { reply_parameters: { message_id: reply, allow_sending_without_reply: true } } : {}),
 }) as Promise<TgRes>;
 
-const botBtn = (start: string, text = "📚 STORY Korean · TOPIK darslari") =>
+const botBtn = (start: string, text = "📚 Story TOPIK darslari") =>
   BOT_USERNAME ? { inline_keyboard: [[{ text, url: `https://t.me/${BOT_USERNAME}?start=${start}` }]] } : undefined;
 
 // 같은 종류를 20시간 안에 이미 올렸으면 건너뜀 (cron 두 번 불림 방지)
@@ -51,7 +51,7 @@ export async function renderWriting(c: Pick<Card, "tag" | "body_ko">): Promise<A
   const lines = (c.tag === "52" ? [raw.join(" ")] : raw).map(wide);
   const LABEL = `쓰기 ${c.tag ?? "51"}번 · Yozib ko‘ring`;
   const HINT = "㉠ va ㉡ ga mos javobni izohlarda yozing";
-  const all = [LABEL, HINT, ...lines, "STORY Korean", "TOPIK Online", CHANNEL, "TOPIK II"].join("");
+  const all = [LABEL, HINT, ...lines, "Story TOPIK", "· Koreys tili", CHANNEL, "TOPIK II"].join("");
   const [bold, black] = await Promise.all([font(all, 700), font(all, 900)]);
   const len = lines.join("").length;
   const size = len <= 120 ? 44 : len <= 160 ? 40 : 36;
@@ -65,7 +65,7 @@ export async function renderWriting(c: Pick<Card, "tag" | "body_ko">): Promise<A
         ...lines.map((l) => div({ fontSize: size, fontWeight: 700, lineHeight: c.tag === "52" ? 1.75 : 1.5 }, l)))),
     div({ fontSize: 30, fontWeight: 700, color: SKY, marginBottom: 26 }, HINT),
     div({ justifyContent: "space-between", alignItems: "center", fontSize: 30, fontWeight: 700 },
-      div({}, CHANNEL), div({ color: "#aab4e6" }, "STORY Korean · TOPIK Online")),
+      div({}, CHANNEL), div({ color: "#aab4e6" }, "Story TOPIK · Koreys tili")),
   );
   return new ImageResponse(tree, { width: 1080, height: 1080, fonts: [{ name: "NotoKR", data: bold, weight: 700 }, { name: "NotoKR", data: black, weight: 900 }] }).arrayBuffer();
 }
@@ -187,10 +187,10 @@ export async function postRecruit(force = false): Promise<string> {
   if (list.length) {
     const blocks: string[] = [];
     for (const c of list) blocks.push(classLines(c as Parameters<typeof classLines>[0], await seatsLeft(c as { id: string; capacity: number })));
-    text = `📢 STORY Korean — ONLINE GURUHLARGA QABUL OCHIQ!\n\n${blocks.join("\n\n")}\n\n🖥 Darslar Zoom orqali, Koreyadagi jamoa bilan.\n📝 Ro‘yxatdan o‘tish — botimizda, 1 daqiqa 👇${SIGN}`;
+    text = `📢 Story TOPIK — ONLINE GURUHLARGA QABUL OCHIQ!\n\n${blocks.join("\n\n")}\n\n🖥 Har kuni soat 19:00 da (Koreya vaqti) onlayn dars: AI doska darsi, savollar va so‘zlar.\n📝 Ro‘yxatdan o‘tish — botimizda, 1 daqiqa 👇${SIGN}`;
     kb = botBtn("classes", "📝 Guruhga yozilish");
   } else {
-    text = `📢 STORY Korean — birinchi BEPUL onlayn guruh tez orada!\n\n🇰🇷 Koreyadagi hayot, madaniyat, odob va jonli koreys tili — darslikda yo‘q, lekin hayotda eng kerakli narsalar\n✅ Zoom orqali, Koreyadagi jamoa bilan\n👤 TOPIK 2-daraja va undan yuqori o‘quvchilar uchun\n\nℹ️ Bu TOPIK tayyorgarlik guruhi emas. TOPIK uchun — kanaldagi testlar va botdagi materiallar.\n\nQabul ochilganda birinchi bo‘lib bilish uchun navbatga yoziling 👇${SIGN}`;
+    text = `📢 Story TOPIK — birinchi BEPUL onlayn guruh tez orada!\n\n🇰🇷 Koreyadagi hayot, madaniyat, odob va jonli koreys tili — darslikda yo‘q, lekin hayotda eng kerakli narsalar\n✅ Zoom orqali, Koreyadagi jamoa bilan\n👤 TOPIK 2-daraja va undan yuqori o‘quvchilar uchun\n\nℹ️ Bu TOPIK tayyorgarlik guruhi emas. TOPIK uchun — kanaldagi testlar va botdagi materiallar.\n\nQabul ochilganda birinchi bo‘lib bilish uchun navbatga yoziling 👇${SIGN}`;
     kb = botBtn("wait", "🔔 Navbatga yozilish");
   }
   const r = await post(text, kb);
@@ -230,13 +230,13 @@ export async function renderFood(c: Pick<Card, "question" | "body_ko">): Promise
   const place = c.question ?? "분식집";
   const rows = (c.body_ko ?? "").split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((r) => r[0]);
   const TOP = "O‘qib bering!", BOTTOM = "Ovoz chiqarib o‘qing — izohlarda ovozli xabar qoldiring";
-  const all = [TOP, BOTTOM, place, "메뉴 MENU", ...rows.flat(), CHANNEL, "STORY Korean"].join("");
+  const all = [TOP, BOTTOM, place, "메뉴 MENU", ...rows.flat(), CHANNEL, "Story TOPIK"].join("");
   const [bold, black] = await Promise.all([font(all, 700), font(all, 900)]);
   const CREAM = "#fff8ec", INK = "#3a2412";
   const tree = div({ width: 1080, height: 1080, flexDirection: "column", padding: "60px 72px", background: `linear-gradient(150deg, #d9482b 0%, #b8321c 100%)`, fontFamily: "NotoKR", color: "#fff" },
     div({ justifyContent: "space-between", alignItems: "center" },
       div({ fontSize: 40, fontWeight: 900 }, TOP),
-      div({ fontSize: 28, fontWeight: 700, padding: "8px 22px", borderRadius: 40, border: "2px solid #ffd9c9" }, "STORY Korean")),
+      div({ fontSize: 28, fontWeight: 700, padding: "8px 22px", borderRadius: 40, border: "2px solid #ffd9c9" }, "Story TOPIK")),
     div({ flexGrow: 1, alignItems: "center" },
       div({ flexDirection: "column", width: "100%", padding: "44px 56px", borderRadius: 28, background: CREAM, color: INK },
         div({ justifyContent: "space-between", alignItems: "flex-end", marginBottom: 18, paddingBottom: 18, borderBottom: `4px solid ${INK}` },

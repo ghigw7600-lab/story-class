@@ -19,7 +19,7 @@ export const DRAFT = {
   badge: "BEPUL",
   title: "Onlayn\nkoreys tili\ndarslari",
   sub: "Zoom orqali · Koreya madaniyati va jonli til",
-  text: `🎁 STORY Korean’dan maxsus taklif: BEPUL onlayn koreys tili darslari!
+  text: `🎁 Story TOPIK’dan maxsus taklif: BEPUL onlayn koreys tili darslari!
 
 Koreyada o‘qish, ishlash yoki yashashni rejalashtiryapsizmi? Unda faqat darslikdagi til yetmaydi — koreyslar hayotda qanday gaplashishini bilish kerak.
 
@@ -39,13 +39,13 @@ Birinchilardan bo‘lib bilish uchun hoziroq navbatga yoziling 👇`,
 
 export async function renderAnnounce(a: { badge: string; title: string; sub: string }): Promise<ArrayBuffer> {
   const lines = a.title.split("\n").filter(Boolean);
-  const all = [a.badge, a.sub, ...lines, "STORY Korean", "TOPIK Online", CHANNEL, "by STORY CONSULTING"].join("");
+  const all = [a.badge, a.sub, ...lines, "Story TOPIK", "· Koreys tili", CHANNEL, "by STORY CONSULTING"].join("");
   const [bold, black] = await Promise.all([font(all, 700), font(all, 900)]);
   const tree = div({ width: 1080, height: 1080, flexDirection: "column", padding: "72px 80px", background: `linear-gradient(145deg, #2c2c7c 0%, ${NAVY} 50%, #121238 100%)`, fontFamily: "NotoKR", color: "#fff" },
     div({ justifyContent: "space-between", alignItems: "center" },
       div({ alignItems: "center", gap: 16, fontSize: 36, fontWeight: 900 },
-        div({ width: 16, height: 16, borderRadius: 8, background: RED }), div({ width: 16, height: 16, borderRadius: 8, background: BLUE, marginLeft: -8 }), "STORY Korean"),
-      div({ fontSize: 26, fontWeight: 700, color: SKY }, "TOPIK Online")),
+        div({ width: 16, height: 16, borderRadius: 8, background: RED }), div({ width: 16, height: 16, borderRadius: 8, background: BLUE, marginLeft: -8 }), "Story TOPIK"),
+      div({ fontSize: 26, fontWeight: 700, color: SKY }, "Koreys tili")),
     div({ flexGrow: 1, flexDirection: "column", justifyContent: "center" },
       div({ alignSelf: "flex-start", fontSize: 40, fontWeight: 900, padding: "12px 30px", borderRadius: 50, background: RED, marginBottom: 40, letterSpacing: 4 }, a.badge),
       ...lines.map((l) => div({ fontSize: lines.length > 2 ? 84 : 104, fontWeight: 900, lineHeight: 1.12 }, l)),

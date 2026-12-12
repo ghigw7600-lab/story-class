@@ -240,3 +240,9 @@
 .s-faq p { padding-bottom: var(--sp-16); color: var(--label-alt); }
 .s-foot .s-foot-logo { width: 120px; height: auto; border-radius: 12px; display: block; margin-bottom: var(--sp-24); }
 .s-more .s-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* 원장 사진 (2026-12-12) — 박스 없이 사진 + 글, PC는 좌우 */
+.s-who { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-24); align-items: center; }
+.s-who-ph { display: block; width: 100%; max-width: 240px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+@media (min-width: 768px) { .s-who { grid-template-columns: 260px minmax(0, 1fr); gap: var(--sp-48); } .s-who-ph { max-width: 260px; } }
+.s-teacher-ph { display: block; width: 160px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; margin-bottom: var(--sp-16); }

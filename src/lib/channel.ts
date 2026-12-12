@@ -35,7 +35,7 @@ type TgResult = { ok: boolean; description?: string; result?: { message_id?: num
 
 // 수업 봇으로 가는 버튼 (주간 정답 모음 아래)
 const botButton = () => BOT_USERNAME
-  ? { reply_markup: { inline_keyboard: [[{ text: "📚 STORY Korean · TOPIK darslari", url: `https://t.me/${BOT_USERNAME}?start=channel` }]] } }
+  ? { reply_markup: { inline_keyboard: [[{ text: "📚 Story TOPIK darslari", url: `https://t.me/${BOT_USERNAME}?start=channel` }]] } }
   : {};
 
 // ───────── 퀴즈 시간대 (2026-12-09 리부트) ─────────

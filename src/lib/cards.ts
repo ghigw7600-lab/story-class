@@ -42,7 +42,7 @@ export async function renderExpression(c: Pick<Card, "expr_ko" | "meaning_uz" | 
   const ex = (c.examples ?? []).slice(0, 2);
   const size = expr.length <= 6 ? 150 : expr.length <= 10 ? 120 : expr.length <= 16 ? 92 : 72;
   const LABEL = "오늘의 표현 · Kun iborasi";
-  const all = [expr, c.meaning_uz, c.level, LABEL, "STORY Korean", "TOPIK Online", CHANNEL, ...ex.flatMap((e) => [e.ko, e.uz])].join("");
+  const all = [expr, c.meaning_uz, c.level, LABEL, "Story TOPIK", "· Koreys tili", CHANNEL, ...ex.flatMap((e) => [e.ko, e.uz])].join("");
   const [bold, black] = await Promise.all([font(all, 700), font(all, 900)]);
 
   const tree = div({ width: 1080, height: 1080, flexDirection: "column", padding: "72px 80px", background: `linear-gradient(140deg, #2c2c7c 0%, ${NAVY} 45%, #141440 100%)`, fontFamily: "NotoKR", color: "#fff" },
@@ -64,7 +64,7 @@ export async function renderExpression(c: Pick<Card, "expr_ko" | "meaning_uz" | 
     // 아래: 서명
     div({ marginTop: 44, justifyContent: "space-between", alignItems: "center", fontSize: 30, fontWeight: 700 },
       div({ color: "#fff" }, CHANNEL),
-      div({ color: "#aab4e6" }, "STORY Korean · TOPIK Online")),
+      div({ color: "#aab4e6" }, "Story TOPIK · Koreys tili")),
   );
   const res = new ImageResponse(tree, { width: 1080, height: 1080, fonts: [{ name: "NotoKR", data: bold, weight: 700 }, { name: "NotoKR", data: black, weight: 900 }] });
   return res.arrayBuffer();
@@ -83,7 +83,7 @@ export function expressionCaption(c: Card) {
 }
 
 const classButton = () => BOT_USERNAME
-  ? { inline_keyboard: [[{ text: "📚 STORY Korean · TOPIK darslari", url: `https://t.me/${BOT_USERNAME}?start=channel` }]] }
+  ? { inline_keyboard: [[{ text: "📚 Story TOPIK darslari", url: `https://t.me/${BOT_USERNAME}?start=channel` }]] }
   : undefined;
 
 // ───────── 올리기 ─────────
@@ -142,7 +142,7 @@ export async function postNextCard(kind: "expression" | "poll"): Promise<string>
 }
 
 // ───────── Claude 초안 ─────────
-const EXPR_SYSTEM = `You create "Expression of the day" (오늘의 표현) cards for a Telegram channel teaching Korean to young people in Uzbekistan preparing for TOPIK and study in Korea (run by STORY Korean, based in Korea).
+const EXPR_SYSTEM = `You create "Expression of the day" (오늘의 표현) cards for a Telegram channel teaching Korean to young people in Uzbekistan preparing for TOPIK and study in Korea (run by Story TOPIK, based in Korea).
 
 Each card: one Korean expression that is genuinely useful — TOPIK II idioms/collocations (관용 표현, e.g. 발이 넓다, 눈코 뜰 새 없다, 흥미를 끌다) or, for TOPIK I, natural everyday phrases students use in Korea (dormitory, convenience store, class, part-time job). Korean must be natural and 100% correct, standard spelling and spacing.
 
@@ -157,7 +157,7 @@ Fields:
 
 Do NOT repeat any expression from the "already used" list. Reply with ONLY a JSON array.`;
 
-const POLL_SYSTEM = `You write engagement polls for a Telegram channel "TOPIK | Koreys Tilli 🇰🇷" for young people in Uzbekistan who learn Korean and dream of studying/living in Korea (run by STORY Korean + STORY CONSULTING, based in Korea).
+const POLL_SYSTEM = `You write engagement polls for a Telegram channel "TOPIK | Koreys Tilli 🇰🇷" for young people in Uzbekistan who learn Korean and dream of studying/living in Korea (run by Story TOPIK + STORY CONSULTING, based in Korea).
 Good topics: their TOPIK level/goal, hardest TOPIK section (듣기/읽기/쓰기), when they plan to go to Korea, which city/university type, D-4 language course vs D-2 degree, how they study (book, YouTube, course), fun Korea culture choices (food, drama), what content they want next in the channel.
 Rules: question in simple natural Uzbek (Latin), max 90 chars, can start with an emoji. 3-5 options, each max 35 chars, each starting with a fitting emoji. No sensitive/political topics. Fun and quick to answer.
 Do NOT repeat questions from the "already used" list. Reply with ONLY a JSON array of {"question": "...", "options": ["...", "..."]}.`;

@@ -45,9 +45,11 @@ const joinBtn = (text = "📝 Guruhga yozilish") =>
 // ① 신청 열림 카드
 export async function postClassOpen(c: C): Promise<string> {
   const left = await seatsLeft(c);
-  const sub = c.starts_on ? `Boshlanishi: ${uzD(c.starts_on)} · Zoom orqali` : "Zoom orqali · Koreyadagi jamoa bilan";
+  // 무료 문화반 = Zoom 실시간 · 유료반 = 매일 19시 AI 강의 (2026-12-10 전환)
+  const how = c.kind === "free" ? "Zoom orqali" : "Har kuni 19:00 da onlayn";
+  const sub = c.starts_on ? `Boshlanishi: ${uzD(c.starts_on)} · ${how}` : `${how} · Koreyadagi jamoa bilan`;
   const png = await renderAnnounce({ badge: c.kind === "free" ? "BEPUL" : "ONLAYN GURUH", title: "Qabul\nochildi!", sub });
-  const text = `📢 QABUL OCHILDI!\n\n${classLines(c, left)}\n\n🖥 Darslar Zoom orqali, Koreyadagi jamoa bilan.\n📝 Ro‘yxatdan o‘tish — botimizda, 1 daqiqa 👇${SIGN}`;
+  const text = `📢 QABUL OCHILDI!\n\n${classLines(c, left)}\n\n🖥 ${c.kind === "free" ? "Darslar Zoom orqali, Koreyadagi jamoa bilan." : "Har kuni soat 19:00 da (Koreya vaqti) onlayn dars: AI doska darsi, savollar va so‘zlar."}\n📝 Ro‘yxatdan o‘tish — botimizda, 1 daqiqa 👇${SIGN}`;
   const r = await sendPhoto(png, text.slice(0, 1024), joinBtn());
   if (!r.ok || !r.result?.message_id) return `채널 글 실패: ${r.description ?? ""}`;
   await setSetting(`class_post:${c.id}`, String(r.result.message_id));

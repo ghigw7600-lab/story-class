@@ -28,13 +28,13 @@ export async function renderSchedule(year: number, events: ExamEvent[]): Promise
     name: e.name.replace(/-TOPIK/, " TOPIK"), date: `${uzDate(e.exam_date)}, ${wd(e.exam_date)}`,
     result: e.result_date ? uzDate(e.result_date) : "—", ok: e.confirmed,
   }));
-  const all = [TITLE, SUB, NOTE, ...HEAD, "RASMIYTAXMINIY", CHANNEL, "STORY Korean · TOPIK Online", "Ro‘yxatdan o‘tish: topiktashkec.uz", ...lines.flatMap((l) => [l.name, l.date, l.result])].join("");
+  const all = [TITLE, SUB, NOTE, ...HEAD, "RASMIYTAXMINIY", CHANNEL, "Story TOPIK · Koreys tili", "Ro‘yxatdan o‘tish: topiktashkec.uz", ...lines.flatMap((l) => [l.name, l.date, l.result])].join("");
   const [bold, black] = await Promise.all([font(all, 700), font(all, 900)]);
   const rowH = rows.length > 8 ? 74 : 86;
 
   const tree = div({ width: 1080, height: H, flexDirection: "column", padding: "64px 64px 56px", background: `linear-gradient(160deg, #2c2c7c 0%, ${NAVY} 50%, #141440 100%)`, color: "#fff", fontFamily: "NotoKR" },
     div({ alignItems: "center", gap: 14, fontSize: 30, fontWeight: 700, color: "#dfe6ff" },
-      div({ width: 14, height: 14, borderRadius: 7, background: RED }), div({ width: 14, height: 14, borderRadius: 7, background: BLUE, marginLeft: -6 }), "STORY Korean"),
+      div({ width: 14, height: 14, borderRadius: 7, background: RED }), div({ width: 14, height: 14, borderRadius: 7, background: BLUE, marginLeft: -6 }), "Story TOPIK"),
     div({ marginTop: 18, fontSize: 104, fontWeight: 900, letterSpacing: -2 }, TITLE),
     div({ fontSize: 44, fontWeight: 700, color: SKY, marginTop: 4 }, SUB),
     div({ marginTop: 28, gap: 0 }, div({ width: 90, height: 8, background: RED, borderRadius: 4 }), div({ width: 90, height: 8, background: BLUE, borderRadius: 4 })),
@@ -51,7 +51,7 @@ export async function renderSchedule(year: number, events: ExamEvent[]): Promise
     div({ flexGrow: 1 }),
     lines.some((l) => !l.ok) ? div({ fontSize: 26, fontWeight: 700, color: "#ffc96b" }, NOTE) : div({}),
     div({ fontSize: 26, fontWeight: 700, color: "#c3ccf5", marginTop: 6 }, "Ro‘yxatdan o‘tish: topiktashkec.uz"),
-    div({ marginTop: 26, justifyContent: "space-between", fontSize: 30, fontWeight: 700 }, div({}, CHANNEL), div({ color: "#aab4e6" }, "STORY Korean · TOPIK Online")),
+    div({ marginTop: 26, justifyContent: "space-between", fontSize: 30, fontWeight: 700 }, div({}, CHANNEL), div({ color: "#aab4e6" }, "Story TOPIK · Koreys tili")),
   );
   const res = new ImageResponse(tree, { width: 1080, height: H, fonts: [{ name: "NotoKR", data: bold, weight: 700 }, { name: "NotoKR", data: black, weight: 900 }] });
   return res.arrayBuffer();

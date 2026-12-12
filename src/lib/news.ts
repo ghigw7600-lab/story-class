@@ -53,13 +53,13 @@ export function parseFeed(xml: string): FeedEntry[] {
 }
 
 async function fetchText(url: string, ms = 8000) {
-  const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (STORY Korean news bot)" }, signal: AbortSignal.timeout(ms), redirect: "follow" });
+  const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (Story TOPIK news bot)" }, signal: AbortSignal.timeout(ms), redirect: "follow" });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return await r.text();
 }
 
 // ───────── Claude 요약 ─────────
-const SYSTEM = `You write short posts for a Telegram channel "TOPIK | Koreys Tilli 🇰🇷" run by STORY Korean (online TOPIK classes) and STORY CONSULTING (a Korea-based study-abroad agency). Readers: young people in Uzbekistan who want to study and live in Korea.
+const SYSTEM = `You write short posts for a Telegram channel "TOPIK | Koreys Tilli 🇰🇷" run by Story TOPIK (online TOPIK classes) and STORY CONSULTING (a Korea-based study-abroad agency). Readers: young people in Uzbekistan who want to study and live in Korea.
 
 Decide if the news item is useful for them: TOPIK exam (dates, registration, results, changes), Korean study visas (D-2, D-4), international student policy, scholarships (GKS etc.), university admission for foreigners, life/work rules for international students in Korea, Korean language learning. Not useful: unrelated politics, crime, local news, ads, items only about other countries' students with no general lesson.
 
@@ -165,7 +165,7 @@ export async function postNews(n: NewsItem): Promise<{ ok: boolean; error?: stri
   const text = `${icon} ${n.title_uz ?? ""}\n\n${n.body_uz ?? ""}${n.source_name ? `\n\n🔗 Manba: ${n.source_name}` : ""}${SIGN}`;
   const cta = n.cta === "consult"
     ? { text: "🎓 STORY CONSULTING · bepul konsultatsiya", url: `https://t.me/${CONSULT_BOT}?start=channel` }
-    : BOT_USERNAME ? { text: "📚 STORY Korean · TOPIK darslari", url: `https://t.me/${BOT_USERNAME}?start=channel` } : null;
+    : BOT_USERNAME ? { text: "📚 Story TOPIK darslari", url: `https://t.me/${BOT_USERNAME}?start=channel` } : null;
   const r = (await tgCall("sendMessage", {
     chat_id: CHANNEL, text, link_preview_options: { is_disabled: true },
     reply_markup: { inline_keyboard: [[{ text: "📖 Batafsil · 원문", url: n.url }], ...(cta ? [[cta]] : [])] },
