@@ -4,8 +4,8 @@
 
 export const SITE = {
   ready: false,
-  academyName: "", // 학원 명칭 — 학원법상 '학원'이 들어가야 함 (예: 스토리코리안 원격학원) · 미정
-  academyNameUz: "", // 우즈벡어 화면용 학원 이름 (예: STORY Korean onlayn o‘quv markazi) · 미정
+  academyName: "STORY TOPIK", // 학원 명칭 (2026-12-12 대표 확정)
+  academyNameUz: "STORY TOPIK", // 우즈벡어 화면용 학원 이름 (2026-12-12 대표 확정)
   brand: "Story TOPIK", // 2026-12-10 STORY Korean → Story TOPIK
   bizName: "스토리", // 사업자 상호 (유학원 사업자에 학원업 업종 추가)
   bizBrand: "STORY CONSULTING",
@@ -55,7 +55,7 @@ export const COURSES: Course[] = [
     weeks: 4,
     perWeek: 6,
     minutes: 30,
-    capacity: null,
+    capacity: 15, // 정원 기본 15명 (2026-12-11 대표)
     fee: 99000,
   },
   {
@@ -68,7 +68,7 @@ export const COURSES: Course[] = [
     weeks: 4,
     perWeek: 6,
     minutes: 30,
-    capacity: null,
+    capacity: 15, // 정원 기본 15명 (2026-12-11 대표)
     fee: 180000,
   },
 ];
