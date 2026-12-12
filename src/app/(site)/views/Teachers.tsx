@@ -34,9 +34,9 @@ export default function Teachers({ lang }: { lang: Lang }) {
                 <h2><V v={x.name} need={t.name(i)} /></h2>
                 <p className="subj"><V v={x.subject[lang]} need="담당 과정" /></p>
                 <dl className="s-info">
-                  <div><dt>{t.edu}</dt><dd><V v={x.education} need="학력" /></dd></div>
+                  {x.education && <div><dt>{t.edu}</dt><dd>{x.education}</dd></div>}
                   <div><dt>{t.lic}</dt><dd><V v={x.license} need="자격 (예: 한국어교원 2급)" /></dd></div>
-                  <div><dt>{t.career}</dt><dd><V v={x.career} need="경력" /></dd></div>
+                  {x.career && <div><dt>{t.career}</dt><dd>{x.career}</dd></div>}
                 </dl>
               </article>
             ))}

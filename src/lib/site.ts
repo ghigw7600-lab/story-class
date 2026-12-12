@@ -13,9 +13,9 @@ export const SITE = {
   bizNo: "232-01-43199", // 2026-12-12 대표 확인
   regNo: "", // 학원 등록번호 — 등록 전엔 비워 두면 '등록 신청 중'으로 보임
   address: "경기도 파주시 야당동 1052, 510호", // 학원(사무실) 주소 — 동료 사이트 표기 기준, 대표 확인 필요
-  phone: "", // 대표 전화 · 미정
+  phone: "+82-10-2865-7600", // 대표 전화 (2026-12-12 대표 휴대폰)
   email: "storytopik@gmail.com", // 문의 이메일
-  privacyOfficer: "", // 개인정보 보호책임자 이름 · 미정
+  privacyOfficer: "기광우", // 개인정보 보호책임자 (2026-12-12 대표)
   office: "경기도파주교육지원청", // 관할 교육지원청 (주소에 따라 바뀜)
   telegramChannel: "storytopik",
   policyDate: "2026년 12월 5일", // 약관·개인정보처리방침 시행일
@@ -75,7 +75,7 @@ export const COURSES: Course[] = [
 
 export type Teacher = { name: string; subject: { ko: string; uz: string }; education: string; license: string; career: string; photo?: string };
 
-// 강사 — 학원법상 강사 정보 게시 필요. 2026-12-12: 원장(최유진) 사진 = 동료 사이트 storytopik.com에서 가져옴(대표 지시). 학력·경력은 대표가 채움
+// 강사 — 학원법상 강사 정보 게시 필요. 2026-12-12: 원장(최유진) 사진 = 동료 사이트 storytopik.com에서 가져옴(대표 지시) — 원장 실제 사진을 바탕으로 복장·배경만 AI로 만든 사진(대표 확인). 신설 학원이라 학력·경력 칸은 비워 둠 → 화면에서 그 줄을 숨김
 export const TEACHERS: Teacher[] = [
   {
     name: "최유진 원장",
