@@ -10,3 +10,7 @@ seed-private/
 .impeccable/review/
 .impeccable/decision/
 .impeccable/mocks/
+
+# Claude 개인 설정 (커밋 안 함)
+CLAUDE.local.md
+.claude/settings.local.json
