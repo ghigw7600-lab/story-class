@@ -12,5 +12,9 @@
 .metro figcaption b { font-size: 16px; color: #1D1D1F; white-space: nowrap; }
 .metro figcaption b.to { color: #B3202B; }
 .metro figcaption span { text-align: center; }
-.metro .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* '지금 여기' — 노란 점 위에 글자로도 (색만으로 알리지 않기, 2026-12-12 검수 F3) */
+.metro ol { margin-top: 28px; }
+.metro .here-tag { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-size: 14px; font-weight: 700; line-height: 1.2; color: #1D1D1F; white-space: nowrap; }
+.metro .here-tag.l { left: 0; transform: none; }
+.metro .here-tag.r { left: auto; right: 0; transform: none; }
 

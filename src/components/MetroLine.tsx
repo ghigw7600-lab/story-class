@@ -13,7 +13,7 @@ export default function MetroLine({ at = 0, from, to, label, here, className }: 
         {stops.map((i) => (
           <li key={i} className={`${i < at ? "done" : ""}${i === at ? " here" : ""}${i === 12 ? " end" : ""}`}>
             <span className="dot" aria-hidden="true" />
-            {i === at && <span className="sr">{here}</span>}
+            {i === at && <span className={`here-tag${i === 0 ? " l" : i === 12 ? " r" : ""}`}>{here}</span>}
           </li>
         ))}
       </ol>

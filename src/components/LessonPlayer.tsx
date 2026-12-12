@@ -30,11 +30,13 @@ const T = {
 const fmt = (s: number) => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export default function LessonPlayer({ lesson: L, lang, resumeAt = 0, endTitle, endSub, endCta, note, onEnd, onProgress }: {
+export default function LessonPlayer({ lesson: L, lang, resumeAt = 0, endTitle, endSub, endCta, note, compact, preview, onEnd, onProgress }: {
   lesson: Lesson; lang: Lang;
   resumeAt?: number; // 서버에 저장된 들은 위치(초) — 이 기기에 기록이 없을 때 이어보기 기준
   endTitle?: string; endSub?: string; endCta?: { href: string; label: string };
   note?: string; // 플레이어 아래 한 줄 (음성 안내 등)
+  preview?: { ch: number; t: number }; // 재생 전 칠판에 미리 그려 둘 장면 (공개 홈: 실제 판서가 첫 화면에 보이게, 12-12)
+  compact?: boolean; // 공개 홈: 재생 전에는 칠판 + 큰 재생 버튼만 (첫 화면에 노선도까지 보이게, 2026-12-12 검수 F1)
   onEnd?: () => void;
   onProgress?: (sec: number) => void; // 들은 위치(초)를 가끔 알려 줌 — 서버 진도 저장용
 }) {
@@ -242,13 +244,19 @@ export default function LessonPlayer({ lesson: L, lang, resumeAt = 0, endTitle, 
       const r = q("resume"); r.hidden = false; r.addEventListener("click", () => begin(0));
       paintBar(from);
     }
+    // 재생 전 미리보기: 그 챕터의 그 시점까지 판서를 애니메이션 없이 그려 둠 (이어보기 기록이 있으면 안 함)
+    if (preview && from === 0 && L.chapters[preview.ch]) {
+      ch = preview.ch; lines.innerHTML = "";
+      for (const e of L.chapters[ch].events) { if (e.t > preview.t) break; if (e.type === "write" || e.type === "clear" || e.type === "circle" || e.type === "underline" || e.type === "highlight" || e.type === "strike") apply(e, false); }
+      ch = 0; idx = 0;
+    }
     state("idle");
 
     return () => { onHide(); window.removeEventListener("pagehide", onHide); document.removeEventListener("visibilitychange", onVis); cancelAnimationFrame(raf); clearTimeout(laserT); clearTimeout(flashT); audio.pause(); audio.removeAttribute("src"); audio.load(); };
-  }, [L, lang, t, resumeAt]);
+  }, [L, lang, t, resumeAt, preview]);
 
   return (
-    <div className="lp" ref={root} data-state="idle">
+    <div className={`lp${compact ? " compact" : ""}`} ref={root} data-state="idle">
       <div className="lp-top">
         <div className="ttl" lang="ko">{L.title.ko}<small lang={lang}>{lang === "uz" ? L.title.uz : L.level}</small></div>
         <span className="lp-badge">{t.reviewed}</span>
@@ -261,7 +269,7 @@ export default function LessonPlayer({ lesson: L, lang, resumeAt = 0, endTitle, 
           <button className="big" data-r="bigPlay" type="button" aria-label={t.play}>
             <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
           </button>
-          <h3 data-r="bigLabel">{t.start}</h3>
+          <p className="ov-h" data-r="bigLabel">{t.start}</p>
           <p className="meta" data-r="startMeta" />
           <button className="lp-btn text" data-r="resume" type="button" hidden>{t.fromStart}</button>
         </div>
@@ -281,7 +289,7 @@ export default function LessonPlayer({ lesson: L, lang, resumeAt = 0, endTitle, 
         </div>
         <div className="ov ov-end">
           <img src="/brand/logo-v.png" width="480" height="367" alt="Story TOPIK" />
-          <h3>{endTitle ?? t.end}</h3>
+          <p className="ov-h">{endTitle ?? t.end}</p>
           {endSub ? <p className="meta">{endSub}</p> : null}
           <div className="row">
             {endCta ? <a className="lp-btn solid" href={endCta.href}>{endCta.label}</a> : null}

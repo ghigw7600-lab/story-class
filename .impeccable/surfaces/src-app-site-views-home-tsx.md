@@ -5,12 +5,12 @@ primary_target: "src/app/(site)/views/Home.tsx"
 related_targets: ["src/app/(site)/site.css"]
 ---
 
-Scope: public home `/uz` (default for students) and `/` (Korean), Persuade mode. Audience: Uzbek D-4 level-2 students arriving on a phone from the Telegram channel/bot. Action: watch the real sample lesson, then go to price → 3-step application. Proof: the one real sample lesson only. Constraint from the user (binding): professional education site first; the metro concept is "one spoonful of wit", never a theme park.
+Scope: public home `/uz` (default for students) and `/` (Korean), Persuade mode. Audience: Uzbek D-4 level-2 students arriving on a phone from the Telegram channel/bot. Action: watch the real sample lesson, then go to price → 3-step application. Proof: the one real sample lesson only. Constraint from the user (binding): professional education site first. 2026-12-12 the user rejected the metro concept ("no intent, no character, no wit") and chose A + B: lesson as hero + next-TOPIK D-day line (concepts in claude.ai artifact "Story TOPIK 홈 첫 화면 시안 3안").
 
 ## Direction contract
 THESIS: A daily TOPIK class you can watch before paying. Refuses the stock-photo edtech hero with three feature cards and an eyebrow label.
 OWN-WORLD: White ground, logo blue #0047A0 as the line colour, logo red #CD2E3A only at the 3급 terminus, saffron #F2B705 only for "you are here / today". Pretendard, heavy tight display, tabular numerals. Thin rules, no cards except the plan box.
-STORY: In one screen the visitor sees "19:00 daily, 15 minutes, 12 weeks to level 3", plays a real lesson, and sees the line from 2급 to 3급. Below: what a day contains, the week timetable, who reviews it, price with the 3 steps visible before login, FAQ.
-FIRST VIEWPORT: Phone: short header (logo, language, 수강 신청 outline); H1 three short lines at 28px (40px from 768px); two-line sub; the sample lesson player (its big play button is the primary action, inside the fold); the 12-station line directly below the player. Desktop: text + line left (5/12), player right (7/12).
-FORM: pick card (IMPECCABLE'S PICK, my grounded #1, metro line), seed:33f79a0ff40ff129. Signature move: the 12-week metro line; one witty line in FAQ about missed lessons. Nothing else costumed.
+STORY: Phone: the lesson board first (preview drawn, play strip at its foot), then H1 "어학당 2급을 위한 매일 15분 TOPIK II 판서 강의", a two-line lead, price + 12-week goal, the next TOPIK date with D-day (hidden when no confirmed exam), one primary button (수강 신청) and the free level-test link. Below: director (trust) first, then the day, the week, price with 3 steps, FAQ, channel.
+FIRST VIEWPORT: Phone 390x844: board + H1 + lead + facts + D-day + primary button all inside the fold. Desktop: text left (5/12), player right (7/12), vertically centred.
+FORM: no metaphor. Signature = the real board lesson itself; usefulness = the D-day line. (Earlier pick card / metro line, seed:33f79a0ff40ff129, retired 2026-12-12.)
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

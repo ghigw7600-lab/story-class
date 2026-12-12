@@ -1,27 +1,30 @@
 import Link from "next/link";
 import { SITE, COURSES, channelLink, won, type Lang } from "@/lib/site";
-import { recentPosts } from "@/lib/sitefeed";
+import { recentPosts, upcomingExams } from "@/lib/sitefeed";
+import { tashkentToday } from "@/lib/exams";
 import LessonPlayer from "@/components/LessonPlayer";
 import type { Lesson } from "@/lib/lesson";
 import sample from "../../../../public/lessons/topik1-g01/lesson.json";
 import V from "../V";
 import { day } from "./fmt";
-import MetroLine from "@/components/MetroLine";
 
-// Story TOPIK 첫 화면 (2026-12-11 개편) — 방향: '2급역 → 3급역 노선도'를 위트 한 스푼으로, 나머지는 차분한 교육 사이트.
-// 기준 문서: PRODUCT.md · .impeccable/surfaces/src-app-site-views-home-tsx.md
+// Story TOPIK 첫 화면 (2026-12-12 재개편, 대표 선택 'A + B의 D-day') — 주인공 = 실제 판서 강의, 그 아래 한 줄 = 다음 TOPIK까지 D-day.
+// 노선도 컨셉은 폐기(근거 없는 무작위 컨셉이었음). 경위: docs/작업기록.md 2026-12-12. 기준 문서: PRODUCT.md · DESIGN.md
 // 우즈벡어 문구는 현지인 확인 필요
 const lesson = sample as unknown as Lesson;
 const [std] = COURSES;
+const PREVIEW = { ch: 1, t: 99 }; // 재생 전 칠판 = 2번째 챕터 끝 장면(규칙 + 틀린 문장/맞는 문장)
 
 const T = {
   ko: {
-    h1: "매일 19시, 15분.\n12주 뒤 TOPIK 3급.",
-    lead: "어학당 2급 학생을 위한 TOPIK II 온라인 수업입니다. 실제 수업의 1분 맛보기를 지금 재생해 보세요. 판서·음성·우즈벡어 설명이 같은 순간에 움직입니다.",
-    level: "내 수준 먼저 확인하기 (20문항 · 약 6분)",
+    h1: "어학당 2급을 위한\n매일 15분 TOPIK II 판서 강의",
+    lead: "매일 저녁 7시, 강의 15분 · 문제 10개 · 단어 5개. 설명은 번역이 아니라 처음부터 우즈벡어로 썼습니다.",
+    perMonthShort: "/ 월", goal: "12주 목표", goalTo: "3급", cta: "수강 신청",
+    exam: (d: string, name: string, n: number) => `다음 TOPIK ${d} (${name}) · D-${n}`,
+    examSub: (n: number) => (n >= 84 ? "지금 시작하면 시험 전에 12주 과정이 끝납니다." : `시험까지 ${Math.floor(n / 7)}주. 오늘 시작하면 남은 기간을 매일 수업으로 채웁니다.`),
+    level: "내 수준 먼저 확인 (무료 · 20문항 · 약 6분)",
     player: { endTitle: "맛보기 끝", endSub: "정규 과정은 매일 저녁 7시에 이런 강의 15분과 문제 10개, 단어 5개가 도착합니다.", endCta: "수강료 보기" },
     note: "음성: AI 음성 · 내용: 원장 검수 · 이 맛보기의 음성은 임시본입니다",
-    line: { from: "2급", to: "3급", label: "12주 · 월~토 매일 한 역", here: "지금 여기: 출발역" },
     dayH: "하루 수업은 이렇게 옵니다",
     dayP: "매일 저녁 7시(한국 시간)에 그날 수업이 강의실과 텔레그램 봇, 반 그룹방에 함께 도착합니다.",
     day: [
@@ -35,17 +38,18 @@ const T = {
     week: [["월", "문법"], ["화", "듣기"], ["수", "조사·어휘"], ["목", "읽기"], ["금", "쓰기 51·52번"], ["토", "주간 평가 20문항"]],
     whoH: "모든 수업은 원장이 검수합니다",
     whoAlt: `${SITE.owner} 원장`,
+    whoCred: `${SITE.owner} 원장 · 정교사 자격`,
     whoP: `강의 원고와 문제는 ${SITE.owner} 원장이 하나하나 확인한 뒤에만 나갑니다. 우즈벡어 설명은 번역기를 돌린 문장이 아니라 처음부터 우즈벡어로 쓴 문장입니다.`,
     whoNote: "강의 음성은 AI 음성입니다. 그래서 판서와 1초도 어긋나지 않습니다.",
     priceH: "수강료",
     priceP: "결제는 원화(KRW) 계좌이체입니다. 게시된 금액 외에 다른 비용은 받지 않습니다.",
     perMonth: "/ 월",
     stdList: ["매일 판서 강의 + 문제 10개 + 단어 5개", "토요일 주간 평가", "틀린 문제 다시 풀기(오답노트)", "반 그룹방 · 원장 1:1 질문"],
-    pickStd: "Standard 신청하기",
+    pickStd: "수강 신청",
     pre: "Premium", preSoon: "준비 중입니다. 열리면 채널에서 먼저 알려 드립니다.",
     howH: "신청은 3단계, 로그인 전에 미리 보세요",
     how: [
-      ["신청하고 입금", "[신청하기]를 누르고 텔레그램으로 로그인한 뒤, 안내된 계좌로 입금합니다."],
+      ["신청하고 입금", "[수강 신청]을 누르고 텔레그램으로 로그인한 뒤, 안내된 계좌로 입금합니다."],
       ["입금 사진 올리기", "입금 화면을 찍어 신청 화면에 올립니다. 따로 연락할 필요는 없습니다."],
       ["원장 확인 → 강의실 열림", "보통 하루 안에 확인됩니다. 열리면 텔레그램으로 알려 드리고, 그날 19시 수업부터 들을 수 있습니다."],
     ],
@@ -53,7 +57,7 @@ const T = {
     faqH: "자주 묻는 질문",
     faq: [
       ["몇 급부터 들을 수 있나요?", "어학당 2급을 마쳤거나 TOPIK I 2급 정도면 시작할 수 있습니다. 수준 테스트(20문항, 약 6분)로 바로 확인해 보세요."],
-      ["19시에 못 들으면요?", "열차는 19시에 떠나지만, 지난 역은 언제든 다시 들를 수 있습니다. 지난 수업은 강의실에 그대로 남아 있습니다."],
+      ["19시에 못 들으면요?", "지난 수업은 강의실에 그대로 남아 있어, 편한 시간에 언제든 들을 수 있습니다."],
       ["휴대폰만으로 공부할 수 있나요?", "네. 휴대폰 기준으로 만들었고, 끊겨도 멈춘 곳부터 이어 볼 수 있습니다."],
       ["환불되나요?", "네. 학원법 시행령 기준에 따라 환불합니다. 자세한 기준은 교습과정 페이지에 있습니다."],
     ],
@@ -63,12 +67,14 @@ const T = {
     cat: { words: "어휘·표현", writing: "쓰기", tests: "기출 해설", guide: "TOPIK 팁" } as Record<string, string>,
   },
   uz: {
-    h1: "Har kuni 19:00 da\n15 daqiqalik dars.\n12 haftada — TOPIK 3.",
-    lead: "Til markazida 2-darajani oʻqiyotganlar uchun TOPIK II onlayn darsi. Haqiqiy darsdan 1 daqiqalik parchani hoziroq koʻring: doska, ovoz va oʻzbekcha izoh bir vaqtda ketadi.",
-    level: "Avval darajangizni bilib oling (20 savol · taxminan 6 daqiqa)",
+    h1: "Har kuni 15 daqiqalik\nTOPIK II doska darsi",
+    lead: "Til markazida 2‑darajani oʻqiyotganlar uchun. Har kuni soat 19:00 da: dars, 10 ta savol, 5 ta soʻz. Izohlar tarjima emas, boshidan oʻzbek tilida yozilgan.",
+    perMonthShort: "/ oy", goal: "12 haftalik maqsad", goalTo: "3-daraja", cta: "Darsga yozilish",
+    exam: (d: string, name: string, n: number) => `Keyingi TOPIK ${d} (${name}) · ${n} kun qoldi`,
+    examSub: (n: number) => (n >= 84 ? "Hozir boshlasangiz, 12 haftalik kurs imtihondan oldin tugaydi." : `Imtihongacha ${Math.floor(n / 7)} hafta. Bugun boshlasangiz, qolgan vaqtni har kungi dars bilan toʻldirasiz.`),
+    level: "Avval darajangizni bilib oling (bepul · 20 savol · 6 daqiqa)",
     player: { endTitle: "Parcha tugadi", endSub: "Toʻliq dasturda har kuni soat 19:00 da shunday 15 daqiqalik dars, 10 ta savol va 5 ta soʻz keladi.", endCta: "Narxni koʻrish" },
     note: "Ovoz: sunʼiy ovoz · Matn: direktor tekshirgan · Bu parchadagi ovoz — vaqtinchalik",
-    line: { from: "2-daraja", to: "3-daraja", label: "12 hafta · Du–Sh har kuni bitta bekat", here: "Hozir shu yerda: boshlangʻich bekat" },
     dayH: "Har kuni nima keladi",
     dayP: "Har kuni soat 19:00 da (Koreya vaqti) oʻsha kunning darsi saytdagi dars xonasiga, Telegram botga va guruhingizga keladi.",
     day: [
@@ -82,25 +88,26 @@ const T = {
     week: [["Du", "Grammatika"], ["Se", "Tinglash"], ["Ch", "Qoʻshimchalar va soʻzlar"], ["Pa", "Oʻqish"], ["Ju", "Yozish 51–52"], ["Sh", "Haftalik test, 20 savol"]],
     whoH: "Har bir darsni direktor tekshiradi",
     whoAlt: "Direktor Choy Yujin",
+    whoCred: "Choy Yujin — direktor, Koreya davlat oʻqituvchilik guvohnomasi (정교사) egasi",
     whoP: "Dars matni va savollar direktor Choy Yujin bittama-bitta tekshirgandan keyingina chiqadi. Oʻzbekcha izohlar tarjima dasturidan emas — boshidan oʻzbek tilida yozilgan.",
     whoNote: "Darsdagi ovoz — sunʼiy ovoz. Shuning uchun doska bilan bir soniya ham farq qilmaydi.",
     priceH: "Narx",
     priceP: "Toʻlov Koreya vonida (KRW), bank oʻtkazmasi orqali. Koʻrsatilgan narxdan boshqa toʻlov olinmaydi.",
     perMonth: "/ oy",
     stdList: ["Har kuni doska darsi + 10 ta savol + 5 ta soʻz", "Shanba kuni haftalik test", "Xato savollarni qayta ishlash", "Guruhda va direktorga shaxsan savol"],
-    pickStd: "Standard ga yozilish",
+    pickStd: "Darsga yozilish",
     pre: "Premium", preSoon: "Tayyorlanmoqda. Ochilganda birinchi boʻlib kanalda xabar beramiz.",
     howH: "Yozilish 3 qadam — oldindan koʻrib qoʻying",
     how: [
-      ["Yoziling va toʻlang", "[Yozilish] tugmasini bosing, Telegram orqali kiring va koʻrsatilgan hisobga toʻlang."],
-      ["Toʻlov chekini yuklang", "Toʻlov ekranini rasmga olib, shu sahifaga yuklang. Alohida yozishingiz shart emas."],
+      ["Yoziling va toʻlang", "[Darsga yozilish] tugmasini bosing, Telegram orqali kiring va koʻrsatilgan hisobga toʻlang."],
+      ["Toʻlov chekini yuklang", "Toʻlov ekranini rasmga olib, yozilish sahifasiga yuklang. Alohida yozishingiz shart emas."],
       ["Direktor tasdiqlaydi → dars xonasi ochiladi", "Odatda bir kun ichida. Ochilganda Telegramda xabar beramiz — oʻsha kungi 19:00 darsidan boshlaysiz."],
     ],
     refund: "Pulni qaytarish tartibi",
     faqH: "Koʻp beriladigan savollar",
     faq: [
       ["Qaysi darajadan boshlasa boʻladi?", "Til markazida 2-darajani tugatgan yoki TOPIK I 2-daraja atrofida boʻlsangiz boshlay olasiz. Daraja testi (20 savol, taxminan 6 daqiqa) bilan hoziroq tekshirib koʻring."],
-      ["19:00 da ulgurmasam-chi?", "Poyezd 19:00 da joʻnaydi, lekin oʻtgan bekatlarga istalgan vaqt qaytib kelsangiz boʻladi. Oʻtgan darslar dars xonasida turadi."],
+      ["19:00 da ulgurmasam-chi?", "Oʻtgan darslar dars xonasida turadi — oʻzingizga qulay vaqtda istalgancha koʻrasiz."],
       ["Faqat telefon bilan oʻqisa boʻladimi?", "Ha. Darslar telefon uchun qilingan, internet uzilsa ham toʻxtagan joydan davom etasiz."],
       ["Toʻlangan pulni qaytarib olsa boʻladimi?", "Ha, Koreya qonunchiligidagi qoidalar boʻyicha. Batafsil — dastur sahifasida."],
     ],
@@ -111,6 +118,12 @@ const T = {
   },
 };
 
+// 채널 글 제목 앞 이모지는 빼고 보여 줌 (이모지를 아이콘 대신 쓰지 않기 — DESIGN.md, 12-12 검수 F12)
+const noEmoji = (s: string) => s.replace(/^[\p{Extended_Pictographic}\u{FE0F}\u{200D}\s]+/u, "").trim() || s;
+
+const UZ_MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+const uzDay = (d: string) => `${+d.slice(8, 10)}-${UZ_MONTHS[+d.slice(5, 7) - 1]}`;
+
 const Check = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
 );
@@ -118,45 +131,37 @@ const Check = () => (
 export default async function Home({ lang }: { lang: Lang }) {
   const t = T[lang];
   const p = lang === "uz" ? "/uz" : "";
-  const posts = await recentPosts();
+  const [posts, exams] = await Promise.all([recentPosts(), upcomingExams(6)]);
+  // 다음 TOPIK: 확정된 일정 중 가장 가까운 것 (관리 [📅 시험]에서 넣은 exam_events). 없으면 줄을 안 보여 줌.
+  const ex = exams.find((e) => e.confirmed) ?? null;
+  const dd = ex ? Math.round((Date.parse(`${ex.exam_date}T00:00:00Z`) - Date.parse(`${tashkentToday()}T00:00:00Z`)) / 86400_000) : -1;
+  const exDate = ex ? (lang === "ko" ? `${+ex.exam_date.slice(5, 7)}월 ${+ex.exam_date.slice(8, 10)}일` : uzDay(ex.exam_date)) : "";
   const fee = (n: number | null) => (n === null ? null : lang === "ko" ? won(n) : `₩${n.toLocaleString("ru-RU")}`);
   return (
     <>
       <section className="s-top">
         <div className="s-in s-top-grid">
-          <div className="s-top-text">
-            <h1>{t.h1}</h1>
-            <p className="lead">{t.lead}</p>
-          </div>
           <div className="s-top-player">
             <LessonPlayer
-              lesson={lesson} lang={lang} note={t.note}
+              lesson={lesson} lang={lang} note={t.note} compact preview={PREVIEW}
               endTitle={t.player.endTitle} endSub={t.player.endSub} endCta={{ href: "#price", label: t.player.endCta }}
             />
           </div>
-          <div className="s-top-line">
-            <MetroLine className="s-top-metro" from={t.line.from} to={t.line.to} label={t.line.label} here={t.line.here} />
-            <p className="s-top-level"><Link className="s-link" href={`${p}/level`}>{t.level}</Link></p>
+          <div className="s-top-text">
+            <h1>{t.h1}</h1>
+            <p className="lead">{t.lead}</p>
+            <p className="s-top-facts">
+              <span><b>{fee(std.fee)}</b> {t.perMonthShort}</span>
+              <span>{t.goal} <b className="to">{t.goalTo}</b></span>
+            </p>
+            {ex && dd >= 0 ? (
+              <p className="s-top-exam"><b>{t.exam(exDate, ex.name, dd)}</b><span>{t.examSub(dd)}</span></p>
+            ) : null}
+            <div className="s-top-act">
+              <a className="s-btn primary" href="#price">{t.cta}</a>
+              <Link className="s-link" href={`${p}/level`}>{t.level}</Link>
+            </div>
           </div>
-        </div>
-      </section>
-
-      <section className="s-sec alt" id="day" aria-labelledby="dayH">
-        <div className="s-in">
-          <div className="s-sec-head"><h2 id="dayH">{t.dayH}</h2><p>{t.dayP}</p></div>
-          <ol className="s-day">
-            {t.day.map(([h, d]) => <li key={h}><h3>{h}</h3><p>{d}</p></li>)}
-          </ol>
-          <p className="s-ask">{t.ask}</p>
-        </div>
-      </section>
-
-      <section className="s-sec" aria-labelledby="week">
-        <div className="s-in">
-          <div className="s-sec-head"><h2 id="week">{t.weekH}</h2><p>{t.weekP}</p></div>
-          <dl className="s-week">
-            {t.week.map(([d, s]) => <div key={d}><dt>{d}</dt><dd>{s}</dd></div>)}
-          </dl>
         </div>
       </section>
 
@@ -166,10 +171,30 @@ export default async function Home({ lang }: { lang: Lang }) {
             <img className="s-who-ph" src="/brand/director.jpg" width={560} height={700} alt={t.whoAlt} loading="lazy" />
             <div>
               <h2 id="who" className="s-h2">{t.whoH}</h2>
+              <p className="s-who-cred">{t.whoCred}</p>
               <p className="s-who-p">{t.whoP}</p>
               <p className="s-who-note">{t.whoNote}</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="s-sec" id="day" aria-labelledby="dayH">
+        <div className="s-in">
+          <div className="s-sec-head"><h2 id="dayH">{t.dayH}</h2><p>{t.dayP}</p></div>
+          <ol className="s-day">
+            {t.day.map(([h, d]) => <li key={h}><h3>{h}</h3><p>{d}</p></li>)}
+          </ol>
+          <p className="s-ask">{t.ask}</p>
+        </div>
+      </section>
+
+      <section className="s-sec alt" aria-labelledby="week">
+        <div className="s-in">
+          <div className="s-sec-head"><h2 id="week">{t.weekH}</h2><p>{t.weekP}</p></div>
+          <dl className="s-week">
+            {t.week.map(([d, s]) => <div key={d}><dt>{d}</dt><dd>{s}</dd></div>)}
+          </dl>
         </div>
       </section>
 
@@ -208,14 +233,14 @@ export default async function Home({ lang }: { lang: Lang }) {
       <section className="s-sec" aria-labelledby="posts">
         <div className="s-in">
           <div className="s-sec-head"><h2 id="posts">{t.postH}</h2><p>{t.postP}</p></div>
-          {posts.length === 0 ? (
+          {lang === "ko" ? null : posts.length === 0 ? (
             <p className="s-empty">{t.postEmpty}</p>
           ) : (
             <ul className="s-posts">
               {posts.map((x) => (
                 <li key={x.id}>
                   <a href={x.url} target="_blank" rel="noopener noreferrer">
-                    <span className="ttl">{x.title}</span>
+                    <span className="ttl">{noEmoji(x.title)}</span>
                     <span className="meta">{t.cat[x.category] ?? ""} · {day(x.created_at.slice(0, 10), lang)}</span>
                   </a>
                 </li>
