@@ -39,30 +39,32 @@ export default function Shell({ lang, children }: { lang: Lang; children: React.
       <main id="main">{children}</main>
 
       <footer className="s-foot">
-        <div className="s-in">
-          <img className="s-foot-logo" src="/brand/logo-v.png" width="480" height="367" alt={SITE.brand} />
-          <div className="s-foot-top">
-            <span className="name"><V v={name} need="학원 이름" /></span>
-            <div className="links">
-              <Link href={`${p}/courses`}>{t.courses}</Link>
-              <Link href={`${p}/teachers`}>{t.teachers}</Link>
-              <Link href="/terms" hrefLang="ko">{t.terms}{t.koOnly}</Link>
-              <Link href="/privacy" hrefLang="ko" className="strong">{t.privacy}{t.koOnly}</Link>
-              <Link href={`${p}/courses#refund`}>{t.refund}</Link>
-              <Link href="/login">{t.login}</Link>
+        <div className="s-foot-card">
+          <div className="s-in">
+            <p className="s-foot-mark">{SITE.brand}</p>
+            <div className="s-foot-top">
+              <span className="name"><V v={name} need="학원 이름" /></span>
+              <div className="links">
+                <Link href={`${p}/courses`}>{t.courses}</Link>
+                <Link href={`${p}/teachers`}>{t.teachers}</Link>
+                <Link href="/terms" hrefLang="ko">{t.terms}{t.koOnly}</Link>
+                <Link href="/privacy" hrefLang="ko" className="strong">{t.privacy}{t.koOnly}</Link>
+                <Link href={`${p}/courses#refund`}>{t.refund}</Link>
+                <Link href="/login">{t.login}</Link>
+              </div>
             </div>
+            <dl>
+              <div><dt>{t.reg}</dt><dd>{SITE.regNo || t.regPending}</dd></div>
+              <div><dt>{t.founder}</dt><dd>{SITE.owner}</dd></div>
+              <div><dt>{t.biz}</dt><dd>{SITE.bizName} ({SITE.bizBrand})</dd></div>
+              <div><dt>{t.bizNo}</dt><dd>{SITE.bizNo}</dd></div>
+              <div><dt>{t.addr}</dt><dd><V v={SITE.address} need="주소" /></dd></div>
+              <div><dt>{t.phone}</dt><dd><V v={SITE.phone} need="전화" /></dd></div>
+              <div><dt>{t.email}</dt><dd><V v={SITE.email} need="이메일" /></dd></div>
+              <div><dt>{t.officer}</dt><dd><V v={SITE.privacyOfficer} need="책임자" /></dd></div>
+            </dl>
+            <p className="copy">© 2026 {SITE.brand} · {SITE.bizBrand}</p>
           </div>
-          <dl>
-            <div><dt>{t.reg}</dt><dd>{SITE.regNo || t.regPending}</dd></div>
-            <div><dt>{t.founder}</dt><dd>{SITE.owner}</dd></div>
-            <div><dt>{t.biz}</dt><dd>{SITE.bizName} ({SITE.bizBrand})</dd></div>
-            <div><dt>{t.bizNo}</dt><dd>{SITE.bizNo}</dd></div>
-            <div><dt>{t.addr}</dt><dd><V v={SITE.address} need="주소" /></dd></div>
-            <div><dt>{t.phone}</dt><dd><V v={SITE.phone} need="전화" /></dd></div>
-            <div><dt>{t.email}</dt><dd><V v={SITE.email} need="이메일" /></dd></div>
-            <div><dt>{t.officer}</dt><dd><V v={SITE.privacyOfficer} need="책임자" /></dd></div>
-          </dl>
-          <p className="copy">© 2026 {SITE.brand} · {SITE.bizBrand}</p>
         </div>
       </footer>
     </div>

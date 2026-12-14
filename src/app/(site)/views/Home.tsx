@@ -64,10 +64,13 @@ const T = {
     postH: "텔레그램 채널 최신 학습 글",
     postP: `채널 @${SITE.telegramChannel}에 매일 표현·문법·쓰기 연습·기출 해설이 올라옵니다.`,
     postEmpty: "채널에서 매일 새 학습 글을 볼 수 있습니다.", sub: "채널 구독하기",
+    finH: "12주 뒤 3급을 목표로,\n지금 시작해 보세요",
+    finP: "내 수준이 먼저 궁금하면 무료 수준 테스트(20문항, 약 6분)부터 해 보세요.",
+    finLevel: "무료 수준 테스트",
     cat: { words: "어휘·표현", writing: "쓰기", tests: "기출 해설", guide: "TOPIK 팁" } as Record<string, string>,
   },
   uz: {
-    h1: "Har kuni 15 daqiqalik\nTOPIK II doska darsi",
+    h1: "Har kuni 15 daqiqalik TOPIK II doska darsi",
     lead: "Til markazida 2‑darajani oʻqiyotganlar uchun. Har kuni soat 19:00 da: dars, 10 ta savol, 5 ta soʻz. Izohlar tarjima emas, boshidan oʻzbek tilida yozilgan.",
     perMonthShort: "/ oy", goal: "12 haftalik maqsad", goalTo: "3-daraja", cta: "Darsga yozilish",
     exam: (d: string, name: string, n: number) => `Keyingi TOPIK ${d} (${name}) · ${n} kun qoldi`,
@@ -114,6 +117,9 @@ const T = {
     postH: "Telegram kanalimizdagi soʻnggi darslar",
     postP: `@${SITE.telegramChannel} kanalida har kuni iboralar, grammatika, yozish mashqlari va TOPIK savollari tahlili chiqadi.`,
     postEmpty: "Kanalimizda har kuni yangi darslar chiqadi.", sub: "Kanalga obuna boʻlish",
+    finH: "12 haftada 3-daraja —\nhoziroq boshlang",
+    finP: "Avval darajangizni bilmoqchi boʻlsangiz, bepul daraja testidan boshlang (20 savol, taxminan 6 daqiqa).",
+    finLevel: "Bepul daraja testi",
     cat: { words: "Soʻz va iboralar", writing: "Yozish", tests: "TOPIK savollari", guide: "Maslahatlar" } as Record<string, string>,
   },
 };
@@ -123,6 +129,13 @@ const noEmoji = (s: string) => s.replace(/^[\p{Extended_Pictographic}\u{FE0F}\u{
 
 const UZ_MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
 const uzDay = (d: string) => `${+d.slice(8, 10)}-${UZ_MONTHS[+d.slice(5, 7) - 1]}`;
+
+// 하루 수업 판 안의 화면 조각 — 실제 수업 화면(판서 · 문제 · 단어)을 줄여 그린 것
+const UI = [
+  <div className="ui-board" key="b" lang="ko"><span>비가 <span className="c">오니까</span> 우산을 쓰세요.</span><span className="y">명령·제안 → -(으)니까</span></div>,
+  <div className="ui-card" key="q" lang="ko"><div className="ui-top">3 / 10<span className="ui-bar"><i /></span></div><p className="ui-q">시간이 없(&nbsp;&nbsp;&nbsp;) 택시를 탑시다.</p><div className="ui-ch"><span>어서</span><span className="ok">으니까 ✓</span></div></div>,
+  <div className="ui-card" key="w"><div className="ui-w"><b lang="ko">결과</b><span lang="uz">natija</span></div><div className="ui-w"><b lang="ko">준비하다</b><span lang="uz">tayyorlanmoq</span></div></div>,
+];
 
 const Check = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
@@ -141,12 +154,6 @@ export default async function Home({ lang }: { lang: Lang }) {
     <>
       <section className="s-top">
         <div className="s-in s-top-grid">
-          <div className="s-top-player">
-            <LessonPlayer
-              lesson={lesson} lang={lang} note={t.note} compact preview={PREVIEW}
-              endTitle={t.player.endTitle} endSub={t.player.endSub} endCta={{ href: "#price", label: t.player.endCta }}
-            />
-          </div>
           <div className="s-top-text">
             <h1>{t.h1}</h1>
             <p className="lead">{t.lead}</p>
@@ -162,15 +169,21 @@ export default async function Home({ lang }: { lang: Lang }) {
               <Link className="s-link" href={`${p}/level`}>{t.level}</Link>
             </div>
           </div>
+          <div className="s-top-player">
+            <LessonPlayer
+              lesson={lesson} lang={lang} note={t.note} compact preview={PREVIEW}
+              endTitle={t.player.endTitle} endSub={t.player.endSub} endCta={{ href: "#price", label: t.player.endCta }}
+            />
+          </div>
         </div>
       </section>
 
       <section className="s-sec alt" aria-labelledby="who">
         <div className="s-in">
-          <div className="s-who">
+          <div className="s-sec-head c"><h2 id="who">{t.whoH}</h2></div>
+          <div className="s-card s-who">
             <img className="s-who-ph" src="/brand/director.jpg" width={560} height={700} alt={t.whoAlt} loading="lazy" />
             <div>
-              <h2 id="who" className="s-h2">{t.whoH}</h2>
               <p className="s-who-cred">{t.whoCred}</p>
               <p className="s-who-p">{t.whoP}</p>
               <p className="s-who-note">{t.whoNote}</p>
@@ -181,9 +194,9 @@ export default async function Home({ lang }: { lang: Lang }) {
 
       <section className="s-sec" id="day" aria-labelledby="dayH">
         <div className="s-in">
-          <div className="s-sec-head"><h2 id="dayH">{t.dayH}</h2><p>{t.dayP}</p></div>
-          <ol className="s-day">
-            {t.day.map(([h, d]) => <li key={h}><h3>{h}</h3><p>{d}</p></li>)}
+          <div className="s-sec-head c"><h2 id="dayH">{t.dayH}</h2><p>{t.dayP}</p></div>
+          <ol className="s-feat">
+            {t.day.map(([h, d], i) => <li key={h}><div><h3>{h}</h3><p>{d}</p></div><div className="ui" aria-hidden="true">{UI[i]}</div></li>)}
           </ol>
           <p className="s-ask">{t.ask}</p>
         </div>
@@ -191,7 +204,7 @@ export default async function Home({ lang }: { lang: Lang }) {
 
       <section className="s-sec alt" aria-labelledby="week">
         <div className="s-in">
-          <div className="s-sec-head"><h2 id="week">{t.weekH}</h2><p>{t.weekP}</p></div>
+          <div className="s-sec-head c"><h2 id="week">{t.weekH}</h2><p>{t.weekP}</p></div>
           <dl className="s-week">
             {t.week.map(([d, s]) => <div key={d}><dt>{d}</dt><dd>{s}</dd></div>)}
           </dl>
@@ -200,9 +213,9 @@ export default async function Home({ lang }: { lang: Lang }) {
 
       <section className="s-sec" id="price" aria-labelledby="priceH">
         <div className="s-in">
-          <div className="s-sec-head"><h2 id="priceH">{t.priceH}</h2><p>{t.priceP}</p></div>
+          <div className="s-sec-head c"><h2 id="priceH">{t.priceH}</h2><p>{t.priceP}</p></div>
           <div className="s-plans">
-            <article className="s-plan rec">
+            <article className="s-plan rec s-card">
               <h3>Standard</h3>
               <p className="s-price"><b><V v={fee(std.fee)} need="교습비" /></b><span>{t.perMonth}</span></p>
               <ul>{t.stdList.map((x) => <li key={x}><Check /><span>{x}</span></li>)}</ul>
@@ -213,41 +226,54 @@ export default async function Home({ lang }: { lang: Lang }) {
               <p>{t.preSoon}</p>
             </div>
           </div>
-          <h3 className="s-h3">{t.howH}</h3>
+          <h3 className="s-h3 c">{t.howH}</h3>
           <ol className="s-how">
             {t.how.map(([h, d]) => <li key={h}><div><h4>{h}</h4><p>{d}</p></div></li>)}
           </ol>
-          <p className="s-more"><Link className="s-link" href={`${p}/courses#refund`}>{t.refund}</Link></p>
+          <p className="s-more c"><Link className="s-link" href={`${p}/courses#refund`}>{t.refund}</Link></p>
         </div>
       </section>
 
       <section className="s-sec alt" aria-labelledby="faq">
         <div className="s-in">
-          <h2 id="faq" className="s-h2 s-faq-h">{t.faqH}</h2>
-          <div className="s-faqs">
+          <div className="s-sec-head c"><h2 id="faq">{t.faqH}</h2></div>
+          <div className="s-card s-faqs">
             {t.faq.map(([q, a]) => <details className="s-faq" key={q}><summary>{q}</summary><p>{a}</p></details>)}
           </div>
         </div>
       </section>
 
-      <section className="s-sec" aria-labelledby="posts">
+      {lang === "uz" ? (
+        <section className="s-sec" aria-labelledby="posts">
+          <div className="s-in">
+            <div className="s-sec-head c"><h2 id="posts">{t.postH}</h2><p>{t.postP}</p></div>
+            {posts.length === 0 ? (
+              <p className="s-empty">{t.postEmpty}</p>
+            ) : (
+              <ul className="s-posts">
+                {posts.map((x) => (
+                  <li key={x.id}>
+                    <a href={x.url} target="_blank" rel="noopener noreferrer">
+                      <span className="ttl">{noEmoji(x.title)}</span>
+                      <span className="meta">{t.cat[x.category] ?? ""} · {day(x.created_at.slice(0, 10), lang)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      ) : null}
+
+      <section className={`s-sec s-final${lang === "uz" ? " alt" : ""}`} aria-labelledby="fin">
         <div className="s-in">
-          <div className="s-sec-head"><h2 id="posts">{t.postH}</h2><p>{t.postP}</p></div>
-          {lang === "ko" ? null : posts.length === 0 ? (
-            <p className="s-empty">{t.postEmpty}</p>
-          ) : (
-            <ul className="s-posts">
-              {posts.map((x) => (
-                <li key={x.id}>
-                  <a href={x.url} target="_blank" rel="noopener noreferrer">
-                    <span className="ttl">{noEmoji(x.title)}</span>
-                    <span className="meta">{t.cat[x.category] ?? ""} · {day(x.created_at.slice(0, 10), lang)}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-          <p className="s-more"><a className="s-link" href={channelLink()} target="_blank" rel="noopener noreferrer">{t.sub} @{SITE.telegramChannel}</a></p>
+          <h2 id="fin">{t.finH}</h2>
+          <p>{t.finP}</p>
+          <div className="acts">
+            <a className="s-btn primary" href="#price">{t.cta}</a>
+            <Link className="s-link" href={`${p}/level`}>{t.finLevel}</Link>
+            <a className="s-link" href={channelLink()} target="_blank" rel="noopener noreferrer">{t.sub} @{SITE.telegramChannel}</a>
+          </div>
         </div>
       </section>
     </>

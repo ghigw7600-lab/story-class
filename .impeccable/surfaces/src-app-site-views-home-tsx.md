@@ -14,3 +14,7 @@ STORY: Phone: the lesson board first (preview drawn, play strip at its foot), th
 FIRST VIEWPORT: Phone 390x844: board + H1 + lead + facts + D-day + primary button all inside the fold. Desktop: text left (5/12), player right (7/12), vertically centred.
 FORM: no metaphor. Signature = the real board lesson itself; usefulness = the D-day line. (Earlier pick card / metro line, seed:33f79a0ff40ff129, retired 2026-12-12.)
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+
+## 2026-12-14 — visual calibration to speak.com/ko
+Owner: stop inventing our own visual elements; match a proven reference. Speak's measured tokens (DESIGN.md › Visual reference) now drive the home: floating pill header, left text + glowing lesson card hero (phone: centred text, then the lesson), centred section heads, director in a white card, the day as three pale-blue panels each holding a real product fragment (board line, quiz card, word card), six white week cards, pricing card, FAQ inside a white card, closing CTA, blue footer card with the brand name set huge.
