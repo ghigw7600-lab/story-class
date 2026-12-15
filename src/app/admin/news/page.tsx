@@ -7,11 +7,11 @@ import { approveNews, postNewsNow, rejectNews, collectNow, addFromLink, addSourc
 export const maxDuration = 120; // [지금 모으기]는 Claude 요약 때문에 1분쯤 걸릴 수 있음
 
 const MSG: Record<string, string> = {
-  approved: "승인했어요 — 다음 게시 시간(한국 오후 4시쯤)에 하나씩 올라가요.",
+  approved: "승인했어요 — 다음 게시 시간(한국 오후 4시·밤 9시)에 하나씩 올라가요.",
   posted: "채널에 올렸어요.", rejected: "버렸어요.", drafted: "초안을 만들었어요 — 아래에서 확인해 주세요.",
   source: "가져올 곳을 바꿨어요.", gone: "이미 올라간 글이에요.",
 };
-const KIND: Record<string, string> = { topik: "TOPIK", visa: "비자·출입국", study: "유학·장학금", culture: "한국 생활·문화", korea: "한국 생활·일자리", kculture: "K-pop·드라마·영화" };
+const KIND: Record<string, string> = { trend: "요즘 한국", job: "알바·일자리", love: "연애·연예", topik: "TOPIK", visa: "비자·출입국", study: "유학·장학금", culture: "한국 생활·문화", korea: "한국 생활·일자리", kculture: "K-pop·드라마·영화" };
 const fmt = (s: string | null) => (s ? new Date(s).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "");
 type Source = { id: number; name: string; url: string; active: boolean };
 
@@ -70,7 +70,7 @@ export default async function NewsAdmin({ searchParams }: { searchParams: Promis
         <div className="card">
           <p className="muted" style={{ marginTop: 0 }}>
             매일 한국 낮 12시쯤 자동으로 소식을 모아 Claude가 우즈벡어 초안을 만들고 봇으로 알려 드려요.
-            [✔ 승인]한 글은 한국 오후 4시쯤 하루 1개씩 채널에 올라가요. 급한 소식은 [지금 올리기].
+            [✔ 승인]한 글은 한국 오후 4시·밤 9시, 하루 2개씩 채널에 올라가요. 급한 소식은 [지금 올리기].
             요약은 원문에 있는 내용만 쓰게 했지만, <b>날짜·숫자는 원문 링크로 꼭 확인</b>해 주세요. 우즈벡어도 가능하면 현지인 확인.
           </p>
           <form action={collectNow}><button className="btn">🔄 지금 소식 모으기</button> <span className="muted">1분쯤 걸려요</span></form>

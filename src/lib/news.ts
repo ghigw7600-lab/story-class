@@ -61,18 +61,18 @@ async function fetchText(url: string, ms = 8000) {
 // ───────── Claude 요약 ─────────
 const SYSTEM = `You write short posts for a Telegram channel "TOPIK | Koreys Tilli 🇰🇷" run by Story TOPIK (online TOPIK classes) and STORY CONSULTING (a Korea-based study-abroad agency). Readers: young people in Uzbekistan who want to study and live in Korea.
 
-Decide if the news item is useful for them: TOPIK exam (dates, registration, results, changes), Korean study visas (D-2, D-4), international student policy, scholarships (GKS etc.), university admission for foreigners, life/work rules for international students in Korea, Korean language learning. Not useful: unrelated politics, crime, local news, ads, items only about other countries' students with no general lesson.
+Decide if the news item is useful for them: TOPIK exam (dates, registration, results, changes), Korean study visas (D-2, D-4), international student policy, scholarships (GKS etc.), university admission for foreigners, life/work rules for international students in Korea, Korean language learning. Also useful: what is trending in Korea now, part-time job market mood, Korean dating culture, K-pop/drama/celebrity news officially confirmed by agencies. Not useful: unrelated politics, rumors, crime, local news, ads, items only about other countries' students with no general lesson.
 
 STRICT RULES
 - Use ONLY facts written in the given text. Never add dates, numbers, names or rules that are not in the text. If the text is only a headline, write a short teaser of what the headline says and tell readers to open the link — do not guess details.
 - Do not copy sentences from the article; rewrite briefly in your own words.
 - Uzbek: Latin script, simple everyday standard Uzbek as locals write it on Telegram (natural local phrasing, not word-for-word translation). Short: title max 70 characters, body 2-4 short sentences, max 350 characters. You may use 1-2 emoji. Useful local words: "qabullar ochiq", "talablar", "grant", "til o'rgatish markazi", "viza cho'zdirish", "asqotadi", "Xullas, ...".
-- If the text has concrete numbers (how many students, wages, scholarship amounts, dates), put the most striking number in the title — readers react most to concrete figures. Only numbers from the text.
+- Tone: like an older friend living in Korea telling younger students "did you hear?" — casual and light, not a news article. Title = a hook or question that makes them curious (not a headline with statistics).
 - No exaggeration, no promises.
 
 Reply with ONLY a JSON object, no other text:
-{"relevant": true|false, "kind": "topik"|"visa"|"study"|"culture", "cta": "class"|"consult", "title_ko": "...", "summary_ko": "대표 확인용 한국어 2~3문장", "title_uz": "...", "body_uz": "..."}
-cta: "class" for TOPIK/Korean-language topics, "consult" for visa/admission/scholarship/student-life topics. If not relevant, still fill title_ko and summary_ko briefly and leave the uz fields empty.`;
+{"relevant": true|false, "kind": "trend"|"job"|"visa"|"love"|"topik"|"study", "cta": "class"|"consult", "title_ko": "...", "summary_ko": "대표 확인용 한국어 2~3문장", "title_uz": "...", "body_uz": "..."}
+cta: "class" for TOPIK/Korean-language and love/entertainment topics, "consult" for visa/admission/scholarship/job/life-in-Korea topics. If not relevant, still fill title_ko and summary_ko briefly and leave the uz fields empty.`;
 
 type Draft = { relevant: boolean; kind?: string; cta?: string; title_ko?: string; summary_ko?: string; title_uz?: string; body_uz?: string };
 
@@ -83,7 +83,7 @@ async function askClaude(e: { title: string; snippet: string; source: string; ur
 
 const draftFields = (d: Draft) => ({
   status: d.relevant && d.title_uz && d.body_uz ? "draft" : "ignored",
-  kind: ["topik", "visa", "study", "culture"].includes(d.kind ?? "") ? d.kind : null,
+  kind: ["trend", "job", "visa", "love", "topik", "study"].includes(d.kind ?? "") ? d.kind : null,
   cta: d.cta === "consult" ? "consult" : "class",
   title_ko: d.title_ko ?? null, summary_ko: d.summary_ko ?? null,
   title_uz: d.title_uz?.slice(0, 120) || null, body_uz: d.body_uz?.slice(0, 700) || null,
@@ -175,27 +175,23 @@ export async function postNews(n: NewsItem): Promise<{ ok: boolean; error?: stri
   return { ok: true };
 }
 
-// 종류 (2026-12-09 매니저 봇): topik · visa(비자·출입국) · study(유학·장학금) · korea(한국 생활·일자리 — 한국에 있는 학생용) · kculture(K-pop·드라마·영화)
-export const NEWS_ICON: Record<string, string> = { topik: "📝", visa: "🛂", study: "🎓", korea: "🇰🇷", kculture: "🎬", culture: "🎬" };
-// 너무 잦지 않게: 한국 생활·일자리는 3일에 1번(주 2번쯤), K-컬처는 2일에 1번
-export const NEWS_GAP_H: Record<string, number> = { korea: 72, kculture: 48 };
+// 종류 (2026-12-15 대표 개편: 기사 말고 '요즘 소식' — 학생 관심사 중심)
+// trend 요즘 한국 · job 알바·일자리 · visa 비자·출입국 · love 연애·연예 · topik · study 유학·장학금
+// (korea·kculture·culture = 예전 초안 호환용)
+export const NEWS_ICON: Record<string, string> = { trend: "🔥", job: "💼", visa: "🛂", love: "💕", topik: "📝", study: "🎓", korea: "🇰🇷", kculture: "🎬", culture: "🎬" };
 
-async function postedWithin(kind: string, hours: number) {
-  const { data } = await db().from("news_items").select("posted_at").eq("kind", kind).eq("status", "posted").order("posted_at", { ascending: false }).limit(1).maybeSingle();
-  return !!data?.posted_at && Date.now() - Date.parse(data.posted_at) < hours * 3600_000;
+async function lastPostedKind(): Promise<string | null> {
+  const { data } = await db().from("news_items").select("kind").eq("status", "posted").order("posted_at", { ascending: false }).limit(1).maybeSingle();
+  return (data?.kind as string | null) ?? null;
 }
 
-// 예약 실행: 승인된 소식 중 가장 오래된 것 1개 (간격 규칙에 걸리면 그다음 것)
+// 예약 실행(하루 2번): 승인된 소식 중 가장 오래된 것 1개 — 바로 전 글과 같은 종류면 다른 종류를 먼저 (연달아 같은 종류 안 올라가게)
 export async function postNextApproved(): Promise<string> {
   const { data: list } = await db().from("news_items").select(NEWS_COLS).eq("status", "approved").order("created_at").order("id").limit(30);
-  let data: NewsItem | null = null;
-  for (const n of (list ?? []) as NewsItem[]) {
-    const gap = NEWS_GAP_H[n.kind ?? ""];
-    if (gap && (await postedWithin(n.kind!, gap))) continue;
-    data = n;
-    break;
-  }
-  if (!data) return list?.length ? "승인된 소식은 있지만 간격 규칙으로 오늘은 쉼 (한국 생활 3일·K-컬처 2일)" : "승인된 소식이 없어요";
+  const items = (list ?? []) as NewsItem[];
+  if (!items.length) return "승인된 소식이 없어요";
+  const last = await lastPostedKind();
+  const data = items.find((n) => n.kind !== last) ?? items[0];
   const r = await postNews(data);
   await logEvent(null, "news", String(data.id), r.ok ? "소식 올림" : `소식 올리기 실패: ${r.error}`);
   return r.ok ? `소식 올림(#${data.id})` : `실패: ${r.error}`;

@@ -58,6 +58,6 @@
   - **콘텐츠 기준**: 지문·문제는 새로 씀(남의 교재 변형도 X) · 공공누리 1·3유형만 · 3급 목표·급수 표시 · 오답 해설 · 보기 2개가 답이 되는지 확인 · 우즈벡어 현지인 확인. **기출 원문 = 꺼 둠**(settings past_on).
   - 인라인 버튼이 붙은 채널 글은 댓글 칸이 숨겨짐 → 댓글 받을 글은 버튼 없이.
 - **봇 자료실 ↔ 채널 글** 자동 연결 `src/lib/libsync.ts` · 공지 `announce.ts` · 반 모집 글 `classpost.ts` · 듣기 녹음 `/rec` `listening.ts`.
-- **매니저 봇** `src/lib/manager.ts`(`/api/manager`, MANAGER_BOT_TOKEN) — 소식 승인 · 영상 → 채널/인스타 업로드(`videos.ts`). 소식 수집 = Claude 예약 작업(매일 09:40 KST, `tools/manager/README.md`).
+- **매니저 봇** `src/lib/manager.ts`(`/api/manager`, MANAGER_BOT_TOKEN) — 소식 승인 · 영상 → 채널/인스타 업로드(`videos.ts`). 소식 수집 = Claude 예약 작업(매일 09:40 KST, `tools/manager/README.md`). **12-15 대표 개편: 기사 말고 '요즘 소식'** — 종류 trend(요즘 한국)·job(알바)·visa·love(연애·연예, 열애는 소속사 공식만)·topik·study, 하루 2개(한국 16시 news-post · 21시 news-post2), 같은 종류 연달아 X.
 - **공개 홈페이지** `src/app/(site)/` (한국어 + `/uz`), 미정 값은 `src/lib/site.ts` 한 곳, 스타일은 `site.css`(앱 globals.css와 섞지 않음). 개인정보·약관은 한국어만.
 - 예전 커리큘럼 작업(`curriculum/`, `tools/class/build.py`, 12-07 "주 3회 120분" 안)은 12-10 AI 강의 전환 **이전** 것 — 다시 쓸지 대표 확인 전.

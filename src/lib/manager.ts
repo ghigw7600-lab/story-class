@@ -33,8 +33,8 @@ export async function mgrNotify(text: string, kb?: unknown) {
 }
 
 // ───────── ① 소식 카드 ─────────
-export const NEWS_KIND_KO: Record<string, string> = { topik: "📝 TOPIK", visa: "🛂 비자·출입국", study: "🎓 유학·장학금", korea: "🇰🇷 한국 생활·일자리", kculture: "🎬 K-pop·드라마·영화", culture: "🎬 문화" };
-const APPROVED_NOTE = "✔ 승인 — 한국 시간 오후 4시(타슈켄트 12시)에 하루 1개씩 차례로 올라가요. 한국 생활 소식은 3일, K-컬처는 2일 간격.";
+export const NEWS_KIND_KO: Record<string, string> = { trend: "🔥 요즘 한국", job: "💼 알바·일자리", love: "💕 연애·연예", topik: "📝 TOPIK", visa: "🛂 비자·출입국", study: "🎓 유학·장학금", korea: "🇰🇷 한국 생활·일자리", kculture: "🎬 K-pop·드라마·영화", culture: "🎬 문화" };
+const APPROVED_NOTE = "✔ 승인 — 하루 2번(한국 오후 4시·밤 9시 = 타슈켄트 12시·17시) 차례로 올라가요. 같은 종류가 연달아 나가지 않게 섞어서 올려요.";
 
 function newsCard(n: NewsItem, note = "") {
   const text = [

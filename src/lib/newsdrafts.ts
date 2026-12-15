@@ -10,7 +10,7 @@ import { hasManager, mgrNotify, sendNewsCards } from "./manager";
 // 예약 실행(cron)마다 돌지만, 같은 원문 주소(url)는 한 번만 들어가서 카드도 한 번만 감.
 // 형식·규칙은 tools/manager/README.md (예약 작업이 그대로 따름), 검사는 tools/manager/check.mjs 와 같은 기준.
 
-export const NEWS_KINDS = ["topik", "visa", "study", "korea", "kculture"];
+export const NEWS_KINDS = ["trend", "job", "visa", "love", "topik", "study", "korea", "kculture"];
 type Draft = { url?: string; source_name?: string; kind?: string; cta?: string; title_ko?: string; summary_ko?: string; title_uz?: string; body_uz?: string };
 
 export function checkDraft(d: Draft): string | null {

@@ -10,7 +10,7 @@ const targets = process.argv.slice(2).map((f) => path.basename(f));
 const check = targets.length ? targets : all.slice(-1);
 if (!check.length) { console.log("검사할 파일이 없어요"); process.exit(0); }
 
-const KINDS = ["topik", "visa", "study", "korea", "kculture"];
+const KINDS = ["trend", "job", "visa", "love", "topik", "study", "korea", "kculture"];
 const BANNED = [/kafolat/i, /100\s?%/, /oson pul/i, /pul ishlash oson/i, /ish topib beramiz/i, /garant/i];
 const errors = [], warns = [];
 const older = new Set();
@@ -33,8 +33,10 @@ for (const f of check) {
     if ((d.title_uz ?? "").length > 120) errors.push(`${at}: title_uz ${d.title_uz.length}자 (최대 120)`);
     if ((d.body_uz ?? "").length > 700) errors.push(`${at}: body_uz ${d.body_uz.length}자 (최대 700)`);
     if ((d.title_uz ?? "").length > 90) warns.push(`${at}: 제목이 길어요 (${d.title_uz.length}자)`);
-    if ((d.body_uz ?? "").length > 500) warns.push(`${at}: 본문이 길어요 (${d.body_uz.length}자) — 우즈벡 학생은 긴 글을 안 읽어요`);
+    if ((d.body_uz ?? "").length > 450) warns.push(`${at}: 본문이 길어요 (${d.body_uz.length}자) — 가벼운 소식은 2~3줄`);
+    if (/\d[\d\s.,]*\s?(nafar|ming|mln|%)/i.test(d.title_uz ?? "")) warns.push(`${at}: 제목이 통계 기사처럼 보여요 — 숫자보다 궁금증 생기는 제목으로`);
     const uz = `${d.title_uz ?? ""}\n${d.body_uz ?? ""}`;
+    if (d.kind === "love" && /mish-mish|gap-so‘z|taxmin/i.test(uz)) warns.push(`${at}: 연예 소식은 소속사 공식 발표만 — 소문 표현 확인`);
     for (const b of BANNED) if (b.test(uz)) errors.push(`${at}: 금지 표현 ${b}`);
     if (/izohlarda yozing|izoh qoldiring/i.test(uz)) warns.push(`${at}: 버튼이 붙어 댓글 칸이 숨겨져요 — 댓글 요청 문구는 빼 주세요`);
     if (/\b[ogOG]'/.test(uz)) warns.push(`${at}: o' g' 대신 o‘ g‘`);
@@ -43,8 +45,9 @@ for (const f of check) {
     seen.add(d.url);
     count[d.kind] = (count[d.kind] ?? 0) + 1;
   });
-  for (const [k, max] of Object.entries({ visa: 2, topik: 2, study: 1, korea: 1, kculture: 1 })) if ((count[k] ?? 0) > max) warns.push(`${f}: ${k} ${count[k]}개 (하루 ${max}개 권장)`);
+  for (const [k, max] of Object.entries({ trend: 2, job: 2, visa: 2, love: 2, topik: 1, study: 1, korea: 1, kculture: 1 })) if ((count[k] ?? 0) > max) warns.push(`${f}: ${k} ${count[k]}개 (하루 ${max}개 권장)`);
   console.log(`${f}: ${items.length}개 ${JSON.stringify(count)}`);
+  if (items.length > 6) warns.push(`${f}: 하루 6개 넘음 (${items.length}개)`);
 }
 warns.forEach((w) => console.log("경고:", w));
 errors.forEach((e) => console.log("오류:", e));
