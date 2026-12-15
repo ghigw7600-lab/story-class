@@ -30,6 +30,7 @@
 - 콘텐츠 = `content/campaigns/<id>.json`(PDF 경로·캡션 · 릴스 퀴즈 정답 · 연습문제 퀴즈 · 다음 문법 예고), PDF = `public/campaign/`. 코드 `src/lib/reelcamp.ts`. 1호 = banmyeon(Grammatika 01 -(으)ㄴ/는 반면에, 다음 = Grammatika 02 -(으)ㄴ/는 대신에).
 - 대표가 수업 봇에 `/reel` 또는 "릴스 올렸어" → 카드 [▶ 릴스 올렸어요 · 시작] → 즉시 PDF(채널 + 봇 자료실 파일) → 다음 날 12시 정답(PDF 글에 답장) → 일요일 빼고 4일 16시 연습문제 퀴즈(오답 해설 가림 글 포함) → 다음 날 20시 예고 (타슈켄트). 상태 = settings camp:<id>, tick마다 시간 된 단계만, 실패 3번까지 다시 시도. SQL 필요 없음.
 - 인스타 릴스 업로드·고정 댓글은 대표가 직접. 우즈벡어 문구는 현지인 확인 필요.
+- **인스타 댓글 → DM 자료 (12-15 대표 "스토리토픽 계정에 적용")** `src/lib/igdm.ts` + `/api/ig/webhook`: @story.topik 게시물 댓글 → 댓글 단 사람에게 비공개 답장 1통(지금 캠페인 PDF 링크 + 수업 봇 `?start=ig`) + 공개 답글. 같은 사람·같은 자료 1번, 대댓글·우리 댓글 제외. 매니저 봇 `/dm`(상태) · `/dm on|off`. 필요: SQL 0015 · Vercel `IG_APP_SECRET`·`IG_WEBHOOK_VERIFY_TOKEN` · Meta 권한 instagram_business_manage_comments·manage_messages + Webhooks(comments) + 새 토큰 `/ig` · 일반 사용자 댓글은 앱 검수(Advanced Access) 통과 뒤부터.
 
 ## 화면·디자인 작업 전 (반드시 — 2026-12-11 개편 결과를 지키기 위해)
 1. **`PRODUCT.md`(누가·왜 쓰는지) · `DESIGN.md`(색·글꼴·간격 규칙) · `.impeccable/surfaces/*.md`(첫 화면 방향 계약)** 를 먼저 읽고 그대로 따른다. 새 색·새 장식·카드 남발 금지. **첫 화면 = 실제 판서 강의 + 다음 TOPIK D-day** (12-12 대표 선택, 노선도 컨셉은 홈에서 폐기 — 근거 없는 무작위 컨셉이었음). **시각 디자인 = 스픽(speak.com/ko) 실측 수치를 그대로 따름**(12-14 대표 결정: '우리만의 요소'를 새로 지으면 품질이 떨어짐 — 수치는 DESIGN.md 'Visual reference'). 새 섹션은 스픽에서 가장 비슷한 섹션을 찾아 맞춘 뒤 만든다.

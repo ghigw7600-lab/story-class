@@ -7,6 +7,7 @@ import { notifyOwners } from "./notify";
 import { getSetting, setSetting } from "./settings";
 import { NEWS_COLS, postNews, type NewsItem } from "./news";
 import { connectIg, igStatus } from "./instagram";
+import { dmStatus, setDm } from "./igdm";
 import { MAX_TG_DOWNLOAD, VIDEO_COLS, processVideo, type Video } from "./videos";
 
 // STORY 매니저 봇 (2026-12-09, 대표 "매니저 역할의 봇을 따로") — 대표 전용 관제실.
@@ -262,6 +263,12 @@ export async function onManagerMessage(m: MMsg, origin: string) {
     const r = await connectIg(token);
     await logEvent(uid, "instagram", "connect", r.ok ? "연결" : "실패");
     await send(m.chat.id, r.text);
+    return;
+  }
+  if (/^\/dm(\s|$)/.test(text)) { // 인스타 댓글 → DM 자동 보내기 (igdm.ts)
+    const arg = text.replace(/^\/dm\s*/, "").trim().toLowerCase();
+    if (arg === "on" || arg === "off") { await setDm(arg === "on"); await logEvent(uid, "instagram", "comment_dm", arg); }
+    await send(m.chat.id, await dmStatus());
     return;
   }
   if (text === "/cancel") { await setSetting(`mgr_wait:${uid}`, "-"); await send(m.chat.id, "취소했어요."); return; }
