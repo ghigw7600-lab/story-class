@@ -170,10 +170,15 @@ export default async function Home({ lang }: { lang: Lang }) {
             </div>
           </div>
           <div className="s-top-player">
-            <LessonPlayer
-              lesson={lesson} lang={lang} note={t.note} compact preview={PREVIEW}
-              endTitle={t.player.endTitle} endSub={t.player.endSub} endCta={{ href: "#price", label: t.player.endCta }}
-            />
+            {/* 입체 기기 틀 (12-15, 스픽 첫 화면 휴대폰처럼) — 재생 전엔 비스듬히, 재생하면 정면으로 */}
+            <div className="s-device">
+              <div className="s-device-body">
+                <LessonPlayer
+                  lesson={lesson} lang={lang} note={t.note} compact preview={PREVIEW}
+                  endTitle={t.player.endTitle} endSub={t.player.endSub} endCta={{ href: "#price", label: t.player.endCta }}
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
