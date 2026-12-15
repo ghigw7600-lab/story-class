@@ -4,7 +4,7 @@ import { recentPosts, upcomingExams } from "@/lib/sitefeed";
 import { tashkentToday } from "@/lib/exams";
 import LessonPlayer from "@/components/LessonPlayer";
 import type { Lesson } from "@/lib/lesson";
-import sample from "../../../../public/lessons/topik1-g01/lesson.json";
+import sample from "../../../../public/lessons/topik2-reason01/lesson.json";
 import V from "../V";
 import { day } from "./fmt";
 
@@ -13,7 +13,7 @@ import { day } from "./fmt";
 // 우즈벡어 문구는 현지인 확인 필요
 const lesson = sample as unknown as Lesson;
 const [std] = COURSES;
-const PREVIEW = { ch: 1, t: 99 }; // 재생 전 칠판 = 2번째 챕터 끝 장면(규칙 + 틀린 문장/맞는 문장)
+const PREVIEW = { ch: 1, t: 99 }; // 재생 전 칠판 = 2번째 챕터 끝 장면(결과에 따라 고르는 이유 표현 3개)
 
 const T = {
   ko: {
@@ -153,33 +153,33 @@ export default async function Home({ lang }: { lang: Lang }) {
   return (
     <>
       <section className="s-top">
-        <div className="s-in s-top-grid">
-          <div className="s-top-text">
-            <h1>{t.h1}</h1>
-            <p className="lead">{t.lead}</p>
-            <p className="s-top-facts">
-              <span><b>{fee(std.fee)}</b> {t.perMonthShort}</span>
-              <span>{t.goal} <b className="to">{t.goalTo}</b></span>
-            </p>
-            {ex && dd >= 0 ? (
-              <p className="s-top-exam"><b>{t.exam(exDate, ex.name, dd)}</b><span>{t.examSub(dd)}</span></p>
-            ) : null}
-            <div className="s-top-act">
-              <a className="s-btn primary" href="#price">{t.cta}</a>
-              <Link className="s-link" href={`${p}/level`}>{t.level}</Link>
-            </div>
+        <div className="s-in s-top-text">
+          <h1>{t.h1}</h1>
+          <p className="lead">{t.lead}</p>
+          <p className="s-top-facts">
+            <span><b>{fee(std.fee)}</b> {t.perMonthShort}</span>
+            <span>{t.goal} <b className="to">{t.goalTo}</b></span>
+          </p>
+          {ex && dd >= 0 ? (
+            <p className="s-top-exam"><b>{t.exam(exDate, ex.name, dd)}</b><span>{t.examSub(dd)}</span></p>
+          ) : null}
+          <div className="s-top-act">
+            <a className="s-btn primary" href="#price">{t.cta}</a>
+            <Link className="s-link" href={`${p}/level`}>{t.level}</Link>
           </div>
-          <div className="s-top-player">
-            {/* 입체 기기 틀 (12-15, 스픽 첫 화면 휴대폰처럼) — 재생 전엔 비스듬히, 재생하면 정면으로 */}
-            <div className="s-device">
-              <div className="s-device-body">
-                <LessonPlayer
-                  lesson={lesson} lang={lang} note={t.note} compact preview={PREVIEW}
-                  endTitle={t.player.endTitle} endSub={t.player.endSub} endCta={{ href: "#price", label: t.player.endCta }}
-                />
-              </div>
-            </div>
+        </div>
+        {/* 첫 화면 (12-15, 대표 "Hallmark 첫 화면처럼"): 실제 학생 화면을 부채꼴로 — 가운데 = 바로 들어 보는 판서 강의 */}
+        <div className="s-fan">
+          <img className="s-fan-card desk l2" src="/home/lesson.webp" width={1200} height={750} alt={lang === "ko" ? "수업 화면: 문제 먼저 풀기" : "Dars sahifasi: avval savollar"} />
+          <img className="s-fan-card phone l1" src="/home/class.webp" width={390} height={780} alt={lang === "ko" ? "휴대폰 강의실 화면" : "Telefondagi dars xonasi"} />
+          <div className="s-fan-main">
+            <LessonPlayer
+              lesson={lesson} lang={lang} note={t.note} compact preview={PREVIEW}
+              endTitle={t.player.endTitle} endSub={t.player.endSub} endCta={{ href: "#price", label: t.player.endCta }}
+            />
           </div>
+          <img className="s-fan-card phone r1" src="/home/quiz.webp" width={390} height={780} alt={lang === "ko" ? "TOPIK 형식 문제와 해설" : "TOPIK savoli va izohi"} />
+          <img className="s-fan-card desk r2" src="/home/words.webp" width={1200} height={750} alt={lang === "ko" ? "오늘의 단어 5개" : "Bugungi 5 ta so‘z"} />
         </div>
       </section>
 

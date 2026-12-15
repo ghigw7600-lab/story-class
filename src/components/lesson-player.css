@@ -16,7 +16,7 @@
 
 .lp-board { position: relative; background: var(--board); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; padding: 24px 16px; overflow: hidden; }
 .lp .lines { width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
-.lp .ln { white-space: nowrap; max-width: 100%; color: var(--chalk); font-size: 20px; font-weight: 700; line-height: 1.4; clip-path: inset(0 100% 0 0); animation: lp-write .7s ease-out forwards; }
+.lp .ln { white-space: pre; max-width: 100%; color: var(--chalk); font-size: 20px; font-weight: 700; line-height: 1.4; clip-path: inset(0 100% 0 0); animation: lp-write .7s ease-out forwards; }
 .lp .ln.title { font-size: 28px; }
 .lp .ln.rule { color: var(--chalk-y); }
 .lp .ln.wrong { color: #FFB4B4; }

@@ -54,7 +54,7 @@
 /* 버튼 */
 .s-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8); min-height: 48px; padding: 0 var(--sp-24); border-radius: var(--r-control);
   font-size: var(--t-16); font-weight: 700; text-decoration: none; border: 1px solid var(--line-normal); color: var(--label-normal) !important; background: var(--bg-normal);
-  transition: background-color .15s ease, border-color .15s ease; }
+  transition: background-color .15s ease, border-color .15s ease, transform .1s ease; }
 .s-btn:hover { border-color: var(--label-assist); }
 .s-btn.primary { background: var(--primary-normal); border-color: var(--primary-normal); color: #fff !important; }
 .s-btn.primary:hover { background: var(--primary-strong); }
@@ -247,6 +247,8 @@
   --tint-1: #DCE6F7; --tint-2: #E6EEFA; --tint-3: #EFF4FC; /* 기능 판 바탕 (로고 파랑 옅게) */
   --r-card: 24px; --r-panel: 40px;
   --shadow-card: 0 4px 90px rgba(0, 0, 0, .06);
+  --shadow-lift: 0 2px 4px rgba(18, 32, 90, .06), 0 30px 60px -28px rgba(18, 32, 90, .45), 0 0 0 1px rgba(18, 32, 90, .08); /* 첫 화면 부채꼴 카드 (12-15) */
+  --surface: #fff;
 }
 .s h1, .s h2, .s h3 { color: var(--ink); }
 
@@ -277,9 +279,8 @@
 }
 .s-card { background: #fff; border-radius: var(--r-card); box-shadow: var(--shadow-card); }
 
-/* 첫 화면: 왼쪽 글 · 오른쪽 실제 강의 (휴대폰은 글 → 강의, 가운데 정렬) */
+/* 첫 화면: 가운데 글 → 아래 실제 화면 부채꼴 (12-15) */
 .s-top { padding: var(--sp-64) 0 var(--sp-96); }
-.s-top-grid { display: grid; gap: var(--sp-48); }
 .s-top h1 { font-size: 32px; font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; white-space: pre-line; text-wrap: balance; }
 .s-top .lead { color: var(--muted); margin-top: var(--sp-16); max-width: 30em; line-height: 1.5; text-wrap: pretty; }
 .s-top-facts { margin-top: var(--sp-24); display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-24); color: var(--muted); font-size: var(--t-14); }
@@ -290,30 +291,6 @@
 .s-top-exam span { font-size: var(--t-14); color: var(--muted); }
 .s-top-act { margin-top: var(--sp-32); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-12) var(--sp-24); }
 .s-top .s-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-14); }
-.s-top-player { min-width: 0; position: relative; }
-.s-top-player::before { content: ""; position: absolute; inset: 8% 6%; background: radial-gradient(closest-side, rgba(0, 71, 160, .28), rgba(0, 71, 160, 0)); filter: blur(40px); z-index: 0; }
-.s-top-player .lp { position: relative; z-index: 1; border: 0; border-radius: 20px; overflow: hidden; }
-/* 입체 기기 틀 (2026-12-15): 검은 테두리 + 은색 옆면(그림자를 겹쳐 두께) + 큰 그림자, 기울기는 768px 이상에서만 */
-.s-device { position: relative; z-index: 1; perspective: 1800px; }
-.s-device-body { position: relative; background: #15171C; padding: 10px; border-radius: 30px;
-  box-shadow: inset 0 0 0 1.5px #3B3F48, 0 0 0 1.5px #D5D9E1,
-    -1px 1px 0 1.5px #C9CDD6, -2px 2px 0 1.5px #BCC1CB, -3px 3px 0 1.5px #AFB4BF, -4px 4px 0 1.5px #A3A8B4, -5px 5px 0 1.5px #979DAA,
-    -24px 36px 72px rgba(18, 32, 90, .28), -8px 12px 24px rgba(18, 32, 90, .14);
-  transition: transform .7s cubic-bezier(.2, .7, .2, 1), box-shadow .7s ease; }
-.s-device-body::after { content: ""; position: absolute; inset: 10px; border-radius: 20px; z-index: 2; pointer-events: none;
-  background: linear-gradient(115deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, 0) 38%); transition: opacity .4s ease; }
-@media (min-width: 768px) {
-  .s-device-body { transform: rotateY(-18deg) rotateX(7deg) rotateZ(-2.5deg); }
-  /* 재생·질문·끝 화면 = 정면 (보기 좋은 것보다 듣기 편한 것이 먼저) */
-  .s-device-body:has(.lp:not([data-state="idle"])) { transform: none; box-shadow: inset 0 0 0 1.5px #3B3F48, 0 0 0 1.5px #D5D9E1, 0 24px 64px rgba(18, 32, 90, .2); }
-  .s-device-body:has(.lp:not([data-state="idle"]))::after { opacity: 0; }
-}
-@media (max-width: 767px) { .s-device-body { padding: 8px; border-radius: 26px; } .s-device-body::after { inset: 8px; } }
-@media (max-width: 1023px) {
-  .s-top-text { text-align: center; }
-  .s-top .lead, .s-top-exam { margin-left: auto; margin-right: auto; }
-  .s-top-facts, .s-top-act { justify-content: center; }
-}
 @media (max-width: 640px) {
   .s-top { padding: var(--sp-48) 0 var(--sp-64); }
   .s-top-act { flex-direction: column; align-items: stretch; }
@@ -321,8 +298,7 @@
 }
 @media (min-width: 768px) { .s-top h1 { font-size: 48px; font-weight: 600; } }
 @media (min-width: 1024px) {
-  .s-top { padding: 128px 0 160px; }
-  .s-top-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: var(--sp-64); align-items: center; }
+  .s-top { padding: 80px 0 128px; }
 }
 @media (min-width: 1200px) { .s-top h1 { font-size: 56px; } .s-top h1:lang(uz) { font-size: 52px; } }
 
@@ -407,3 +383,36 @@
 .s-foot dt, .s-foot .copy { color: rgba(255, 255, 255, .7); }
 .s-foot dd { color: #fff; }
 @media (max-width: 640px) { .s-foot { padding: 0 var(--sp-8) var(--sp-8); } .s-foot-card { border-radius: 24px; padding: var(--sp-48) 0 var(--sp-32); } }
+
+
+/* ── 첫 화면 부채꼴 (2026-12-15, usehallmark.com 실측 배치를 우리 크기로) ──
+   가운데 = 실제 판서 강의(재생 가능), 양옆 = 실제 학생 화면 캡처. 3D 원근 없이 Z축 기울기 + 아래로 처짐 + 겹침.
+   단위 --u 하나로 화면 폭에 맞춰 통째로 줄인다. */
+.s-top { overflow-x: clip; }
+.s-top-text { text-align: center; }
+.s-top .lead, .s-top-exam { margin-left: auto; margin-right: auto; }
+.s-top-facts, .s-top-act { justify-content: center; }
+.s-fan { --u: 1; position: relative; margin: var(--sp-48) auto 0; width: calc(var(--u) * 640px); max-width: calc(100% - 32px); }
+.s-fan-main { position: relative; z-index: 20; }
+.s-fan-main .lp { border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-lift); }
+.s-fan-card { position: absolute; top: 0; left: 50%; display: block; height: auto; background: var(--surface); pointer-events: none; box-shadow: var(--shadow-lift); }
+.s-fan-card.desk { width: calc(var(--u) * 520px); margin-left: calc(var(--u) * -260px); border-radius: calc(var(--u) * 14px); z-index: 12; }
+.s-fan-card.phone { width: calc(var(--u) * 184px); margin-left: calc(var(--u) * -92px); border-radius: calc(var(--u) * 22px); z-index: 16; }
+.s-fan-card.l1 { transform: translate(calc(var(--u) * -404px), calc(var(--u) * 36px)) rotate(-3deg); }
+.s-fan-card.r1 { transform: translate(calc(var(--u) * 404px), calc(var(--u) * 36px)) rotate(3deg); }
+.s-fan-card.l2 { transform: translate(calc(var(--u) * -770px), calc(var(--u) * 110px)) rotate(-6.3deg); }
+.s-fan-card.r2 { transform: translate(calc(var(--u) * 770px), calc(var(--u) * 110px)) rotate(6.3deg); }
+.s-fan { padding-bottom: calc(var(--u) * 60px); }
+@media (max-width: 1199px) { .s-fan { --u: .82; } }
+@media (max-width: 767px) { .s-fan { --u: .56; margin-top: var(--sp-48); max-width: none; } .s-fan-card.desk { display: none; } }
+@media (max-width: 420px) { .s-fan { width: calc(100% - 32px); } }
+/* 처음 한 번만 들어옴 (scale·opacity가 아니라 translate 속성으로 — 위 transform과 겹치지 않게) */
+@keyframes s-fan-in { from { translate: 0 48px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+.s-fan-card, .s-fan-main { animation: s-fan-in .72s cubic-bezier(.3, 1.35, .5, 1) both; }
+.s-fan-card.l1, .s-fan-card.r1 { animation-delay: .08s; }
+.s-fan-card.l2, .s-fan-card.r2 { animation-delay: .16s; }
+@media (prefers-reduced-motion: reduce) { .s-fan-card, .s-fan-main { animation: none; } }
+
+/* 누름 상태 (12-15, Hallmark 검사 26b): 누르는 순간 살짝 눌린 느낌 */
+.s-btn:active, .s-head .s-login:active { transform: translateY(1px) scale(.98); }
+@media (prefers-reduced-motion: reduce) { .s-btn:active, .s-head .s-login:active { transform: none; opacity: .85; } }

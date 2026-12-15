@@ -18,3 +18,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## 2026-12-14 — visual calibration to speak.com/ko
 Owner: stop inventing our own visual elements; match a proven reference. Speak's measured tokens (DESIGN.md › Visual reference) now drive the home: floating pill header, left text + glowing lesson card hero (phone: centred text, then the lesson), centred section heads, director in a white card, the day as three pale-blue panels each holding a real product fragment (board line, quiz card, word card), six white week cards, pricing card, FAQ inside a white card, closing CTA, blue footer card with the brand name set huge.
+
+## 2026-12-15 — hero re-laid after usehallmark.com
+Owner picked the Hallmark hero: centred headline + one sentence + actions, then a flat fan of five real student screens (centre = the playable lesson). Tilted single tablet removed. Blue radial glow removed (Hallmark gate 29). Section styling below the hero still follows the Speak calibration.

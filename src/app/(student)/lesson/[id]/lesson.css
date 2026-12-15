@@ -33,9 +33,9 @@
 /* 문제 (한 번에 한 문제) */
 .dq-top { display: flex; align-items: center; gap: var(--sp-12); font-size: var(--t-14); color: var(--label-assist); font-weight: 600; }
 .dq-top .bar { flex: 1; }
-.dq-q { font-size: var(--t-20); font-weight: 600; line-height: 1.5; margin-top: var(--sp-16); }
+.dq-q { white-space: pre-wrap; font-size: var(--t-20); font-weight: 600; line-height: 1.5; margin-top: var(--sp-16); }
 .dq-q:focus { outline: none; }
-.dq-guide { margin-top: var(--sp-16); font-size: var(--t-14); line-height: 1.5; color: var(--label-assist); }
+.dq-guide { white-space: pre-wrap; margin-top: var(--sp-16); font-size: var(--t-14); line-height: 1.5; color: var(--label-assist); }
 .dq-guide + .dq-q { margin-top: var(--sp-8); }
 .q-u, .lp .quiz-q u { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .dq-ch { display: grid; gap: var(--sp-8); margin-top: var(--sp-16); }

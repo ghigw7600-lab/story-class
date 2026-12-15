@@ -33,7 +33,7 @@
 - **인스타 댓글 → DM 자료 (12-15 대표 "스토리토픽 계정에 적용")** `src/lib/igdm.ts` + `/api/ig/webhook`: @story.topik 게시물 댓글 → 댓글 단 사람에게 비공개 답장 1통(지금 캠페인 PDF 링크 + 수업 봇 `?start=ig`) + 공개 답글. 같은 사람·같은 자료 1번, 대댓글·우리 댓글 제외. 매니저 봇 `/dm`(상태) · `/dm on|off`. 필요: SQL 0015 · Vercel `IG_APP_SECRET`·`IG_WEBHOOK_VERIFY_TOKEN` · Meta 권한 instagram_business_manage_comments·manage_messages + Webhooks(comments) + 새 토큰 `/ig` · 일반 사용자 댓글은 앱 검수(Advanced Access) 통과 뒤부터.
 
 ## 화면·디자인 작업 전 (반드시 — 2026-12-11 개편 결과를 지키기 위해)
-1. **`PRODUCT.md`(누가·왜 쓰는지) · `DESIGN.md`(색·글꼴·간격 규칙) · `.impeccable/surfaces/*.md`(첫 화면 방향 계약)** 를 먼저 읽고 그대로 따른다. 새 색·새 장식·카드 남발 금지. **첫 화면 = 실제 판서 강의 + 다음 TOPIK D-day** (12-12 대표 선택, 노선도 컨셉은 홈에서 폐기 — 근거 없는 무작위 컨셉이었음). **시각 디자인 = 스픽(speak.com/ko) 실측 수치를 그대로 따름**(12-14 대표 결정: '우리만의 요소'를 새로 지으면 품질이 떨어짐 — 수치는 DESIGN.md 'Visual reference'). 새 섹션은 스픽에서 가장 비슷한 섹션을 찾아 맞춘 뒤 만든다.
+1. **`PRODUCT.md`(누가·왜 쓰는지) · `DESIGN.md`(색·글꼴·간격 규칙) · `.impeccable/surfaces/*.md`(첫 화면 방향 계약)** 를 먼저 읽고 그대로 따른다. 새 색·새 장식·카드 남발 금지. **첫 화면 = 실제 판서 강의 + 다음 TOPIK D-day** (12-12 대표 선택, 노선도 컨셉은 홈에서 폐기 — 근거 없는 무작위 컨셉이었음). **배치 = usehallmark.com 첫 화면처럼 가운데 제목 → 실제 학생 화면 5장 부채꼴(가운데 = 재생되는 판서 강의)** (12-15 대표). 학생 화면이 바뀌면 `public/home/*.webp`도 다시 캡처. 견본 강의 = `public/lessons/topik2-reason01`(월 원고 축약, 윈도우 음성 — Azure 키 생기면 교체). **시각 디자인 = 스픽(speak.com/ko) 실측 수치를 그대로 따름(첫 화면 배치만 Hallmark)**(12-14 대표 결정: '우리만의 요소'를 새로 지으면 품질이 떨어짐 — 수치는 DESIGN.md 'Visual reference'). 새 섹션은 스픽에서 가장 비슷한 섹션을 찾아 맞춘 뒤 만든다.
 2. **디자인-기본기** 스킬 로드 (색·토큰은 디자인-레퍼런스).
 3. 이 화면들은 **Impeccable**(디자인 스킬 모음)로 만들었다 — 설치돼 있으면 고칠 때 `critique`·`audit`·`polish`로 검수, 새 화면은 `shape`부터. 없으면 대표에게 설치 요청.
 4. 배포 전 `python "C:\Users\ghigw\코드\best-studio-kit\베스트스튜디오\qa.py" --범용 <폴더>` · 학습 자료 PDF는 **story-topik-pdf** 스킬(`tools/pdf/story-topik-pdf`).

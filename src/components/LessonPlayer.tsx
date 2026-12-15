@@ -104,7 +104,7 @@ export default function LessonPlayer({ lesson: L, lang, resumeAt = 0, endTitle, 
       const max = lines.clientWidth; if (!max) return;
       let size = parseFloat(getComputedStyle(d).fontSize);
       while (d.scrollWidth > max && size > 13) { size -= 1; d.style.fontSize = size + "px"; }
-      if (d.scrollWidth > max) d.style.whiteSpace = "normal"; // 그래도 길면 그때만 줄바꿈
+      if (d.scrollWidth > max) d.style.whiteSpace = "pre-wrap"; // 그래도 길면 그때만 줄바꿈
     }
     const ro = new ResizeObserver(() => lines.querySelectorAll<HTMLElement>(".ln").forEach(fit));
     ro.observe(lines);
@@ -129,7 +129,7 @@ export default function LessonPlayer({ lesson: L, lang, resumeAt = 0, endTitle, 
       q("hint").hidden = !!curSub;
       if (!curSub) { q("subKo").textContent = ""; q("subUz").textContent = ""; return; }
       const s = curSub.ko; let html = "", pos = 0;
-      curSub.words.forEach(([tt, c, n]) => { html += esc(s.slice(pos, c)) + `<span class="w" data-t="${tt}">${esc(s.substr(c, n))}</span>`; pos = c + n; });
+      curSub.words.forEach(([tt, c0, n0]) => { const c = Math.max(c0, pos), n = c0 + n0 - c; if (n <= 0) return; /* 숫자 등에서 낱말 위치가 겹치면 겹친 만큼 잘라 같은 글자가 두 번 나오지 않게 (12-15) */ html += esc(s.slice(pos, c)) + `<span class="w" data-t="${tt}">${esc(s.substr(c, n))}</span>`; pos = c + n; });
       q("subKo").innerHTML = html + esc(s.slice(pos));
       q("subUz").textContent = curSub.uz;
     }
