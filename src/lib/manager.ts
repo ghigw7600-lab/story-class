@@ -73,7 +73,7 @@ async function onNews(chat: number, mid: number, uid: number, id: number, act: s
   else if (act === "no") { await sb.from("news_items").update({ status: "rejected", decided_by: uid }).eq("id", id).in("status", ["draft", "approved"]); note = "✖ 버렸어요 (안 올라가요)"; }
   else if (act === "now") {
     if (n.status === "posted") note = "이미 올라간 소식이에요";
-    else { const r = await postNews(n); note = r.ok ? "📤 채널에 올렸어요" : `❌ 올리기 실패: ${r.error}`; }
+    else { const r = await postNews(n); note = r.ok ? `📤 채널에 올렸어요${r.mirror ? `\n${r.mirror}` : ""}` : `❌ 올리기 실패: ${r.error}`; }
   } else if (act === "ed") {
     await setSetting(`mgr_wait:${uid}`, `news:${id}`);
     await mgrCall("answerCallbackQuery", { callback_query_id: cbId });

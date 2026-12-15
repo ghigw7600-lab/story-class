@@ -160,19 +160,31 @@ export async function draftFromLink(url: string, pasted: string): Promise<{ ok: 
 }
 
 // ───────── ② 올리기 ─────────
-export async function postNews(n: NewsItem): Promise<{ ok: boolean; error?: string }> {
+// 같은 소식을 함께 올릴 채널 (2026-12-15 대표: @storytopik1234 에도). 환경변수 NEWS_MIRROR_CHANNELS(쉼표로 여러 개, "-"면 끔)로 바꿀 수 있음.
+// 수업 봇(@storykorean_bot)이 그 채널 관리자(글 올리기 권한)여야 함. 거기서 실패해도 메인 채널 글은 그대로.
+export const NEWS_MIRRORS = ((process.env.NEWS_MIRROR_CHANNELS ?? "").trim() || "@storytopik1234")
+  .split(",").map((c) => c.trim()).filter((c) => c && c !== "-" && c !== CHANNEL);
+
+export async function postNews(n: NewsItem): Promise<{ ok: boolean; error?: string; mirror?: string }> {
   const icon = NEWS_ICON[n.kind ?? ""] ?? "📰";
-  const text = `${icon} ${n.title_uz ?? ""}\n\n${n.body_uz ?? ""}${n.source_name ? `\n\n🔗 Manba: ${n.source_name}` : ""}${SIGN}`;
+  const body = `${icon} ${n.title_uz ?? ""}\n\n${n.body_uz ?? ""}${n.source_name ? `\n\n🔗 Manba: ${n.source_name}` : ""}`;
   const cta = n.cta === "consult"
     ? { text: "🎓 STORY CONSULTING · bepul konsultatsiya", url: `https://t.me/${CONSULT_BOT}?start=channel` }
     : BOT_USERNAME ? { text: "📚 Story TOPIK darslari", url: `https://t.me/${BOT_USERNAME}?start=channel` } : null;
-  const r = (await tgCall("sendMessage", {
-    chat_id: CHANNEL, text, link_preview_options: { is_disabled: true },
+  const send = (chat_id: string, sign: string) => tgCall("sendMessage", {
+    chat_id, text: body + sign, link_preview_options: { is_disabled: true },
     reply_markup: { inline_keyboard: [[{ text: "📖 Batafsil · 원문", url: n.url }], ...(cta ? [[cta]] : [])] },
-  })) as { ok: boolean; description?: string; result?: { message_id?: number } };
+  }) as Promise<{ ok: boolean; description?: string; result?: { message_id?: number } }>;
+  const r = await send(CHANNEL, SIGN);
   if (!r.ok) return { ok: false, error: r.description ?? "텔레그램 오류" };
   await db().from("news_items").update({ status: "posted", posted_at: new Date().toISOString(), message_id: r.result?.message_id ?? null }).eq("id", n.id);
-  return { ok: true };
+  const fails: string[] = [];
+  for (const m of NEWS_MIRRORS) {
+    const mr = await send(m, m.startsWith("@") ? `\n\n🇰🇷 ${m} — TOPIK · Koreys tili` : "");
+    if (!mr.ok) fails.push(`${m}: ${mr.description ?? "오류"}`);
+  }
+  if (fails.length) await logEvent(null, "news", String(n.id), `함께 올릴 채널 실패 — ${fails.join(" · ")}`);
+  return { ok: true, mirror: fails.length ? `⚠️ ${fails.join(" · ")} — 수업 봇(@storykorean_bot)을 그 채널 관리자로 넣어 주세요` : undefined };
 }
 
 // 종류 (2026-12-15 대표 개편: 기사 말고 '요즘 소식' — 학생 관심사 중심)
@@ -194,5 +206,5 @@ export async function postNextApproved(): Promise<string> {
   const data = items.find((n) => n.kind !== last) ?? items[0];
   const r = await postNews(data);
   await logEvent(null, "news", String(data.id), r.ok ? "소식 올림" : `소식 올리기 실패: ${r.error}`);
-  return r.ok ? `소식 올림(#${data.id})` : `실패: ${r.error}`;
+  return r.ok ? `소식 올림(#${data.id})${r.mirror ? ` ${r.mirror}` : ""}` : `실패: ${r.error}`;
 }
