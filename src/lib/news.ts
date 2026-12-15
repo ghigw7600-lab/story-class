@@ -160,9 +160,11 @@ export async function draftFromLink(url: string, pasted: string): Promise<{ ok: 
 }
 
 // ───────── ② 올리기 ─────────
-// 같은 소식을 함께 올릴 채널 (2026-12-15 대표: @storytopik1234 에도). 환경변수 NEWS_MIRROR_CHANNELS(쉼표로 여러 개, "-"면 끔)로 바꿀 수 있음.
+// 같은 소식을 함께 올릴 채널 — 12-15 대표: @storytopik1234(동료 채널, 수업 봇 관리자 권한 받아 둠) 연결은 만들었지만 **보류**.
+// 다시 켤 때: 아래 MIRROR_DEFAULT를 "@storytopik1234"로 (또는 환경변수 NEWS_MIRROR_CHANNELS, 쉼표로 여러 개, "-"면 끔).
 // 수업 봇(@storykorean_bot)이 그 채널 관리자(글 올리기 권한)여야 함. 거기서 실패해도 메인 채널 글은 그대로.
-export const NEWS_MIRRORS = ((process.env.NEWS_MIRROR_CHANNELS ?? "").trim() || "@storytopik1234")
+const MIRROR_DEFAULT = ""; // 보류 중 (켜려면 "@storytopik1234")
+export const NEWS_MIRRORS = ((process.env.NEWS_MIRROR_CHANNELS ?? "").trim() || MIRROR_DEFAULT)
   .split(",").map((c) => c.trim()).filter((c) => c && c !== "-" && c !== CHANNEL);
 
 export async function postNews(n: NewsItem): Promise<{ ok: boolean; error?: string; mirror?: string }> {
