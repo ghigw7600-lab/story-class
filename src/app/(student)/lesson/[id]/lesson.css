@@ -35,6 +35,9 @@
 .dq-top .bar { flex: 1; }
 .dq-q { font-size: var(--t-20); font-weight: 600; line-height: 1.5; margin-top: var(--sp-16); }
 .dq-q:focus { outline: none; }
+.dq-guide { margin-top: var(--sp-16); font-size: var(--t-14); line-height: 1.5; color: var(--label-assist); }
+.dq-guide + .dq-q { margin-top: var(--sp-8); }
+.q-u, .lp .quiz-q u { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .dq-ch { display: grid; gap: var(--sp-8); margin-top: var(--sp-16); }
 .dq-b { display: flex; align-items: flex-start; gap: var(--sp-12); min-height: 48px; padding: var(--sp-12) var(--sp-16); text-align: left; border-radius: var(--r-control);
   border: 1px solid var(--line-normal); background: var(--bg-normal); font: inherit; font-size: var(--t-16); color: var(--label-normal); cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }

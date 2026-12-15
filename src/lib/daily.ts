@@ -10,7 +10,7 @@ import { directContact } from "./questions";
 //  받는 곳 = 수강 중(active) 학생 봇 1:1방 + 반별 비공개 그룹(classes.group_chat_id). 메인 그룹·채널엔 안 올림.
 // 우즈벡어 문구는 현지인 확인 필요.
 
-export type Question = { q: string; choices: string[]; answer: number; why_uz?: string; why_ko?: string;
+export type Question = { q: string; choices: string[]; answer: number; why_uz?: string; why_ko?: string; guide?: string; // guide = TOPIK 지시문 (12-15)
   audio?: string; script?: { who: string; say: string }[] }; // audio·script = 듣기 문제 (2026-12-11)
 export type WordItem = { ko: string; uz: string; ex_ko?: string; ex_uz?: string };
 export type DailyLesson = {

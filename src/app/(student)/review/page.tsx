@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { requireMe } from "@/lib/session";
 import { isActiveStudent, KIND_KO, KIND_UZ } from "@/lib/daily";
 import { myProgress, visibleLessons, sLang } from "@/lib/student";
+import QText from "@/components/QText";
 
 // 복습 (2026-12-11 개편) — 탭 2개: 틀린 문제(lesson_progress.answers에서 자동) · 단어(매일 5개 모음, 옛 /words)
 export const dynamic = "force-dynamic";
@@ -97,7 +98,7 @@ export default async function Review({ searchParams }: { searchParams: Promise<{
             {wrong.map(({ d, q, i, pick }) => (
               <li key={`${d.id}-${i}`} className="panel">
                 <p className="from">{d.publish_date} · {L === "ko" ? KIND_KO[d.kind] : KIND_UZ[d.kind]} · {i + 1}</p>
-                <p className="q" lang="ko">{q.q}</p>
+                <p className="q" lang="ko"><QText text={q.q} /></p>
                 <ol>
                   {q.choices.map((c, k) => (k === q.answer || k === pick) ? (
                     <li key={k} className={k === q.answer ? "ok" : "no"}>

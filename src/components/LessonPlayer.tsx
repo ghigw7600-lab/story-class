@@ -203,7 +203,7 @@ export default function LessonPlayer({ lesson: L, lang, resumeAt = 0, endTitle, 
     function openQuiz(e: Extract<LessonEvent, { type: "quiz" }>) {
       audio.pause(); state("quiz");
       const cb = q("choices"); cb.innerHTML = ""; q("quizFb").textContent = "";
-      q("quizQ").textContent = e.q ?? "";
+      q("quizQ").innerHTML = esc(e.q ?? "").replace(/\[([^\]]+)\]/g, "<u>$1</u>"); // [낱말] = 밑줄 (12-15)
       e.choices.forEach((c, i) => {
         const b = document.createElement("button"); b.type = "button"; b.textContent = c; b.lang = "ko";
         b.addEventListener("click", () => {

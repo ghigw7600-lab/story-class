@@ -132,9 +132,9 @@ const uzDay = (d: string) => `${+d.slice(8, 10)}-${UZ_MONTHS[+d.slice(5, 7) - 1]
 
 // 하루 수업 판 안의 화면 조각 — 실제 수업 화면(판서 · 문제 · 단어)을 줄여 그린 것
 const UI = [
-  <div className="ui-board" key="b" lang="ko"><span>비가 <span className="c">오니까</span> 우산을 쓰세요.</span><span className="y">명령·제안 → -(으)니까</span></div>,
-  <div className="ui-card" key="q" lang="ko"><div className="ui-top">3 / 10<span className="ui-bar"><i /></span></div><p className="ui-q">시간이 없(&nbsp;&nbsp;&nbsp;) 택시를 탑시다.</p><div className="ui-ch"><span>어서</span><span className="ok">으니까 ✓</span></div></div>,
-  <div className="ui-card" key="w"><div className="ui-w"><b lang="ko">결과</b><span lang="uz">natija</span></div><div className="ui-w"><b lang="ko">준비하다</b><span lang="uz">tayyorlanmoq</span></div></div>,
+  <div className="ui-board" key="b" lang="ko"><span>비가 <span className="c">오니까</span> 우산을 쓰세요.</span><span className="y">뒤가 '-세요'로 끝나면 '-(으)니까'를 써요.</span></div>,
+  <div className="ui-card" key="q" lang="ko"><div className="ui-top">3 / 10<span className="ui-bar"><i /></span></div><p className="ui-q">비가 많이 (&nbsp;&nbsp;&nbsp;) 우산을 가져가세요.</p><div className="ui-ch"><span>와서</span><span className="ok">오니까 ✓</span></div></div>,
+  <div className="ui-card" key="w"><div className="ui-w"><b lang="ko">놓치다</b><span lang="uz">ulgurmay qolmoq</span></div><div className="ui-w"><b lang="ko">덕분</b><span lang="uz">tufayli</span></div></div>,
 ];
 
 const Check = () => (

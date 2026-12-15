@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Question } from "@/lib/daily";
 import { saveScore } from "./actions";
+import QText from "@/components/QText";
 
 // 문제 — 한 번에 한 문제 (2026-12-11 개편). 고르면 바로 정답·이유 → [다음 문제] → 끝나면 점수 저장·요약.
 // 이미 다 푼 수업은 요약부터 보여 주고 [다시 풀기]를 둔다.
@@ -65,7 +66,8 @@ export default function Quiz({ lessonId, questions, lang, prev, next }: { lesson
         <div className="bar thin" role="progressbar" aria-valuenow={i + 1} aria-valuemin={1} aria-valuemax={N} aria-label={L.n(i + 1)}><i style={{ width: `${((i + 1) / N) * 100}%` }} /></div>
       </div>
       {q.audio ? <audio key={q.audio} className="dq-audio" controls preload="none" src={q.audio} /> : null}
-      <p className="dq-q" lang="ko" tabIndex={-1} ref={qRef}>{q.q}</p>
+      {q.guide ? <p className="dq-guide" lang="ko">※ {q.guide}</p> : null}
+      <p className="dq-q" lang="ko" tabIndex={-1} ref={qRef}><QText text={q.q} /></p>
       <div className="dq-ch">
         {q.choices.map((c, k) => {
           const cls = p < 0 ? "" : k === q.answer ? " ok" : k === p ? " no" : "";
