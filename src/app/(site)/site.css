@@ -283,13 +283,13 @@
 .s-top { padding: var(--sp-64) 0 var(--sp-96); }
 .s-top h1 { font-size: 32px; font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; white-space: pre-line; text-wrap: balance; }
 .s-top .lead { color: var(--muted); margin-top: var(--sp-16); max-width: 30em; line-height: 1.5; text-wrap: pretty; }
-.s-top-facts { margin-top: var(--sp-24); display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-24); color: var(--muted); font-size: var(--t-14); }
+.s-top-facts { margin-top: var(--sp-32); display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-24); color: var(--muted); font-size: var(--t-14); }
 .s-top-facts b { color: var(--ink); font-size: var(--t-20); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .s-top-facts b.to { color: #B3202B; }
 .s-top-exam { margin-top: var(--sp-16); display: grid; gap: var(--sp-4); }
 .s-top-exam b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .s-top-exam span { font-size: var(--t-14); color: var(--muted); }
-.s-top-act { margin-top: var(--sp-32); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-12) var(--sp-24); }
+.s-top-act { margin-top: var(--sp-24); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-12) var(--sp-24); }
 .s-top .s-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-14); }
 @media (max-width: 640px) {
   .s-top { padding: var(--sp-48) 0 var(--sp-64); }
@@ -298,7 +298,7 @@
 }
 @media (min-width: 768px) { .s-top h1 { font-size: 48px; font-weight: 600; } }
 @media (min-width: 1024px) {
-  .s-top { padding: 80px 0 128px; }
+  .s-top { padding: 80px 0 96px; }
 }
 @media (min-width: 1200px) { .s-top h1 { font-size: 56px; } .s-top h1:lang(uz) { font-size: 52px; } }
 
@@ -392,20 +392,19 @@
 .s-top-text { text-align: center; }
 .s-top .lead, .s-top-exam { margin-left: auto; margin-right: auto; }
 .s-top-facts, .s-top-act { justify-content: center; }
-.s-fan { --u: 1; position: relative; margin: var(--sp-48) auto 0; width: calc(var(--u) * 640px); max-width: calc(100% - 32px); }
+.s-fan { --u: 1; position: relative; margin: var(--sp-64) auto 0; width: calc(var(--u) * 640px); max-width: calc(100% - 32px); }
 .s-fan-main { position: relative; z-index: 20; }
 .s-fan-main .lp { border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-lift); }
 .s-fan-card { position: absolute; top: 0; left: 50%; display: block; height: auto; background: var(--surface); pointer-events: none; box-shadow: var(--shadow-lift); }
-.s-fan-card.desk { width: calc(var(--u) * 520px); margin-left: calc(var(--u) * -260px); border-radius: calc(var(--u) * 14px); z-index: 12; }
+.s-fan-card.desk { width: calc(var(--u) * 440px); margin-left: calc(var(--u) * -220px); border-radius: calc(var(--u) * 14px); z-index: 12; }
 .s-fan-card.phone { width: calc(var(--u) * 184px); margin-left: calc(var(--u) * -92px); border-radius: calc(var(--u) * 22px); z-index: 16; }
-.s-fan-card.l1 { transform: translate(calc(var(--u) * -404px), calc(var(--u) * 36px)) rotate(-3deg); }
-.s-fan-card.r1 { transform: translate(calc(var(--u) * 404px), calc(var(--u) * 36px)) rotate(3deg); }
-.s-fan-card.l2 { transform: translate(calc(var(--u) * -770px), calc(var(--u) * 110px)) rotate(-6.3deg); }
-.s-fan-card.r2 { transform: translate(calc(var(--u) * 770px), calc(var(--u) * 110px)) rotate(6.3deg); }
-.s-fan { padding-bottom: calc(var(--u) * 60px); }
+.s-fan-card.l1 { transform: translate(calc(var(--u) * -436px), calc(var(--u) * 32px)) rotate(-3deg); }
+.s-fan-card.r1 { transform: translate(calc(var(--u) * 436px), calc(var(--u) * 32px)) rotate(3deg); }
+.s-fan-card.l2 { transform: translate(calc(var(--u) * -640px), calc(var(--u) * 96px)) rotate(-6deg); }
+.s-fan-card.r2 { transform: translate(calc(var(--u) * 640px), calc(var(--u) * 96px)) rotate(6deg); }
+
 @media (max-width: 1199px) { .s-fan { --u: .82; } }
-@media (max-width: 767px) { .s-fan { --u: .56; margin-top: var(--sp-48); max-width: none; } .s-fan-card.desk { display: none; } }
-@media (max-width: 420px) { .s-fan { width: calc(100% - 32px); } }
+@media (max-width: 767px) { .s-fan { margin-top: var(--sp-48); width: auto; max-width: none; margin-left: var(--sp-16); margin-right: var(--sp-16); } .s-fan-card { display: none; } } /* 휴대폰: 옆 화면이 손톱만큼 보이면 지저분해서 가운데 강의만 (12-16) */
 /* 처음 한 번만 들어옴 (scale·opacity가 아니라 translate 속성으로 — 위 transform과 겹치지 않게) */
 @keyframes s-fan-in { from { translate: 0 48px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
 .s-fan-card, .s-fan-main { animation: s-fan-in .72s cubic-bezier(.3, 1.35, .5, 1) both; }
