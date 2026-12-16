@@ -10,7 +10,7 @@ const targets = process.argv.slice(2).map((f) => path.basename(f));
 const check = targets.length ? targets : all.slice(-1);
 if (!check.length) { console.log("검사할 파일이 없어요"); process.exit(0); }
 
-const KINDS = ["trend", "job", "visa", "love", "topik", "study", "korea", "kculture"];
+const KINDS = ["trend", "job", "visa", "kpop", "kfun", "love", "topik", "study", "korea", "kculture"];
 const BANNED = [/kafolat/i, /100\s?%/, /oson pul/i, /pul ishlash oson/i, /ish topib beramiz/i, /garant/i];
 const errors = [], warns = [];
 const older = new Set();
@@ -36,7 +36,8 @@ for (const f of check) {
     if ((d.body_uz ?? "").length > 450) warns.push(`${at}: 본문이 길어요 (${d.body_uz.length}자) — 가벼운 소식은 2~3줄`);
     if (/\d[\d\s.,]*\s?(nafar|ming|mln|%)/i.test(d.title_uz ?? "")) warns.push(`${at}: 제목이 통계 기사처럼 보여요 — 숫자보다 궁금증 생기는 제목으로`);
     const uz = `${d.title_uz ?? ""}\n${d.body_uz ?? ""}`;
-    if (d.kind === "love" && /mish-mish|gap-so‘z|taxmin/i.test(uz)) warns.push(`${at}: 연예 소식은 소속사 공식 발표만 — 소문 표현 확인`);
+    if (d.kind === "love") warns.push(`${at}: love는 예전 종류 — kpop 또는 kfun으로`);
+    if (d.kind === "kpop" && /sevgili|juftlik|turmush|ajrash|♥/i.test(uz)) warns.push(`${at}: K-POP 글에 열애·결혼·이별 소재 — 대표가 원치 않음`);
     for (const b of BANNED) if (b.test(uz)) errors.push(`${at}: 금지 표현 ${b}`);
     if (/izohlarda yozing|izoh qoldiring/i.test(uz)) warns.push(`${at}: 버튼이 붙어 댓글 칸이 숨겨져요 — 댓글 요청 문구는 빼 주세요`);
     if (/\b[ogOG]'/.test(uz)) warns.push(`${at}: o' g' 대신 o‘ g‘`);
@@ -45,7 +46,7 @@ for (const f of check) {
     seen.add(d.url);
     count[d.kind] = (count[d.kind] ?? 0) + 1;
   });
-  for (const [k, max] of Object.entries({ trend: 2, job: 2, visa: 2, love: 2, topik: 1, study: 1, korea: 1, kculture: 1 })) if ((count[k] ?? 0) > max) warns.push(`${f}: ${k} ${count[k]}개 (하루 ${max}개 권장)`);
+  for (const [k, max] of Object.entries({ trend: 2, job: 2, visa: 2, kpop: 2, kfun: 2, love: 0, topik: 1, study: 1, korea: 1, kculture: 1 })) if ((count[k] ?? 0) > max) warns.push(`${f}: ${k} ${count[k]}개 (하루 ${max}개 권장)`);
   console.log(`${f}: ${items.length}개 ${JSON.stringify(count)}`);
   if (items.length > 6) warns.push(`${f}: 하루 6개 넘음 (${items.length}개)`);
 }

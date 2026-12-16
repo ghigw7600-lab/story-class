@@ -61,7 +61,7 @@ async function fetchText(url: string, ms = 8000) {
 // ───────── Claude 요약 ─────────
 const SYSTEM = `You write short posts for a Telegram channel "TOPIK | Koreys Tilli 🇰🇷" run by Story TOPIK (online TOPIK classes) and STORY CONSULTING (a Korea-based study-abroad agency). Readers: young people in Uzbekistan who want to study and live in Korea.
 
-Decide if the news item is useful for them: TOPIK exam (dates, registration, results, changes), Korean study visas (D-2, D-4), international student policy, scholarships (GKS etc.), university admission for foreigners, life/work rules for international students in Korea, Korean language learning. Also useful: what is trending in Korea now, part-time job market mood, Korean dating culture, K-pop/drama/celebrity news officially confirmed by agencies. Not useful: unrelated politics, rumors, crime, local news, ads, items only about other countries' students with no general lesson.
+Decide if the news item is useful for them: TOPIK exam (dates, registration, results, changes), Korean study visas (D-2, D-4), international student policy, scholarships (GKS etc.), university admission for foreigners, life/work rules for international students in Korea, Korean language learning. Also useful: what is trending in Korea now, part-time job market mood, news fans love about K-pop idols and K-dramas popular in Uzbekistan (comebacks, concerts, behind stories), light Korean culture (food, convenience stores, campus life). Not useful: celebrity dating/marriage/scandal, unknown celebrities, unrelated politics, rumors, crime, local news, ads, items only about other countries' students with no general lesson.
 
 STRICT RULES
 - Use ONLY facts written in the given text. Never add dates, numbers, names or rules that are not in the text. If the text is only a headline, write a short teaser of what the headline says and tell readers to open the link — do not guess details.
@@ -71,8 +71,8 @@ STRICT RULES
 - No exaggeration, no promises.
 
 Reply with ONLY a JSON object, no other text:
-{"relevant": true|false, "kind": "trend"|"job"|"visa"|"love"|"topik"|"study", "cta": "class"|"consult", "title_ko": "...", "summary_ko": "대표 확인용 한국어 2~3문장", "title_uz": "...", "body_uz": "..."}
-cta: "class" for TOPIK/Korean-language and love/entertainment topics, "consult" for visa/admission/scholarship/job/life-in-Korea topics. If not relevant, still fill title_ko and summary_ko briefly and leave the uz fields empty.`;
+{"relevant": true|false, "kind": "trend"|"job"|"visa"|"kpop"|"kfun"|"topik"|"study", "cta": "class"|"consult", "title_ko": "...", "summary_ko": "대표 확인용 한국어 2~3문장", "title_uz": "...", "body_uz": "..."}
+cta: "class" for TOPIK/Korean-language and K-pop/K-drama/Korean culture topics, "consult" for visa/admission/scholarship/job/life-in-Korea topics. If not relevant, still fill title_ko and summary_ko briefly and leave the uz fields empty.`;
 
 type Draft = { relevant: boolean; kind?: string; cta?: string; title_ko?: string; summary_ko?: string; title_uz?: string; body_uz?: string };
 
@@ -83,7 +83,7 @@ async function askClaude(e: { title: string; snippet: string; source: string; ur
 
 const draftFields = (d: Draft) => ({
   status: d.relevant && d.title_uz && d.body_uz ? "draft" : "ignored",
-  kind: ["trend", "job", "visa", "love", "topik", "study"].includes(d.kind ?? "") ? d.kind : null,
+  kind: ["trend", "job", "visa", "kpop", "kfun", "topik", "study"].includes(d.kind ?? "") ? d.kind : null,
   cta: d.cta === "consult" ? "consult" : "class",
   title_ko: d.title_ko ?? null, summary_ko: d.summary_ko ?? null,
   title_uz: d.title_uz?.slice(0, 120) || null, body_uz: d.body_uz?.slice(0, 700) || null,
@@ -190,9 +190,9 @@ export async function postNews(n: NewsItem): Promise<{ ok: boolean; error?: stri
 }
 
 // 종류 (2026-12-15 대표 개편: 기사 말고 '요즘 소식' — 학생 관심사 중심)
-// trend 요즘 한국 · job 알바·일자리 · visa 비자·출입국 · love 연애·연예 · topik · study 유학·장학금
-// (korea·kculture·culture = 예전 초안 호환용)
-export const NEWS_ICON: Record<string, string> = { trend: "🔥", job: "💼", visa: "🛂", love: "💕", topik: "📝", study: "🎓", korea: "🇰🇷", kculture: "🎬", culture: "🎬" };
+// trend 요즘 한국 · job 알바·일자리 · visa 비자·출입국 · kpop K-POP·K드라마(12-16) · kfun 가벼운 한국 문화(12-16) · topik · study
+// (love·korea·kculture·culture = 예전 초안 호환용)
+export const NEWS_ICON: Record<string, string> = { trend: "🔥", job: "💼", visa: "🛂", kpop: "🎤", kfun: "🍜", love: "💕", topik: "📝", study: "🎓", korea: "🇰🇷", kculture: "🎬", culture: "🎬" };
 
 async function lastPostedKind(): Promise<string | null> {
   const { data } = await db().from("news_items").select("kind").eq("status", "posted").order("posted_at", { ascending: false }).limit(1).maybeSingle();
