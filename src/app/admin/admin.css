@@ -194,3 +194,28 @@ a.kpi:hover { border-color: var(--primary-normal); }
 @media (prefers-reduced-motion: reduce) {
   .adm *, .adm *::before, .adm *::after { animation: none !important; transition-property: color, background-color, border-color, outline-color, opacity, visibility !important; transition-duration: .15s !important; transition-delay: 0s !important; }
 }
+
+/* 학생 상세·문항 분석 (2026-12-17) */
+.adm details.qrow { padding: 0; }
+.adm details.qrow > summary { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 56px; padding: 12px 20px; cursor: pointer; list-style: none; }
+.adm details.qrow > summary::-webkit-details-marker { display: none; }
+.adm details.qrow[open] > summary { border-bottom: 1px solid var(--line-normal); }
+.adm details.qrow > :not(summary) { margin: 12px 20px; }
+.qrow-d { font-weight: 600; min-width: 72px; }
+.qrow-t { flex: 1 1 200px; min-width: 0; }
+.qrow-s { font-weight: 700; min-width: 48px; text-align: right; }
+.ox { display: inline-flex; gap: 2px; font-style: normal; }
+.ox i { font-style: normal; width: 20px; text-align: center; font-size: 14px; color: var(--label-assist); }
+.ox i.o { color: var(--ok-ink); }
+.ox i.x { color: var(--bad-ink); font-weight: 700; }
+.adm ol.wrong { padding-left: 20px; }
+.adm ol.wrong li { list-style: none; margin-bottom: 12px; }
+.adm ol.wrong li p { margin: 0 0 4px; white-space: pre-wrap; }
+.adm ul.bars { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; }
+.bars li { display: grid; grid-template-columns: minmax(0, 1fr) 160px 96px; gap: 12px; align-items: center; font-size: 14px; }
+.bars li.ans .bars-t { font-weight: 700; color: var(--ok-ink); }
+.bars-b { height: 8px; border-radius: 4px; background: var(--bg-alt); overflow: hidden; }
+.bars-b i { display: block; height: 100%; background: var(--label-assist); }
+.bars li.ans .bars-b i { background: var(--ok-ink); }
+.bars-n { color: var(--label-assist); text-align: right; }
+@media (max-width: 640px) { .bars li { grid-template-columns: 1fr 72px; } .bars-b { grid-column: 1 / -1; grid-row: 2; } }

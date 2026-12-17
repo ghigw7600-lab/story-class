@@ -2,13 +2,14 @@ import Link from "next/link";
 import { requireOwner } from "@/lib/session";
 import { db } from "@/lib/db";
 import { confirmPayment, approveFree } from "../actions";
+import { dropRisks } from "@/lib/report";
 
 // 학생 › 수강생 (2026-12-11 새로) — 탭 3개: 입금 확인 · 수강 중 · 끝남. 관심 학생은 옆 작은 탭(/admin/leads)
 // 입금 확인 카드는 예전 '오늘 할 일'에서 옮겨 옴. 확인하면 학생에게 봇으로 자동 알림(confirmPayment).
 export const dynamic = "force-dynamic";
 
 const MSG: Record<string, string> = { confirmed: "입금 확인 — 학생에게 봇으로 알렸어요.", approved: "승인 — 학생에게 봇으로 알렸어요." };
-type En = { id: string; tg_id: number; status: string; class_id: string; proof_path: string | null; proof_at: string | null; paid_amount: number | null; reason: string | null; created_at: string;
+type En = { id: string; tg_id: number; status: string; class_id: string; confirmed_at: string | null; proof_path: string | null; proof_at: string | null; paid_amount: number | null; reason: string | null; created_at: string;
   classes: { name: string; kind: string; fee: number | null; ends_on: string | null } | null };
 type P = { tg_id: number; passport_name: string | null; tg_name: string | null; tg_username: string | null; phone: string | null };
 const TABS = [["pay", "입금 확인"], ["active", "수강 중"], ["done", "끝남"]] as const;
@@ -21,7 +22,7 @@ export default async function Students({ searchParams }: { searchParams: Promise
   const tab = (TABS.find(([k]) => k === sp.tab)?.[0] ?? "pay") as (typeof TABS)[number][0];
   const sb = db();
   const { data } = await sb.from("enrollments")
-    .select("id,tg_id,status,class_id,proof_path,proof_at,paid_amount,reason,created_at,classes(name,kind,fee,ends_on)")
+    .select("id,tg_id,status,class_id,confirmed_at,proof_path,proof_at,paid_amount,reason,created_at,classes(name,kind,fee,ends_on)")
     .in("status", ["applied", "proof", "active", "dropped", "rejected"]).order("created_at", { ascending: false }).limit(500);
   const all = ((data ?? []) as unknown as En[]).filter((e) => e.classes);
   const groups = {
@@ -35,6 +36,7 @@ export default async function Students({ searchParams }: { searchParams: Promise
     ids.length ? sb.from("people").select("tg_id,passport_name,tg_name,tg_username,phone").in("tg_id", ids) : Promise.resolve({ data: [] }),
     tab === "active" && ids.length ? sb.from("lesson_progress").select("tg_id,finished,score").in("tg_id", ids) : Promise.resolve({ data: [] }),
   ]);
+  const risks = tab === "active" ? new Map((await dropRisks(list.map((e) => ({ tg_id: e.tg_id, since: (e.confirmed_at ?? e.created_at).slice(0, 10) })))).map((r) => [r.tg_id, r])) : new Map();
   const pmap = new Map(((ppl ?? []) as P[]).map((p) => [p.tg_id, p]));
   const name = (id: number) => pmap.get(id)?.passport_name || pmap.get(id)?.tg_name || String(id);
   const stat = new Map<number, { done: number; sum: number; n: number }>();
@@ -55,6 +57,7 @@ export default async function Students({ searchParams }: { searchParams: Promise
   return (
     <div className="wrap wide">
       <h1>수강생</h1>
+      {tab === "active" && list.length ? <p className="muted">이름을 누르면 결제·주차별 성적표·맞힌/틀린 문제가 보여요. 노란 표시 = 최근 7일에 2일 넘게 안 했거나 4일 넘게 쉰 학생.</p> : null}
       {sp.m && MSG[sp.m] && <div className="notice ok">{MSG[sp.m]}</div>}
       <nav className="seg" aria-label="수강생 상태">
         {TABS.map(([k, l]) => (
@@ -73,7 +76,7 @@ export default async function Students({ searchParams }: { searchParams: Promise
             <article key={e.id} id={`e-${e.id}`} className="card pay">
               <div className="pay-h">
                 <div>
-                  <p className="pay-n">{name(e.tg_id)}</p>
+                  <p className="pay-n"><Link href={`/admin/students/${e.tg_id}`}>{name(e.tg_id)}</Link></p>
                   <p className="muted">{e.classes!.name}{free ? " · 무료반" : e.classes!.fee ? ` · ${e.classes!.fee.toLocaleString()}원` : ""} · 신청 {md(e.created_at)}
                     {p?.tg_username ? <> · <a href={`https://t.me/${p.tg_username}`} target="_blank" rel="noopener">@{p.tg_username}</a></> : null}{p?.phone ? ` · ${p.phone}` : ""}</p>
                 </div>
@@ -107,7 +110,7 @@ export default async function Students({ searchParams }: { searchParams: Promise
                 const s = stat.get(e.tg_id);
                 return (
                   <tr key={e.id}>
-                    <td><b>{name(e.tg_id)}</b>{pmap.get(e.tg_id)?.tg_username ? <> <a href={`https://t.me/${pmap.get(e.tg_id)!.tg_username}`} target="_blank" rel="noopener" className="muted">@{pmap.get(e.tg_id)!.tg_username}</a></> : null}</td>
+                    <td><Link href={`/admin/students/${e.tg_id}`}><b>{name(e.tg_id)}</b></Link>{risks.get(e.tg_id) ? <span className="badge check" style={{ marginLeft: 8 }}>{risks.get(e.tg_id)!.missed ? `${risks.get(e.tg_id)!.missed}일 안 함` : "4일+ 쉼"}</span> : null}{pmap.get(e.tg_id)?.tg_username ? <> <a href={`https://t.me/${pmap.get(e.tg_id)!.tg_username}`} target="_blank" rel="noopener" className="muted">@{pmap.get(e.tg_id)!.tg_username}</a></> : null}</td>
                     <td><Link href={`/admin/class/${e.class_id}`}>{e.classes!.name}</Link></td>
                     {tab === "active" ? (
                       <><td>{s?.done ?? 0}개</td><td>{s?.n ? `${Math.round((s.sum / s.n) * 10) / 10}개` : "—"}</td><td>{md(e.classes!.ends_on)}</td></>

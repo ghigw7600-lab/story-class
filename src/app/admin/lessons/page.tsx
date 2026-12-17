@@ -75,6 +75,7 @@ export default async function LessonsAdmin({ searchParams }: { searchParams: Pro
               {d.words.length !== 5 && d.kind !== "test" && d.kind !== "live" ? <p className="chip warn">확인: 단어가 5개가 아니에요</p> : null}
               <div className="row">
                 <Link className="btn" href={`/lesson/${d.id}`}>학생 화면으로 보기</Link>
+                {d.status === "posted" && <Link className="btn" href={`/admin/lessons/${d.id}`}>문항 분석</Link>}
                 <span className="grow" />
                 {d.status === "draft" && <button className="btn" formAction={skipLesson}>건너뛰기</button>}
                 {(d.status === "approved" || d.status === "skipped") && <button className="btn" formAction={unapproveLesson}>승인 취소</button>}
@@ -83,6 +84,15 @@ export default async function LessonsAdmin({ searchParams }: { searchParams: Pro
             </form>
           );
         })}
+
+        <details className="fold">
+        <summary>수업은 어디서 만드나요?</summary>
+        <ol className="muted">
+          <li>원고(대본·문제·단어)는 노트북 <b>OneDrive › GIEC › STORY CONSULTING › 스토리토픽수업 › 주간 폴더 › 원고</b>에 있어요 — Claude에게 &ldquo;다음 주 원고 써 줘&rdquo;라고 하면 써 줘요.</li>
+          <li>Claude가 제작 도구로 검사하고 음성(Azure)을 만들면 <b>올릴파일</b> 폴더에 날짜별 묶음이 생겨요.</li>
+          <li>아래 [수업 파일 올리기]로 그 날짜 폴더의 파일을 한꺼번에 올리고 → 학생 화면으로 확인 → 승인.</li>
+        </ol>
+        </details>
 
         <details className="fold">
         <summary>수업 파일 올리기 (제작 도구 JSON · mp3)</summary>

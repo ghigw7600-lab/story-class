@@ -8,7 +8,7 @@ type Item = { href: string; label: string; match?: string };
 export const SECTIONS: { label: string; href: string; items: Item[] }[] = [
   { label: "오늘", href: "/admin", items: [{ href: "/admin", label: "오늘" }] },
   { label: "수업", href: "/admin/lessons", items: [{ href: "/admin/lessons", label: "매일 수업" }] },
-  { label: "학생", href: "/admin/students", items: [{ href: "/admin/students", label: "수강생" }, { href: "/admin/leads", label: "관심 학생" }] },
+  { label: "학생", href: "/admin/students", items: [{ href: "/admin/students", label: "수강생" }, { href: "/admin/ledger", label: "결제 장부" }, { href: "/admin/leads", label: "관심 학생" }] },
   { label: "반", href: "/admin/classes", items: [{ href: "/admin/classes", label: "반", match: "/admin/class" }] },
   { label: "채널", href: "/admin/auto", items: [
     { href: "/admin/auto", label: "자동 운영" }, { href: "/admin/news", label: "소식" }, { href: "/admin/announce", label: "공지" },

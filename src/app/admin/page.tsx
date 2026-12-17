@@ -5,6 +5,7 @@ import { CLASS_COLS, type ClassRow } from "@/lib/types";
 import { zoned } from "@/lib/time";
 import { warnings, classCounts } from "@/lib/classes";
 import { kstToday, KIND_KO } from "@/lib/daily";
+import { dropRisks } from "@/lib/report";
 
 // 오늘 (2026-12-11 개편) — 처리할 일 한 줄 목록(큐). 줄을 누르면 그 일을 하는 화면으로.
 // 입금 확인은 '학생 › 수강생 › 입금 확인'에서, 수업 검수는 '수업'에서, 관심 학생은 '학생 › 관심 학생'에서.
@@ -60,6 +61,14 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
   }
   for (const d of drafts.filter((x) => x !== todayD)) tasks.push({ href: "/admin/lessons", kind: "수업 검수", text: `${dayKo(d.publish_date)} ${d.title_ko}`, meta: KIND_KO[d.kind] ?? d.kind });
   for (const { c, w } of fix) tasks.push({ href: `/admin/class/${c.id}`, kind: "반 손보기", text: c.name, meta: w.join(" · ") });
+  // 이탈 주의 (12-17): 수강 중인데 최근 수업을 안 하는 학생 → 반 그룹방·개인 메시지로 한 번 챙기기
+  const { data: act } = await sb.from("enrollments").select("tg_id,confirmed_at,created_at").eq("status", "active");
+  const risks = await dropRisks(((act ?? []) as { tg_id: number; confirmed_at: string | null; created_at: string }[]).map((a) => ({ tg_id: a.tg_id, since: (a.confirmed_at ?? a.created_at).slice(0, 10) })));
+  if (risks.length) {
+    const { data: rp } = await sb.from("people").select("tg_id,passport_name,tg_name").in("tg_id", risks.map((r) => r.tg_id));
+    const rn = new Map(((rp ?? []) as { tg_id: number; passport_name: string | null; tg_name: string | null }[]).map((p) => [p.tg_id, p.passport_name || p.tg_name || String(p.tg_id)]));
+    for (const r of risks) tasks.push({ href: `/admin/students/${r.tg_id}`, kind: "이탈 주의", text: rn.get(r.tg_id) ?? String(r.tg_id), meta: `${r.missed ? `최근 수업 ${r.missed}일 안 함` : ""}${r.missed && r.days != null ? " · " : ""}${r.days != null ? `마지막 학습 ${r.days}일 전` : r.missed ? "" : "아직 한 번도 안 함"}` });
+  }
   for (const l of (leads ?? []) as { tg_id: number; first_name: string | null; topik_level: string | null }[]) {
     tasks.push({ href: "/admin/leads", kind: "관심 학생", text: l.first_name ?? String(l.tg_id), meta: l.topik_level == null ? "수준 모름" : l.topik_level === "0" ? "급수 없음" : `${l.topik_level}급` });
   }
