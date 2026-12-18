@@ -161,11 +161,19 @@ export async function draftFromLink(url: string, pasted: string): Promise<{ ok: 
 
 // ───────── ② 올리기 ─────────
 // 같은 소식을 함께 올릴 채널 — 12-15 대표: @storytopik1234(동료 채널, 수업 봇 관리자 권한 받아 둠) 연결은 만들었지만 **보류**.
-// 다시 켤 때: 아래 MIRROR_DEFAULT를 "@storytopik1234"로 (또는 환경변수 NEWS_MIRROR_CHANNELS, 쉼표로 여러 개, "-"면 끔).
+// 바꿀 때: 아래 MIRROR_DEFAULT 또는 환경변수 NEWS_MIRROR_CHANNELS (쉼표로 여러 개, "-"면 끔).
 // 수업 봇(@storykorean_bot)이 그 채널 관리자(글 올리기 권한)여야 함. 거기서 실패해도 메인 채널 글은 그대로.
-const MIRROR_DEFAULT = ""; // 보류 중 (켜려면 "@storytopik1234")
-export const NEWS_MIRRORS = ((process.env.NEWS_MIRROR_CHANNELS ?? "").trim() || MIRROR_DEFAULT)
-  .split(",").map((c) => c.trim()).filter((c) => c && c !== "-" && c !== CHANNEL);
+// 형식: "채널" 또는 "채널:consult" — consult를 붙이면 유학 관련 소식(cta=consult)만 올림
+// 2026-12-18: 유학원 채널(STORY CONSULTING, @butunjahon_edu)은 consult 소식만
+const MIRROR_DEFAULT = "@butunjahon_edu:consult";
+export type Mirror = { chat: string; only: "all" | "consult" };
+export const NEWS_MIRRORS: Mirror[] = ((process.env.NEWS_MIRROR_CHANNELS ?? "").trim() || MIRROR_DEFAULT)
+  .split(",").map((s) => s.trim()).filter((s) => s && s !== "-")
+  .map((s) => {
+    const [chat, rule] = s.split(":").map((x) => x.trim());
+    return { chat, only: rule === "consult" ? "consult" : "all" } as Mirror;
+  })
+  .filter((m) => m.chat && m.chat !== CHANNEL);
 
 export async function postNews(n: NewsItem): Promise<{ ok: boolean; error?: string; mirror?: string }> {
   const icon = NEWS_ICON[n.kind ?? ""] ?? "📰";
@@ -182,8 +190,10 @@ export async function postNews(n: NewsItem): Promise<{ ok: boolean; error?: stri
   await db().from("news_items").update({ status: "posted", posted_at: new Date().toISOString(), message_id: r.result?.message_id ?? null }).eq("id", n.id);
   const fails: string[] = [];
   for (const m of NEWS_MIRRORS) {
-    const mr = await send(m, m.startsWith("@") ? `\n\n🇰🇷 ${m} — TOPIK · Koreys tili` : "");
-    if (!mr.ok) fails.push(`${m}: ${mr.description ?? "오류"}`);
+    if (m.only === "consult" && n.cta !== "consult") continue; // 유학원 채널: 유학 관련 소식만
+    const sign = m.only === "consult" ? `\n\n🎓 STORY CONSULTING — ${m.chat}` : `\n\n🇰🇷 ${m.chat} — TOPIK · Koreys tili`;
+    const mr = await send(m.chat, sign);
+    if (!mr.ok) fails.push(`${m.chat}: ${mr.description ?? "오류"}`);
   }
   if (fails.length) await logEvent(null, "news", String(n.id), `함께 올릴 채널 실패 — ${fails.join(" · ")}`);
   return { ok: true, mirror: fails.length ? `⚠️ ${fails.join(" · ")} — 수업 봇(@storykorean_bot)을 그 채널 관리자로 넣어 주세요` : undefined };
