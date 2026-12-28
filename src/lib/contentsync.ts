@@ -4,6 +4,7 @@ import { OWNER_IDS } from "./env";
 import { getSetting, setSetting } from "./settings";
 import { tgCall } from "./tg";
 import r1 from "../../content/r1.json";
+import r2 from "../../content/r2.json";
 
 // 저장소의 content/*.json → 창고(DB)에 자동으로 넣기 (2026-12-09 리부트)
 // 예전엔 대표가 SQL을 붙여 넣었지만, 이제 배포만 되면 다음 예약 실행 때 한 번 들어감.
@@ -18,7 +19,7 @@ type Batch = {
   id: string; quizzes: QuizSeed[]; listening: ListenSeed[]; cards: CardSeed[]; news: NewsSeed[];
   old?: { skip: number[]; fix: Record<string, Record<string, unknown>>; level: Record<string, number[]> };
 };
-const BATCHES = [r1 as unknown as Batch];
+const BATCHES = [r1 as unknown as Batch, r2 as unknown as Batch];
 export const LISTENING: ListenSeed[] = BATCHES.flatMap((b) => b.listening);
 
 const OLD_SOURCE = "STORY Korean 연습문제"; // 11월에 SQL로 넣은 문제들
