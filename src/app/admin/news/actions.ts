@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db, logEvent } from "@/lib/db";
 import { requireOwner } from "@/lib/session";
-import { NEWS_COLS, collectNews, draftFromLink, postNews, type NewsItem } from "@/lib/news";
+import { CONSULT_ONLY_TAG, CONSULT_TAG, NEWS_COLS, collectNews, draftFromLink, postNews, type NewsItem } from "@/lib/news";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const back = (q: string) => { revalidatePath("/admin/news"); redirect(`/admin/news?${q}`); };
@@ -11,7 +11,14 @@ const back = (q: string) => { revalidatePath("/admin/news"); redirect(`/admin/ne
 // 고친 우즈벡어·버튼을 저장하면서 상태 바꾸기
 async function saveEdits(f: FormData) {
   const id = Number(str(f, "id"));
+  // 컨설팅 채널 체크 칸 = summary_ko 맨 앞 [컨설팅] 표시 ([컨설팅전용] 글은 그대로 둠)
+  let summary = str(f, "summary_ko");
+  if (!summary.startsWith(CONSULT_ONLY_TAG)) {
+    summary = summary.replace(CONSULT_TAG, "").trim();
+    if (f.get("consulting")) summary = `${CONSULT_TAG} ${summary}`;
+  }
   const edits = {
+    summary_ko: summary || null,
     title_uz: str(f, "title_uz").slice(0, 120) || null,
     body_uz: str(f, "body_uz").slice(0, 700) || null,
     cta: str(f, "cta") === "consult" ? "consult" : "class",

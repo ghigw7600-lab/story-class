@@ -1,6 +1,6 @@
 import { requireOwner } from "@/lib/session";
 import { db } from "@/lib/db";
-import { NEWS_COLS, hasClaude, type NewsItem } from "@/lib/news";
+import { NEWS_COLS, hasClaude, type NewsItem, consultOnly, toConsulting } from "@/lib/news";
 import AdminTop from "../AdminTop";
 import { approveNews, postNewsNow, rejectNews, collectNow, addFromLink, addSource, toggleSource } from "./actions";
 
@@ -19,6 +19,7 @@ function Draft({ n }: { n: NewsItem }) {
   return (
     <form className="card">
       <input type="hidden" name="id" value={n.id} />
+      <input type="hidden" name="summary_ko" value={n.summary_ko ?? ""} />
       <div className="row">
         {n.kind && <span className="badge">{KIND[n.kind] ?? n.kind}</span>}
         {n.status === "approved" && <span className="badge ok">승인됨 · 게시 대기</span>}
@@ -29,6 +30,13 @@ function Draft({ n }: { n: NewsItem }) {
       <p className="muted" style={{ margin: "0 0 8px" }}>원문: <a href={n.url} target="_blank">{n.title ?? n.url}</a></p>
       <label>우즈벡어 제목 (채널에 올라가는 글)<input className="input" name="title_uz" defaultValue={n.title_uz ?? ""} maxLength={120} /></label>
       <label>우즈벡어 본문<textarea className="input" name="body_uz" rows={4} defaultValue={n.body_uz ?? ""} maxLength={700} /></label>
+      {consultOnly(n) ? (
+        <p style={{ margin: "0 0 8px" }}>🎓 STORY CONSULTING 채널에만 올라가요</p>
+      ) : (
+        <label style={{ display: "flex", gap: 8, alignItems: "center", margin: "0 0 8px" }}>
+          <input type="checkbox" name="consulting" defaultChecked={toConsulting(n)} /> 🎓 STORY CONSULTING 채널에도 올리기
+        </label>
+      )}
       <div className="row">
         <select className="input" name="cta" defaultValue={n.cta} style={{ maxWidth: 280 }}>
           <option value="class">아래 버튼: 📚 Story TOPIK 수업</option>
